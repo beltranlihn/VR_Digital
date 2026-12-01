@@ -1,6 +1,6 @@
 # Memory index
-- 💻🔴 [Dos PC: la memoria viaja en .claude/memoria/ + docs/PC-NUEVO.md (12-01)](dos-pc-memoria-en-repo.md) — /commit la sube; sincronizar_memoria.py la baja; ClaudeScripts y Packagings van por disco
-- 🧠🔴 [PiEEG se mudó al repo privado EEG_Software_Dev (Projects/Pieeg Dev) (12-01)](pieeg-repo-dev-propio.md) — app = subtree de Alma_Pieeg_App; hardware, docs, historia, CLAUDE.md
+- 💻🔴 [UN solo PC desde 12-01: D:\Studio\02_Proyectos\06_VR Development; Claude se abre en esa carpeta (encima del repo)](dos-pc-memoria-en-repo.md) — PC viejo retirado; rutas migradas; falta traer Packagings, .secrets y .blend en disco
+- 🧠🔴 [PiEEG se mudó al repo privado EEG_Software_Dev (02_Proyectos/05_EEG Software/EEG_Software_Dev) (12-01)](pieeg-repo-dev-propio.md) — app = subtree de Alma_Pieeg_App; hardware, docs, historia, CLAUDE.md
 - 📸🔴 [Material de marketing: SOLO de Unreal; BP_MarketingCam_SC + HighResShot; NUNCA StartMovieCapture (25-11)](captura-marketing-unreal.md) — funciona con pantalla bloqueada
 - 📊🟢 [Results Lab: resultados en el Hall, HUD grande + cúpula con el dibujo (25-11)](results-lab-resultados-en-el-hall.md) — web/results-lab; datos en FILAS horizontales APROBADAS (25-11) + 3 cúpulas sin elegir; sincronía con VO_34b; datos de muestra; espera su elección
 - 🛑🔴 [web/*-lab NO están en git: mirar antes de escribir (11-24)](web-labs-sin-git-mirar-antes-de-escribir.md) — pisé hang-lab/index.html; reconstruido desde la transcripción

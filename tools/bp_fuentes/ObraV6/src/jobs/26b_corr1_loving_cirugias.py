@@ -215,7 +215,7 @@ def read_dsl(g):
     return str(s) if ok else None
 
 # ======== job 26b_corr1_loving_cirugias (armado por src/corr1/b/make_jobs_corr1.py: no editar a mano)
-CFG = {'job': '26b_corr1_loving_cirugias', 'out': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/26b_corr1_loving_cirugias.json', 'ops': [{'op': 'insert_after', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_LovingFocus_V6_SC.BP_LovingFocus_V6_SC', 'graph': 'EventGraph', 'anchor': 'CallFunction|LfStep', 'new': ['CallFunction|LfFocusFx']}, {'op': 'replace', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_LovingFocus_V6_SC.BP_LovingFocus_V6_SC', 'graph': 'LfStep', 'anchor': 'CallFunction|LfDot', 'new': 'CallFunction|LfDotC1'}]}
+CFG = {'job': '26b_corr1_loving_cirugias', 'out': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/26b_corr1_loving_cirugias.json', 'ops': [{'op': 'insert_after', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_LovingFocus_V6_SC.BP_LovingFocus_V6_SC', 'graph': 'EventGraph', 'anchor': 'CallFunction|LfStep', 'new': ['CallFunction|LfFocusFx']}, {'op': 'replace', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_LovingFocus_V6_SC.BP_LovingFocus_V6_SC', 'graph': 'LfStep', 'anchor': 'CallFunction|LfDot', 'new': 'CallFunction|LfDotC1'}]}
 # tpl_cirugia.py - cuerpo de los jobs de CIRUGIA de la tanda (CFG['ops']). Regla 10: un grafo existente no se reescribe; cada op toca
 # uno o dos nodos y reconecta. Idempotente: si el nodo nuevo ya esta en el grafo, la op se salta ("ya"). Con CFG['dry'] solo
 # localiza las anclas (lo usa el job 20 de lecturas) y no crea ni conecta nada.

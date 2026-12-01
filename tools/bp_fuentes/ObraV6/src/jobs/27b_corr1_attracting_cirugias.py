@@ -215,7 +215,7 @@ def read_dsl(g):
     return str(s) if ok else None
 
 # ======== job 27b_corr1_attracting_cirugias (armado por src/corr1/b/make_jobs_corr1.py: no editar a mano)
-CFG = {'job': '27b_corr1_attracting_cirugias', 'out': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/27b_corr1_attracting_cirugias.json', 'ops': [{'op': 'replace', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_StageAttracting_V6_SC.BP_StageAttracting_V6_SC', 'graph': 'SAtMech', 'anchor': 'CallFunction|SAtCoda', 'new': 'CallFunction|SAtCodaC1'}, {'op': 'replace', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_StageAttracting_V6_SC.BP_StageAttracting_V6_SC', 'graph': 'SAtMech', 'anchor': 'CallFunction|SAtRise', 'new': 'CallFunction|SAtRiseC1'}]}
+CFG = {'job': '27b_corr1_attracting_cirugias', 'out': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/27b_corr1_attracting_cirugias.json', 'ops': [{'op': 'replace', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_StageAttracting_V6_SC.BP_StageAttracting_V6_SC', 'graph': 'SAtMech', 'anchor': 'CallFunction|SAtCoda', 'new': 'CallFunction|SAtCodaC1'}, {'op': 'replace', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_StageAttracting_V6_SC.BP_StageAttracting_V6_SC', 'graph': 'SAtMech', 'anchor': 'CallFunction|SAtRise', 'new': 'CallFunction|SAtRiseC1'}]}
 # tpl_cirugia.py - cuerpo de los jobs de CIRUGIA de la tanda (CFG['ops']). Regla 10: un grafo existente no se reescribe; cada op toca
 # uno o dos nodos y reconecta. Idempotente: si el nodo nuevo ya esta en el grafo, la op se salta ("ya"). Con CFG['dry'] solo
 # localiza las anclas (lo usa el job 20 de lecturas) y no crea ni conecta nada.

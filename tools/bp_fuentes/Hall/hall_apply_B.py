@@ -3,7 +3,7 @@ import json
 # Sin `result = run()` (gotcha 493). Un param que ya existe levanta "Param already exists!" -> T() lo atrapa (gotcha 70).
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
-PLAN = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall/hall_director_plan.json'
+PLAN = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall/hall_director_plan.json'
 LOG = []
 def T(name, payload):
     try:

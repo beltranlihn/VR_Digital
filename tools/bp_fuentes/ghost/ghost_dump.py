@@ -8,8 +8,8 @@ import json
 # SOLO_RESPALDO = False -> con el PIE DETENIDO: marca, guarda con ruta explicita y escribe el JSON.
 SOLO_RESPALDO = False
 NOTE = 'grabado por Beltran, sesion 2026-10-01 (v2, stride 34)'
-SPEC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ghost/ghost_spec.json'
-DIR = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ghost/'
+SPEC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ghost/ghost_spec.json'
+DIR = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ghost/'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 LOG = []

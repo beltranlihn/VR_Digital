@@ -30,7 +30,7 @@ PIVOT = None
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 SC = 'editor_toolset.toolsets.scene.SceneTools.'
 AT = 'editor_toolset.toolsets.asset.AssetTools.'
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 ERRS = []
 
 def T(n, p):

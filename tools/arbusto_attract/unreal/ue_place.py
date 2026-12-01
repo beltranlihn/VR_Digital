@@ -2,7 +2,7 @@ import json
 # ue_place.py - (execute_tool_script) places the actors of plan_place.json in the OPEN level (Test_Arbustos). Idempotent: an
 # actor whose label exists is only re-set (mesh, material, transform). Transforms in Unreal TEXT format on the root component
 # (the JSON form writes only X), and read back. Never raises.
-DIRP = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Arbustos/'
+DIRP = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Arbustos/'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AT = 'editor_toolset.toolsets.actor.ActorTools.'

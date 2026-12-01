@@ -6,7 +6,7 @@
 # una malla por llamada. Bounds Scale 1,2 y el material van en el COMPONENTE del BP (tk51_bp.py), no en la malla.
 import json
 MALLA='SM_MindClaro_Near_SC'
-SRC='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ParaImportar/MindClaro/'+('Ameba/' if MALLA.startswith('SM_Ameba') else 'Claro/')   # 9 mallas: 7 del claro + SM_Ameba_SC + SM_AmebaMotes_SC (Bounds Scale 3 va en el componente)
+SRC='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ParaImportar/MindClaro/'+('Ameba/' if MALLA.startswith('SM_Ameba') else 'Claro/')   # 9 mallas: 7 del claro + SM_Ameba_SC + SM_AmebaMotes_SC (Bounds Scale 3 va en el componente)
 DST='/Game/SoulCharger/ObraV7/Modelos/MindClaro'
 OT='editor_toolset.toolsets.object.ObjectTools.'
 AS='editor_toolset.toolsets.asset.AssetTools.'

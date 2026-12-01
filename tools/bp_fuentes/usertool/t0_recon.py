@@ -84,7 +84,7 @@ def run():
         out['tool.exists']=T(AT+'exists',{'path':'/Game/SoulCharger/Mechanics/UserTool/BP_UserTool_SC'})
         out['vo12c.exists']=T(AT+'exists',{'path':'/Game/SoulCharger/Mechanics/Breath/Audio/VO_12c'})
         out['errores']=ERRS
-        T(AT+'write_file',{'file_path':'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/recon.json','content':json.dumps(out,indent=1,default=str)})
+        T(AT+'write_file',{'file_path':'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/recon.json','content':json.dumps(out,indent=1,default=str)})
         return {'claves':len(out),'errores':ERRS[:12],'level':out['level']}
     except BaseException as e:
         return {'errores':ERRS[:12]+['run :: '+str(e)[:300]]}

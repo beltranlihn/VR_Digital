@@ -28,7 +28,7 @@ def run():
             c=str(cl).split('.')[-1][:-2]
             rows.append(str(lab)+' | '+c+' | '+loc+' | '+rp.split('PersistentLevel.')[-1])
         res={'errores':ERRS,'level':lv,'n':len(rows),'rows':rows}
-        T(AT+'write_file',{'file_path':'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoElegante/out/actores.json','content':json.dumps(res,indent=1)})
+        T(AT+'write_file',{'file_path':'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoElegante/out/actores.json','content':json.dumps(res,indent=1)})
         return res
     except BaseException as e:
         return {'errores':ERRS+['run :: '+str(e)[:300]]}

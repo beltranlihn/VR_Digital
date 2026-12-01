@@ -6,7 +6,7 @@ ST = 'editor_toolset.toolsets.scene.SceneTools.'
 AT = 'editor_toolset.toolsets.actor.ActorTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
-MAPA = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/tk41_mapa.json'
+MAPA = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/tk41_mapa.json'
 def T(name, payload):
     try:
         return execute_tool(name, json.dumps(payload))['returnValue']

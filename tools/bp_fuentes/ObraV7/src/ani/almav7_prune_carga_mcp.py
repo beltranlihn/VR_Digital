@@ -7,7 +7,7 @@ import json
 #     Beltran del laboratorio; no se pisan. Arreglos: primero vacios, despues llenos (gotcha 141);
 #  3. compila y lee de vuelta.
 # NO guarda: el guardado va aparte, con la ruta explicita, despues de mirar el resultado.
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/'
 BPP = '/Game/SoulCharger/ObraV7/Blueprints/BP_AlmaV7_SC'
 BP = {'refPath': BPP + '.BP_AlmaV7_SC'}
 CDO = {'refPath': BPP + '.Default__BP_AlmaV7_SC_C'}

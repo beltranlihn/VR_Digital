@@ -4,7 +4,7 @@ AS='editor_toolset.toolsets.asset.AssetTools.'
 SC='editor_toolset.toolsets.scene.SceneTools.'
 BT='editor_toolset.toolsets.blueprint.BlueprintTools.'
 AT='editor_toolset.toolsets.actor.ActorTools.'
-OUT='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/'
+OUT='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/'
 ERR=[]
 def T(n,p):
     try:

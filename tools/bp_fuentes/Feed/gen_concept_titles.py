@@ -5,7 +5,7 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np, os, json, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-F = r"C:/Users/beltr/Desktop/Alma Digital Studio/Rito Digital Visual/TypeWriter/fonts/retro/Michroma.ttf"
+F = r"D:/Studio/02_Proyectos/06_VR Development/Recursos/fonts/retro/Michroma.ttf"
 WORDS = sys.argv[1:] or ['AWARENESS', 'LOVE', 'ATTRACTION', 'LIVE', 'DEEP', 'MIND']
 def render(text, size, track, W=2048, H=512, yc=251):
     f = ImageFont.truetype(F, size)

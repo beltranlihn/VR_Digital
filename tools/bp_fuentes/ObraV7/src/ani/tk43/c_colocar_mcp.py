@@ -10,7 +10,7 @@ ROLES = [('P30_0', BP4, 'prueba_30cm', 0.0, 1.0, 0.0), ('P30_1', BP4, 'prueba_30
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 ST = 'editor_toolset.toolsets.scene.SceneTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
-MAPA = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/tk41_mapa.json'
+MAPA = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/tk41_mapa.json'
 LOG = []
 def T(name, payload):
     try:

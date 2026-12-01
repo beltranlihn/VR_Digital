@@ -10,7 +10,7 @@ INI = 0
 FIN = 80
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 SC = 'editor_toolset.toolsets.scene.SceneTools.'
-D = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/dump/'
+D = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/dump/'
 def G(f, a):
     try:
         return execute_tool(f, json.dumps(a))['returnValue']

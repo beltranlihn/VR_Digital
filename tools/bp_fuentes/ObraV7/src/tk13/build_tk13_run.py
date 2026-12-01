@@ -8,8 +8,8 @@ AS = 'editor_toolset.toolsets.asset.AssetTools.'
 AT = 'editor_toolset.toolsets.actor.ActorTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 ST = 'editor_toolset.toolsets.scene.SceneTools.'
-SPEC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/src/tk13/spec_tk13.json'
-OUTF = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/tk13_build.json'
+SPEC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/src/tk13/spec_tk13.json'
+OUTF = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/tk13_build.json'
 LOG = []
 STRUCTS = {'Vector': '/Script/CoreUObject.Vector', 'LinearColor': '/Script/CoreUObject.LinearColor', 'Rotator': '/Script/CoreUObject.Rotator',
            'Transform': '/Script/CoreUObject.Transform'}

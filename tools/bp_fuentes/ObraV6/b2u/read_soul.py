@@ -2,7 +2,7 @@ import json
 OT='editor_toolset.toolsets.object.ObjectTools.'
 AT='editor_toolset.toolsets.actor.ActorTools.'
 AS='editor_toolset.toolsets.asset.AssetTools.'
-OUT='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/b2_soul_comps.json'
+OUT='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/b2_soul_comps.json'
 LOG=[]
 def T(n,p):
     try: return True,execute_tool(n,json.dumps(p))['returnValue']

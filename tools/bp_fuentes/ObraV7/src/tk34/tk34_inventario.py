@@ -8,7 +8,7 @@ import json
 BT='editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS='editor_toolset.toolsets.asset.AssetTools.'
 EA='EditorToolset.EditorAppToolset.'
-O='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/tk34_inv/'
+O='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/tk34_inv/'
 BPS=['/Game/SoulCharger/Mechanics/Mind/Blueprints/BP_MindDirector_SC.BP_MindDirector_SC',
      '/Game/SoulCharger/Mechanics/Mind/Blueprints/BP_LovingCell_SC.BP_LovingCell_SC',
      '/Game/SoulCharger/Mechanics/Mind/Blueprints/BP_FluidMedium_SC.BP_FluidMedium_SC']

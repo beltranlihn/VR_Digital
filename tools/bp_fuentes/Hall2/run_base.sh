@@ -1,6 +1,6 @@
 #!/bin/bash
 # uso: run_base.sh <tag> '<json>'   → renders/base_<tag>.png (comparación) + renders/base_<tag>_overlay.png
-S="/c/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall2"
+S="/d/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall2"
 B="/c/Program Files/Blender Foundation/Blender 5.2/blender.exe"
 TAG="$1"; J="${2:-{\}}"
 "$B" --background --factory-startup --python "$(cygpath -w "$S/scripts/base_study.py")" -- "$(cygpath -w "$S/renders/base")" 64 "$J" > "$S/renders/logbase.txt" 2>&1

@@ -1,5 +1,5 @@
-C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\metaball_opt\out\UECommandLine_mbperf.txt: 1 file pushed, 0 skipped. 0.2 MB/s (42 bytes in 0.000s)
-C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\metaball_opt\out\UECommandLine_mbperf.txt: 1 file pushed, 0 skipped. 0.2 MB/s (42 bytes in 0.000s)
+D:\Studio\02_Proyectos\06_VR Development\VR Unreal\tools\metaball_opt\out\UECommandLine_mbperf.txt: 1 file pushed, 0 skipped. 0.2 MB/s (42 bytes in 0.000s)
+D:\Studio\02_Proyectos\06_VR Development\VR Unreal\tools\metaball_opt\out\UECommandLine_mbperf.txt: 1 file pushed, 0 skipped. 0.2 MB/s (42 bytes in 0.000s)
 linea de comandos: ../../../VR_Test/VR_Test.uproject -MBPerf
   /sdcard/Android/data/com.almadigital.metaballmesh/files/UnrealGame/VR_Test -> ../../../VR_Test/VR_Test.uproject -MBPerf
   /sdcard/UnrealGame/VR_Test -> ../../../VR_Test/VR_Test.uproject -MBPerf

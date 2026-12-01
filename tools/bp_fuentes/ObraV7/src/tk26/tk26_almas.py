@@ -4,7 +4,7 @@ import json
 AS='editor_toolset.toolsets.asset.AssetTools.'
 OT='editor_toolset.toolsets.object.ObjectTools.'
 SC='editor_toolset.toolsets.scene.SceneTools.'
-O='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+O='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 LV='/Game/SoulCharger/ObraV7/Maps/V7_Hall'
 P=LV+'.V7_Hall:PersistentLevel.'
 MAT='/Game/SoulCharger/ObraV7/Materials/ProtoSoul/M_ProtoSoulV7_SC.M_ProtoSoulV7_SC'

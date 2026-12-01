@@ -1,5 +1,5 @@
 import json,re
-SRC=open(r'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/.claude/skills/unreal-vr/scripts/breath_air.dsl',encoding='utf-8').read()
+SRC=open(r'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/.claude/skills/unreal-vr/scripts/breath_air.dsl',encoding='utf-8').read()
 READ=json.load(open('graphs_dump.json'))
 def tok(s):
     s=re.sub(r';;[^\n]*','',s)

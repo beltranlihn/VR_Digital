@@ -4,8 +4,8 @@ AS = 'editor_toolset.toolsets.asset.AssetTools.'
 AT = 'editor_toolset.toolsets.actor.ActorTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 ST = 'editor_toolset.toolsets.scene.SceneTools.'
-SPEC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/src/t12/soul_spec.json'
-OUTF = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/t12_build.json'
+SPEC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/src/t12/soul_spec.json'
+OUTF = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/t12_build.json'
 LOG = []
 STRUCTS = {'Vector': '/Script/CoreUObject.Vector', 'LinearColor': '/Script/CoreUObject.LinearColor', 'Rotator': '/Script/CoreUObject.Rotator',
            'Transform': '/Script/CoreUObject.Transform'}

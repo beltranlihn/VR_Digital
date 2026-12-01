@@ -15,7 +15,7 @@ P = {'sm': M + 'SM_Sensor4_SC.SM_Sensor4_SC', 'sk': M + 'SK_Sensor4_SC.SK_Sensor
      'mi': MAT + 'MI_Sensor4_SC.MI_Sensor4_SC', 'mw': MAT + 'M_Sensor4Waves_SC.M_Sensor4Waves_SC',
      'comp': '/Game/SoulCharger/ObraV7/Blueprints/BPC_ArmadoV7_SC.BPC_ArmadoV7_SC_C'}
 XF = {'location': {'x': 70.0, 'y': 80.0, 'z': 150.0}, 'rotation': {'pitch': 0.0, 'yaw': 180.0, 'roll': 0.0}, 'scale': {'x': 3.0, 'y': 3.0, 'z': 3.0}}
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/armado_prueba_result.json'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/armado_prueba_result.json'
 ST = 'editor_toolset.toolsets.scene.SceneTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AT = 'editor_toolset.toolsets.actor.ActorTools.'

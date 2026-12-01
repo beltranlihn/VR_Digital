@@ -1,5 +1,5 @@
 import json, ast, sys
-sys.path.insert(0, r"C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/tools/unreal")
+sys.path.insert(0, r"D:/Studio/02_Proyectos/06_VR Development/VR Unreal/tools/unreal")
 from partitura_def import P
 VARS=[(n, t, v, c) for (n,t,v,c,d) in P]
 S = '''import json

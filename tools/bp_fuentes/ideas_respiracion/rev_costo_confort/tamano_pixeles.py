@@ -5,7 +5,7 @@ debajo de ~2 px, el brillo pico de la mota depende de donde cae el centro respec
 UNA vez por pixel; el MSAA 4x suaviza el borde del quad, no el sombreado interior) -> centelleo al moverse."""
 import os, sys
 import numpy as np
-sys.path.insert(0, r"C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\.claude\skills\unreal-vr\scripts")
+sys.path.insert(0, r"D:\Studio\02_Proyectos\06_VR Development\VR Unreal\.claude\skills\unreal-vr\scripts")
 import breath_air_model as am
 sd = am.seeds(); eye = np.zeros(3)
 def pv(T, Ein, Eout):

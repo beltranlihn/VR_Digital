@@ -5,7 +5,7 @@ import json, time
 AT = 'editor_toolset.toolsets.asset.AssetTools.'
 SMT = 'editor_toolset.toolsets.static_mesh.StaticMeshTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
-SRC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/import_cm/PaletaDibujo/planB/SM_PaletteTerr4_Cupula_SC.fbx'
+SRC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/import_cm/PaletaDibujo/planB/SM_PaletteTerr4_Cupula_SC.fbx'
 DIRM = '/Game/SoulCharger/ObraV7/Modelos/PaletaDibujo'
 NOM = 'SM_PaletteTerr4_Cupula_SC'
 DEFS = ['/Script/UnrealEd.Default__FbxImportUI:StaticMeshImportData', '/Script/UnrealEd.Default__FbxStaticMeshImportData']

@@ -26,7 +26,7 @@ metadata:
 
 **Why:** sin luz direccional, el 3D sale de las piezas, las juntas y el volumen horneado. Nada debe depender de las luces de la escena.
 
-**Después (mismo día):** contenedor rehecho y la carga en 3 opciones (A canal, B segmentos, C líneas); Beltrán eligió **B** (segmentos: atrás sin carga, adelante y del color de su etapa al cargar; sus valores en `web/hud-lab/presets/Beltran_2026-11-23.json`), almas con el shader de Alma en el lab, armado por grupos (primero lo blanco del frente; el interior de las piezas en su color, no oscuro). *"Super. Ahí está. Guarda y deja listo para yo decirle al Director que importe"* → 📦 `ParaImportar/HUD3` (LEEME con el contrato del material; tracker `.claude/skills/blender-3d/assets/hud3.md`); video y fotos en el escritorio `Soul Charger - Modelos nuevos/8 HUD y contenedor/`.
+**Después (mismo día):** contenedor rehecho y la carga en 3 opciones (A canal, B segmentos, C líneas); Beltrán eligió **B** (segmentos: atrás sin carga, adelante y del color de su etapa al cargar; sus valores en `web/hud-lab/presets/Beltran_2026-11-23.json`), almas con el shader de Alma en el lab, armado por grupos (primero lo blanco del frente; el interior de las piezas en su color, no oscuro). *"Super. Ahí está. Guarda y deja listo para yo decirle al Director que importe"* → 📦 `ParaImportar/HUD3` (LEEME con el contrato del material; tracker `.claude/skills/blender-3d/assets/hud3.md`); video y fotos en `D:\Studio\02_Proyectos\06_VR Development\Soul Charger - Modelos nuevos/8 HUD y contenedor/`.
 
 **How to apply:**
 - Paquete LISTO; Beltrán le dice al Director que importe (no mandarlo yo).

@@ -4,7 +4,7 @@
 import sys
 import numpy as np
 from PIL import Image
-VIEJO = r"C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\VR_Test\Saved\ClaudeScripts\ParaImportar\PaletaDibujo\T_PaletteTerr4_BC.png"
+VIEJO = r"D:\Studio\02_Proyectos\06_VR Development\VR Unreal\VR_Test\Saved\ClaudeScripts\ParaImportar\PaletaDibujo\T_PaletteTerr4_BC.png"
 a = np.asarray(Image.open(VIEJO).convert("RGB")).astype(int)
 b = np.asarray(Image.open(sys.argv[1]).convert("RGB")).astype(int)
 print("tamanos", a.shape, b.shape)

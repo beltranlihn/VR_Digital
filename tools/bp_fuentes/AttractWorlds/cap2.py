@@ -6,7 +6,7 @@ AS = 'editor_toolset.toolsets.asset.AssetTools.'
 NAME = '__NAME__'
 VIEWS = __VIEWS__
 SKIP = __SKIP__
-DIR = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/AttractWorlds2/cap/'
+DIR = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/AttractWorlds2/cap/'
 def run():
     out = []
     try:

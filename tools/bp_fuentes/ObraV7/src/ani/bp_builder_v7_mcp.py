@@ -3,7 +3,7 @@ import json
 # con tres agregados: el tipo de asset sale del spec (ActorComponent para BPC_ArmadoV7_SC), los dispatchers y los defaults del
 # CDO (despues de compilar: add_variable -> compile -> set_properties). Idempotente; nunca levanta.
 # Uso: poner SPECF en el spec que toque (out/ani/armadov7_spec.json o out/ani/almav7_spec.json) y pegar entero.
-SPECF = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/armadov7_spec.json'
+SPECF = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/armadov7_spec.json'
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'

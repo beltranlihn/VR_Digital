@@ -6,7 +6,7 @@ SC = 'editor_toolset.toolsets.scene.SceneTools.'
 AT = 'editor_toolset.toolsets.actor.ActorTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/ensayo_export.json'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/ensayo_export.json'
 LVS = ['/Game/Test_Entering', '/Game/Test_Heart', '/Game/Test_Fluid', '/Game/Test_Sequencer', '/Game/NeuralCanvas/Maps/L_TBTest_SC']
 LOG = []
 def T(name, payload):

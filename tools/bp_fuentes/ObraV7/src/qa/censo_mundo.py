@@ -6,7 +6,7 @@ PIE = False
 CLAVES = ['BP_HallDirector_SC', 'BP_Obra_SC', 'BP_ObraV7_SC', 'BP_ObraMarcaV7_SC', 'BP_StageRunner_SC', 'BP_HallRunner_SC',
           'BP_Alma_SC', 'BP_SoulHUD3D_SC', 'BP_VRPawn_SC', 'BP_BreathStage_SC', 'BP_HeartManager_SC', 'BP_LovingCell_SC',
           'BP_Sequencer_SC', 'BP_TBDirector_NC', 'BP_BioHub']
-R0 = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/'
+R0 = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/'
 ST = 'editor_toolset.toolsets.scene.SceneTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 LOG = []

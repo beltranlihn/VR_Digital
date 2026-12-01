@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OUT = os.path.join(ROOT, 'VR_Test', 'Saved', 'ClaudeScripts', 'InnerCanvas', 'tex')
-F = r"C:/Users/beltr/Desktop/Alma Digital Studio/Rito Digital Visual/TypeWriter/fonts/retro/Michroma.ttf"
+F = r"D:/Studio/02_Proyectos/06_VR Development/Recursos/fonts/retro/Michroma.ttf"
 
 
 def render(text, size, track, W=2048, H=512, yc=251):

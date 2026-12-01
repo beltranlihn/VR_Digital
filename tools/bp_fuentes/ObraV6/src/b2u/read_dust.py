@@ -2,7 +2,7 @@ import json
 OT='editor_toolset.toolsets.object.ObjectTools.'
 MT='editor_toolset.toolsets.material.MaterialTools.'
 AS='editor_toolset.toolsets.asset.AssetTools.'
-OUT='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/b2_dust_expr.json'
+OUT='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/b2_dust_expr.json'
 M='/Game/SoulCharger/ObraV6/Materials/M_V6TravelDust_SC.M_V6TravelDust_SC'
 LOG=[]
 def T(n,p):

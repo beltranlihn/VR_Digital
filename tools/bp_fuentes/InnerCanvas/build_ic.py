@@ -7,7 +7,7 @@ BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 AT = 'editor_toolset.toolsets.actor.ActorTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
-SPEC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/InnerCanvas/ic_spec.json'
+SPEC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/InnerCanvas/ic_spec.json'
 LOG = []
 STRUCTS = {'Vector': '/Script/CoreUObject.Vector', 'LinearColor': '/Script/CoreUObject.LinearColor', 'Rotator': '/Script/CoreUObject.Rotator'}
 

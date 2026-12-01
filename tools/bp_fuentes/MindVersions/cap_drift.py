@@ -7,7 +7,7 @@ NAME = 'drift'
 KEEP = 3
 SKIP = 12
 PITCH = -6
-DIR = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/MindVersions/'
+DIR = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/MindVersions/'
 def run():
     out = []
     try:

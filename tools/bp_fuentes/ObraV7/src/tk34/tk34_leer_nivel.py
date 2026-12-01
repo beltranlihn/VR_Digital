@@ -2,7 +2,7 @@
 # con is_dirty del anterior): cada actor (clase, etiqueta, tags, transform) y, de los que importan para el hang, sus valores de
 # instancia. Escribe out/tk30_<nivel>.json. Se corre en V7_LovingDrift (copia de Test_Mind_Drift) y en V7_Loving (respaldo).
 import json
-O='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+O='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 OT='editor_toolset.toolsets.object.ObjectTools.'
 AS='editor_toolset.toolsets.asset.AssetTools.'
 AT='editor_toolset.toolsets.actor.ActorTools.'

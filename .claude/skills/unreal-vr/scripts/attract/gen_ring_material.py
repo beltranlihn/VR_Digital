@@ -2,7 +2,7 @@
 # Escribe los Custom y el plan attract_ring_build.json; lo arma apply_attract_material.py (generico por plan).
 # Custom Primitive Data: RA 0 = (Radio cm, Ancho cm, Alfa, Suavidad del borde) · RC 4 = (color RGB, brillo).
 import json
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/'
 VS = r'''
 float2 d = LP.xy / max(length(LP.xy), 0.0001);
 float r = RA.x + (UV.y - 0.5) * RA.y;

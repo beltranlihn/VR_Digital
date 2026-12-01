@@ -8,9 +8,9 @@ AT = 'editor_toolset.toolsets.asset.AssetTools.'
 SM = 'editor_toolset.toolsets.static_mesh.StaticMeshTools.'
 SK = 'editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools.'
 TX = 'editor_toolset.toolsets.texture.TextureTools.'
-SRC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ParaImportar/'
+SRC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ParaImportar/'
 # 2026-11-23 04:10: los FBX de objetos, portal y panel salen de la copia EN CM de ART (los de ParaImportar estan en metros).
-SRC_CM = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/import_cm/'
+SRC_CM = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/import_cm/'
 DST = '/Game/SoulCharger/ObraV7/Modelos/'
 ERRS = []
 

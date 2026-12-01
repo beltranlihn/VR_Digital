@@ -2,7 +2,7 @@
 # VISIBLES (bHidden false) cuyos bounds quedan cerca de la camara o cruzan la linea de mirada; tambien los "hilos" verticales
 # (bounds muy finos y altos). Escribe out/tk23_cerca.json. El DebugStart 3 lo pone el turno en la instancia SIN guardar.
 import json
-R0='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+R0='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 OT='editor_toolset.toolsets.object.ObjectTools.'
 AS='editor_toolset.toolsets.asset.AssetTools.'
 AT='editor_toolset.toolsets.actor.ActorTools.'

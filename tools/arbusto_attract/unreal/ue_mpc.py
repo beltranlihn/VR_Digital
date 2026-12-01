@@ -1,7 +1,7 @@
 import json
 # ue_mpc.py - (execute_tool_script) creates/updates MPC_ArbCampo_SC from mpc_campo.json (keeps the ids, adds missing scalars,
 # never changes a value that already exists: those are Beltran's). Never raises.
-DIRP = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Arbustos/'
+DIRP = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Arbustos/'
 MT = 'editor_toolset.toolsets.material.MaterialTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'

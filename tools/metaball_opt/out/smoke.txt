@@ -68,5 +68,5 @@ lanzando la Obra (Speed 4, tope 1800 s)...
   StageOutro, por fin propio = true
   StageOutro, por fin propio = true
   errores de Blueprint: 0
-reporte: C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\VR_Test\Saved\Smoke\smoke_20261123-021430.json
+reporte: D:\Studio\02_Proyectos\06_VR Development\VR Unreal\VR_Test\Saved\Smoke\smoke_20261123-021430.json
 EXIT 0

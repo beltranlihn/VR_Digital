@@ -4,7 +4,7 @@ import json
 BT='editor_toolset.toolsets.blueprint.BlueprintTools.'
 AT='editor_toolset.toolsets.asset.AssetTools.'
 BPP='__BP__'
-DSL='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/__DSL__'
+DSL='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/__DSL__'
 ONLY=__ONLY__
 ERRS=[]
 def T(n,p):

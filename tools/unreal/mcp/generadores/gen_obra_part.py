@@ -1,5 +1,5 @@
 import json, ast, sys
-sys.path.insert(0, r"C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/tools/unreal")
+sys.path.insert(0, r"D:/Studio/02_Proyectos/06_VR Development/VR Unreal/tools/unreal")
 from partitura_def import P
 MAPPED = {'Aviso_Dur': 'DiscTime', 'Carga_Dur': 'ChargeTimes', 'Res_Explorar': 'ExploreT', 'Res_Cortafuegos': 'ShareFW', 'Res_Tope': 'ResultsTime',
           'Comp_Nado': 'SwimTime', 'Comp_Lejos': 'AwayTime', 'Creditos_Dur': 'CreditsTime', 'Sim_EtapaMax': 'SimStageMax', 'Dibujo_Corte': 'DrawCutT', 'Dibujo_TopeTrasCorte': 'DrawCutWait'}
@@ -94,7 +94,7 @@ LOAD = %r
 STAGETIMES = %r
 SPECS = %r
 SAVE = %r
-DUMP = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/dump/obrapart_%s.json'
+DUMP = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/dump/obrapart_%s.json'
 def run():
     out = {}
     try:

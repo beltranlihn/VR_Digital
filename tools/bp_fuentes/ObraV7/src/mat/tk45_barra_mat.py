@@ -12,7 +12,7 @@ import json
 #   MaterialTools.recompile(M_ScanPlat_SC)  -> grep del log nuevo: 'Failed to compile|missing input|error'
 #   AssetTools.save_assets(['/Game/SoulCharger/ObraV7/Materials/PlataformaEscaneo/M_ScanPlat_SC'])
 # Generar el plan antes: python plan_v7_mat.py  ·  prueba en seco: python dryrun_v7_mat.py (TODO OK, 26/26).
-PLAN = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/mat/plan_scanplat.json'
+PLAN = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/mat/plan_scanplat.json'
 MATR = '/Game/SoulCharger/ObraV7/Materials/PlataformaEscaneo/M_ScanPlat_SC.M_ScanPlat_SC'
 SOLO = 'ScanPlatPS'
 MT = 'editor_toolset.toolsets.material.MaterialTools.'

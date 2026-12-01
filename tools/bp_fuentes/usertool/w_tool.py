@@ -4,7 +4,7 @@ import json
 BT='editor_toolset.toolsets.blueprint.BlueprintTools.'
 AT='editor_toolset.toolsets.asset.AssetTools.'
 BPP='/Game/SoulCharger/Mechanics/UserTool/BP_UserTool_SC.BP_UserTool_SC'
-DSL='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/usertool.dsl'
+DSL='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/usertool.dsl'
 ONLY=['ToolPose','PushColor','ToolHide','ToolMount','ToolAttach','ToolApply','ToolMorph','ToolAnim','ToolTick','ShowMando','ToSensor','SetSensorColor','Release','ConstructionScript']
 ERRS=[]
 def T(n,p):

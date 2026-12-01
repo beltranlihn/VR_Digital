@@ -38,7 +38,7 @@ CONOCIDOS_OBRA = ['BP_BreathAir_SC']            # p. ej. ['BP_ChargeFx_SC'] en l
 CONTROL_PEGAR = ''             # nombre EXACTO de un actor del PIE para colgarlo de la camara a proposito (control positivo)
 RELOJ = ('BP_Obra_SC_C_0', 'TourT')   # (nombre EXACTO del actor, variable float; V7: BP_ObraV7_SC_C_0) para medir el tiempo de mundo; si no esta, GameState
 CAPTURAS = False
-R0 = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/'
+R0 = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/'
 # -----------------------------------------------------------------------------------------
 
 OT = 'editor_toolset.toolsets.object.ObjectTools.'

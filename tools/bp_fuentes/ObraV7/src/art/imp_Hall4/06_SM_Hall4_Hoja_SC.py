@@ -1,4 +1,4 @@
-CFG = {'PKG': 'Hall4', 'KIND': 'sm', 'ASSET': 'SM_Hall4_Hoja_SC', 'FILE': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ParaImportar/Hall4/SM_Hall4_Hoja_SC.fbx', 'COMBINE': True, 'TANGENTES': False, 'SRGB': True, 'NORMALMAP': False, 'BOUNDS_EXT': 0.0}
+CFG = {'PKG': 'Hall4', 'KIND': 'sm', 'ASSET': 'SM_Hall4_Hoja_SC', 'FILE': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ParaImportar/Hall4/SM_Hall4_Hoja_SC.fbx', 'COMBINE': True, 'TANGENTES': False, 'SRGB': True, 'NORMALMAP': False, 'BOUNDS_EXT': 0.0}
 # imp_plantilla.py (ART) — cuerpo de los scripts de importación que genera preparar_paquete.py. Arriba de esto va
 # `CFG = {...}` (PKG, KIND sk|sm|tx|final, ASSET, FILE, COMBINE, TANGENTES, SRGB, NORMALMAP).
 # Para ProgrammaticToolset.execute_tool_script. NO termina con result = run(). Un asset por script. IDEMPOTENTE: si el asset
@@ -12,7 +12,7 @@ SKT = 'editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools.'
 TXT = 'editor_toolset.toolsets.texture.TextureTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 DST = '/Game/SoulCharger/ObraV7/Modelos/' + CFG['PKG']
-OUTJ = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/imp_' + CFG['PKG'] + '_ue.json'
+OUTJ = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/imp_' + CFG['PKG'] + '_ue.json'
 SK_DEFS = ['/Script/UnrealEd.Default__FbxImportUI:SkeletalMeshImportData', '/Script/UnrealEd.Default__FbxSkeletalMeshImportData']
 SK_NEW = {'bImportMorphTargets': True, 'morphThresholdPosition': 0.0001, 'normalImportMethod': 'FBXNIM_ImportNormalsAndTangents'}
 SM_DEFS = ['/Script/UnrealEd.Default__FbxImportUI:StaticMeshImportData', '/Script/UnrealEd.Default__FbxStaticMeshImportData']

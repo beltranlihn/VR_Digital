@@ -1,1 +1,1 @@
-LISTO SM_ElegE_SC verts=108161 tris=215680 uv=6 caras_arriba=1.0000 -> C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoElegante/SM_ElegE_SC.fbx
+LISTO SM_ElegE_SC verts=108161 tris=215680 uv=6 caras_arriba=1.0000 -> D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoElegante/SM_ElegE_SC.fbx

@@ -7,7 +7,7 @@ AS = 'editor_toolset.toolsets.asset.AssetTools.'
 SC = 'editor_toolset.toolsets.scene.SceneTools.'
 BPP = '/Game/SoulCharger/Obra/BP_Obra_SC'
 BP = BPP + '.BP_Obra_SC'
-DIR = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/'
+DIR = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/'
 ERRS = []
 LOG = []
 def T(n, p):

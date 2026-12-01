@@ -1,6 +1,6 @@
 # the two new Hall lines for the scan (drafts): Alma's voice and recipe, straight from ElevenLabs, no processing
 import json, os, sys, wave
-ROOT = r'C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal'
+ROOT = r'D:\Studio\02_Proyectos\06_VR Development\VR Unreal'
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'innercanvas'))
 import gen_vo_ic as ic
 OUT = os.path.join(ROOT, 'web', 'charge-lab', 'audio')

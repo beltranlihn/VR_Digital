@@ -5,7 +5,7 @@ import json
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 BP = '/Game/SoulCharger/Mechanics/Hall/BP_HallAmbience_SC.BP_HallAmbience_SC'
-F = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall/dsl_txt/AmbEventGraph_v2.txt'
+F = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall/dsl_txt/AmbEventGraph_v2.txt'
 LOG = []
 def T(name, payload):
     try:

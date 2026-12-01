@@ -145,7 +145,7 @@ def compile_bp(bp):
 def read_dsl(g):
     ok, s = T(BT + 'read_graph_dsl', {'graph': {'refPath': g}})
     return str(s) if ok else None
-CFG = {'job': '28d_corr1_audio_cirugia', 'out': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/28d_corr1_audio_cirugia.json', 'ops': [{'op': 'insert_after', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_ObraV6_SC.BP_ObraV6_SC', 'graph': 'V6Run', 'anchor': 'CallFunction|V6TitleTick', 'new': ['CallFunction|V6AmbPick', 'CallFunction|V6AmbTick', 'CallFunction|V6SfxTick']}]}
+CFG = {'job': '28d_corr1_audio_cirugia', 'out': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/28d_corr1_audio_cirugia.json', 'ops': [{'op': 'insert_after', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_ObraV6_SC.BP_ObraV6_SC', 'graph': 'V6Run', 'anchor': 'CallFunction|V6TitleTick', 'new': ['CallFunction|V6AmbPick', 'CallFunction|V6AmbTick', 'CallFunction|V6SfxTick']}]}
 def op_insert(g, ns, src_node, new_ids, res):
     outp = pin(src_node, 'out', 'then')
     if outp is None:

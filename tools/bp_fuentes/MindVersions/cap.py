@@ -7,7 +7,7 @@ NAME = '__NAME__'
 KEEP = __KEEP__
 SKIP = __SKIP__
 PITCH = __PITCH__
-DIR = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/MindVersions/'
+DIR = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/MindVersions/'
 def run():
     out = []
     try:

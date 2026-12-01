@@ -20,7 +20,7 @@ def canary():
     if not ok: return -1
     return len([1 for x in acts if 'Test_Entering.Test_Entering:PersistentLevel.' in (x['refPath'] if isinstance(x, dict) else str(x))])
 def blocks():
-    ok,s=T(AT+'read_file',{'file_path':'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/vida/vida_dsl.txt'})
+    ok,s=T(AT+'read_file',{'file_path':'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/vida/vida_dsl.txt'})
     out=[]; cur=None; body=[]
     for ln in s.split('\n'):
         if ln.startswith(';; ===== GRAFO: ') and not ln.startswith(';; ===== GRAFO: <'):

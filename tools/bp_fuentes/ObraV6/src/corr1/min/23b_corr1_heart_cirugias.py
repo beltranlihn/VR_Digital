@@ -145,7 +145,7 @@ def compile_bp(bp):
 def read_dsl(g):
     ok, s = T(BT + 'read_graph_dsl', {'graph': {'refPath': g}})
     return str(s) if ok else None
-CFG = {'job': '23b_corr1_heart_cirugias', 'out': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/23b_corr1_heart_cirugias.json', 'ops': [{'op': 'insert_first', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_StageRecognizing_V6_SC.BP_StageRecognizing_V6_SC', 'graph': 'SReMech', 'new': 'CallFunction|SReGate'}, {'op': 'set_pin', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_StageRecognizing_V6_SC.BP_StageRecognizing_V6_SC', 'graph': 'SRePrep', 'anchor': 'Class|BPHeartManagerSC|SetAutoHand', 'pin': 'bAutoHand', 'value': 'true', 'getter': 'Variables|A-Autor|GetYes'}]}
+CFG = {'job': '23b_corr1_heart_cirugias', 'out': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/23b_corr1_heart_cirugias.json', 'ops': [{'op': 'insert_first', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_StageRecognizing_V6_SC.BP_StageRecognizing_V6_SC', 'graph': 'SReMech', 'new': 'CallFunction|SReGate'}, {'op': 'set_pin', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_StageRecognizing_V6_SC.BP_StageRecognizing_V6_SC', 'graph': 'SRePrep', 'anchor': 'Class|BPHeartManagerSC|SetAutoHand', 'pin': 'bAutoHand', 'value': 'true', 'getter': 'Variables|A-Autor|GetYes'}]}
 def op_insert(g, ns, src_node, new_ids, res):
     outp = pin(src_node, 'out', 'then')
     if outp is None:

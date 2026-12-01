@@ -1,6 +1,6 @@
 # Revisor: cuanto aire queda visible si el usuario mira hacia abajo (al sensor) de forma sostenida.
 import sys
-sys.path.insert(0, r"C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/.claude/skills/unreal-vr/scripts")
+sys.path.insert(0, r"D:/Studio/02_Proyectos/06_VR Development/VR Unreal/.claude/skills/unreal-vr/scripts")
 import numpy as np
 import breath_air_model as m
 sd = m.seeds()

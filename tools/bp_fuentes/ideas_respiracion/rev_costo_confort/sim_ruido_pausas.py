@@ -20,7 +20,7 @@ import sys
 
 import numpy as np
 
-RAIZ = r"C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal"
+RAIZ = r"D:\Studio\02_Proyectos\06_VR Development\VR Unreal"
 sys.path.insert(0, os.path.join(RAIZ, ".claude", "skills", "unreal-vr", "scripts"))
 import breath_air_model as am  # noqa: E402
 

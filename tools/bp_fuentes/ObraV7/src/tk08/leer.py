@@ -3,7 +3,7 @@ import json
 BT='editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS='editor_toolset.toolsets.asset.AssetTools.'
 OT='editor_toolset.toolsets.object.ObjectTools.'
-O='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+O='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 BPS={
  'Hall':('/Game/SoulCharger/Hall/Blueprints/BP_HallDirector_SC.BP_HallDirector_SC',['HallSpawnBell','HallTickLead','HallEnterIntro','HallEnterReturn','HallEnterExit','HallDoor','HallTickDoors','HallTickWalk','HallTickTouch','EventGraph']),
  'Lights':('/Game/SoulCharger/Hall/Blueprints/BP_HallLights_SC.BP_HallLights_SC',['PushMPC']),

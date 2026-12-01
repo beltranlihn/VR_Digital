@@ -9,7 +9,7 @@ MI='editor_toolset.toolsets.material_instance.MaterialInstanceTools.'
 MP='/Game/SoulCharger/Mechanics/Pacer/M_Pacer_SC.M_Pacer_SC'
 MAT={'refPath':MP}
 CUS=MP+':MaterialExpressionCustom_0'
-D='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/'
+D='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/'
 PARAMS=[('ProgCount',0.0),('ProgValue',0.0),('ProgRadius',-0.035),('ProgAmt',1.0)]
 ERRS=[]
 def T(n,p):

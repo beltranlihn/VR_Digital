@@ -1,7 +1,7 @@
 import json
 # bp_builder.py - generico: crea un BP (Actor) y agrega variables (categoria, instance-editable) y funciones con parametros desde
 # un spec JSON en disco (SPECF). Idempotente; nunca levanta. Copia de MindVersions/build_mind.py.
-SPECF = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/AlmaLab/almalab_spec.json'
+SPECF = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/AlmaLab/almalab_spec.json'
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 LOG = []

@@ -6,7 +6,7 @@ el mundo) y respecto de la cabeza. El SpeedFade del VS solo mira el movimiento p
 el arrastre del marco con retardo."""
 import math, os, sys
 import numpy as np
-sys.path.insert(0, r"C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\.claude\skills\unreal-vr\scripts")
+sys.path.insert(0, r"D:\Studio\02_Proyectos\06_VR Development\VR Unreal\.claude\skills\unreal-vr\scripts")
 import breath_air_model as am
 FPS = 72.0; DT = 1 / FPS; EYE = np.array([0.0, 0.0, 120.0])
 sd = am.seeds()

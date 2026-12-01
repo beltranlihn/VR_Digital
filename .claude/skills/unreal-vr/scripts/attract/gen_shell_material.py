@@ -4,7 +4,7 @@
 # Custom Primitive Data: SH 0 = (Alfa, Pulso, Ondulacion cm, Venas) · SC 4 = (color RGB, brillo).
 # VS: ondula la membrana por su normal (WPO en mundo). PS: tinte + venas lentas (patron suave que deriva) + pulso.
 import json
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/'
 VS = r'''
 float t = View.GameTime;
 float3 q = LP * 0.04;

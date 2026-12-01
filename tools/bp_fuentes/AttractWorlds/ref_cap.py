@@ -7,7 +7,7 @@ OT = 'editor_toolset.toolsets.object.ObjectTools.'
 NAME = '__NAME__'
 VIEWS = __VIEWS__
 EYEZ = __EYEZ__
-DIR = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/AttractWorlds/ref/'
+DIR = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/AttractWorlds/ref/'
 def run():
     out = {}
     try:

@@ -4,7 +4,7 @@ import json
 EA='EditorToolset.EditorAppToolset.'
 AS='editor_toolset.toolsets.asset.AssetTools.'
 OT='editor_toolset.toolsets.object.ObjectTools.'
-DIR='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/caps/'
+DIR='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/caps/'
 D='/Game/SoulCharger/ObraV7/UEDPIE_0_L_SoulCharger_V7.L_SoulCharger_V7:PersistentLevel.BP_ObraV7_SC_C_0'
 TAG='on'
 VIEWS=[('raiz',-450.53,76.97),('ojo',-450.53,196.97)]

@@ -1,7 +1,7 @@
 import json
 BP='/Game/SoulCharger/ObraV7/Blueprints/BP_ObjetosLab_SC.BP_ObjetosLab_SC'
 INST={'refPath':'/Game/SoulCharger/ObraV7/Maps/Test_V7Objetos.Test_V7Objetos:PersistentLevel.BP_ObjetosLab_SC_C_0'}
-D='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+D='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 TPS=[('Lab_MandoR',90,-259,132,1.0),('Lab_MandoL',90,-331,132,1.0),('Lab_Sensor1',90,-277,132,1.0),('Lab_Sensor2',90,-313,132,1.0),('Lab_Paleta',90,-295,132,0.635)]
 BT='editor_toolset.toolsets.blueprint.BlueprintTools.'
 def T(n,a):

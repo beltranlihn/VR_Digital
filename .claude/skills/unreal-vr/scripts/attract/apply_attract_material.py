@@ -7,7 +7,7 @@ MT = 'editor_toolset.toolsets.material.MaterialTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 LOG = []
-DIR = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/'
+DIR = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/'
 # El plan a armar: attract_mote_build.json (chorros) o attract_ring_build.json (ondas). Con 'outputs' en el plan, las
 # salidas se cablean desde ahi; sin 'outputs', el cableado de los chorros (MoteVS/MoteAlphaVS/MotePS/MoteOpPS).
 PLAN = 'attract_shell_build.json'

@@ -2,7 +2,7 @@
 import json
 AS='editor_toolset.toolsets.asset.AssetTools.'
 OT='editor_toolset.toolsets.object.ObjectTools.'
-O='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+O='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 INST='/Game/SoulCharger/ObraV7/L_SoulCharger_V7.L_SoulCharger_V7:PersistentLevel.BP_Obra_SC_C_0'
 CDO='/Game/SoulCharger/ObraV7/Blueprints/BP_ObraV7_SC.Default__BP_ObraV7_SC_C'
 TAG='dir_obra'

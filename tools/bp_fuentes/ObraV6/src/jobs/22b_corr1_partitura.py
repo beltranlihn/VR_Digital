@@ -215,7 +215,7 @@ def read_dsl(g):
     return str(s) if ok else None
 
 # ======== job 22b_corr1_partitura (armado por src/corr1/b/make_jobs_corr1.py: no editar a mano)
-CFG = {'job': '22b_corr1_partitura', 'out': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/22b_corr1_partitura.json', 'da': '/Game/SoulCharger/ObraV6/Partitura/DA_Partitura_V6.DA_Partitura_V6', 'da_pkg': '/Game/SoulCharger/ObraV6/Partitura/DA_Partitura_V6', 'valores': {'Attr_HangSeVa': 1.5, 'Attr_HangSaleA': 0.5, 'Attr_HangSaleTope': 20.0, 'Attr_CodaCola': 2.5}, 'indices': {'Instr_Tope': (1, 20.0)}}
+CFG = {'job': '22b_corr1_partitura', 'out': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/22b_corr1_partitura.json', 'da': '/Game/SoulCharger/ObraV6/Partitura/DA_Partitura_V6.DA_Partitura_V6', 'da_pkg': '/Game/SoulCharger/ObraV6/Partitura/DA_Partitura_V6', 'valores': {'Attr_HangSeVa': 1.5, 'Attr_HangSaleA': 0.5, 'Attr_HangSaleTope': 20.0, 'Attr_CodaCola': 2.5}, 'indices': {'Instr_Tope': (1, 20.0)}}
 # tpl_partitura.py - cuerpo del job 22b: los tiempos de la tanda en DA_Partitura_V6 (regla 12: un tiempo no va como numero en un
 # grafo). Va DESPUES de 21 (las filas nuevas tienen que existir en BP_PartituraV6_SC y estar compiladas) y de 22 (su CDO).
 # Escribe solo el DA; un arreglo (Instr_Tope) se lee entero, se cambia el indice y se escribe entero. Relee todo al final.

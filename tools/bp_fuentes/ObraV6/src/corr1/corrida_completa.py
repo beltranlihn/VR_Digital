@@ -1,6 +1,6 @@
 # corrida completa de L_SoulCharger_V6 en -game: -V6Auto -V6Speed=3 -V6Smoke (corta en V6 END); cuenta errores de Blueprint
 import os, re, subprocess, time
-R = r"C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal"
+R = r"D:\Studio\02_Proyectos\06_VR Development\VR Unreal"
 log = os.path.join(R, r"VR_Test\Saved\ClaudeScripts\ObraV6\out\corr1_completa.log")
 if os.path.exists(log): os.remove(log)
 p = subprocess.Popen([r"C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe", os.path.join(R, r"VR_Test\VR_Test.uproject"),

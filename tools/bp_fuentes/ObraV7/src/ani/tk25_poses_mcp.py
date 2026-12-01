@@ -1,7 +1,7 @@
 import json
 # tk25_poses_mcp.py (ANI, TK-25) - execute_tool_script, SOLO LECTURA, con V7_Entering abierto (editor, no PIE).
 # Vuelca las poses de mundo de los TargetPoints de Alma, el blob, el pacer, el PlayerStart y las dos Almas a out/ani/tk25_poses.json.
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/tk25_poses.json'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/tk25_poses.json'
 ST = 'editor_toolset.toolsets.scene.SceneTools.'
 AT = 'editor_toolset.toolsets.actor.ActorTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'

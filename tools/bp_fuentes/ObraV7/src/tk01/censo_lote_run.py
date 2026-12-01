@@ -4,7 +4,7 @@ AS='editor_toolset.toolsets.asset.AssetTools.'
 OT='editor_toolset.toolsets.object.ObjectTools.'
 AT='editor_toolset.toolsets.actor.ActorTools.'
 SC='editor_toolset.toolsets.scene.SceneTools.'
-O='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+O='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 LVS=["/Game/SoulCharger/Hall/Maps/Test_Hall", "/Game/SoulCharger/ObraV7/Maps/V7_Hall", "/Game/SoulCharger/Mechanics/Breath/Maps/Test_Breath", "/Game/SoulCharger/ObraV7/Maps/V7_Entering", "/Game/SoulCharger/Mechanics/Heart/Maps/Test_Heart", "/Game/SoulCharger/ObraV7/Maps/V7_Recognizing", "/Game/SoulCharger/Mechanics/Mind/Maps/Test_Mind", "/Game/SoulCharger/ObraV7/Maps/V7_Loving", "/Game/SoulCharger/Mechanics/Sequencer/Maps/Test_Sequencer", "/Game/SoulCharger/ObraV7/Maps/V7_Attracting", "/Game/SoulCharger/Mechanics/Draw/Maps/Test_Draw", "/Game/SoulCharger/ObraV7/Maps/V7_Surrounding", "/Game/SoulCharger/Obra/L_SoulCharger_Obra"]
 ERR=[]
 def T(n,p):

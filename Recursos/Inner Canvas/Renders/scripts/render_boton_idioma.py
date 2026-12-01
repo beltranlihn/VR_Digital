@@ -7,7 +7,7 @@ import traceback
 
 import bpy
 
-SKILL = r"C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\.claude\skills\blender-3d\scripts"
+SKILL = r"D:\Studio\02_Proyectos\06_VR Development\VR Unreal\.claude\skills\blender-3d\scripts"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import fit_cam  # noqa: E402

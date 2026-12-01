@@ -1,7 +1,7 @@
 import json
 # bp_builder.py - copia TAL CUAL de tools/alma_lab/unreal/bp_builder.py (crea el BP Actor + variables + funciones desde un spec JSON). SPECF se reemplaza al llamarlo.
 # un spec JSON en disco (SPECF). Idempotente; nunca levanta. Copia de MindVersions/build_mind.py.
-SPECF = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoLomas/spec_director.json'
+SPECF = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoLomas/spec_director.json'
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 LOG = []
@@ -81,7 +81,7 @@ def run():
     except BaseException as e:
         out['err'] = str(e)[:300]
     try:
-        execute_tool('editor_toolset.toolsets.asset.AssetTools.write_file', json.dumps({'file_path': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoLomas/out/bp_director.json', 'content': json.dumps(out)}))
+        execute_tool('editor_toolset.toolsets.asset.AssetTools.write_file', json.dumps({'file_path': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoLomas/out/bp_director.json', 'content': json.dumps(out)}))
     except BaseException:
         pass
     return out

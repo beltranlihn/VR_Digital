@@ -4,7 +4,7 @@ WHICH = '__WHICH__'
 MT = 'editor_toolset.toolsets.material.MaterialTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
-D = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/AttractWorlds/'
+D = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/AttractWorlds/'
 def run():
     try:
         sp = json.loads(execute_tool(AS + 'read_file', json.dumps({'file_path': D + 'spec_' + WHICH + '.json'}))['returnValue'])

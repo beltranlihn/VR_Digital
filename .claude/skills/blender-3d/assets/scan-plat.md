@@ -8,7 +8,7 @@ Una plataforma que flota frente a la persona. Pone las dos manos sobre las silue
   - el armado por mitades, *"Perfe"*;
   - antes, la velocidad (0,9 s).
 - 📦 Paquete en `VR_Test/Saved/ClaudeScripts/ParaImportar/PlataformaEscaneo/`, con LEEME, prueba reimportada y video.
-- Fotos y video en el escritorio: `Soul Charger - Modelos nuevos/7 Plataforma de escaneo/`.
+- Fotos y video en `D:\Studio\02_Proyectos\06_VR Development\Soul Charger - Modelos nuevos/7 Plataforma de escaneo/`.
 - ⬜ Unreal: al Director, **solo cuando Beltrán lo diga**.
 
 ## Fuente y parámetros

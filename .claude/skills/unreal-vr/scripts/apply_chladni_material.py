@@ -33,7 +33,7 @@ def run():
     return {'err': 'run :: ' + str(e)[:300], 'log': LOG}
 def run2():
     out = {}
-    ok, txt = T(AS + 'read_file', {'file_path': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/chladni_build.json'})
+    ok, txt = T(AS + 'read_file', {'file_path': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/chladni_build.json'})
     if not ok:
         return {'err': 'no pude leer el plan', 'log': LOG}
     plan = json.loads(txt)
@@ -144,7 +144,7 @@ def run2():
                 continue
             cust[d] = r['refPath']
         ref = cust[d]
-        ok, code = T(AS + 'read_file', {'file_path': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/' + c['code_file']})
+        ok, code = T(AS + 'read_file', {'file_path': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/' + c['code_file']})
         S(ref, {'Description': d, 'OutputType': c['outputType'], 'Code': code})
         S(ref, {'Inputs': []})
         S(ref, {'Inputs': [{'inputName': e['name']} for e in c['inputs']]})

@@ -73,7 +73,7 @@ REQ = %r
 CORTES = %r
 RALMA = %r
 SPECS = %r
-DUMP = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/dump/runner_out.json'
+DUMP = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/dump/runner_out.json'
 def run():
     out = {}
     try:

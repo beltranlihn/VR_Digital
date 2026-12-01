@@ -6,8 +6,8 @@ description: Commitear y pushear el proyecto Soul Charger a GitHub. Usar cuando 
 # Commit Soul Charger → GitHub (mínimo de tokens)
 
 Repo privado `beltranlihn/VR_DigitalSanctuary` (`origin`), rama de trabajo **`core/esqueleto`** (la actual; no `main`).
-Root: la raíz del repo (`git rev-parse --show-toplevel`; en el PC de Beltrán, `Escritorio/Alma Digital Studio/Projects/VR Unreal`).
-Trabaja en dos PC: **al empezar en uno, con Unreal cerrado, `git pull` y después `python tools/pc_nuevo/sincronizar_memoria.py`.**
+Root: la raíz del repo (`git rev-parse --show-toplevel`; en el PC de Beltrán, `D:\Studio\02_Proyectos\06_VR Development\VR Unreal`).
+Desde 2026-12-01 Beltrán trabaja en **un solo PC** (el del Escritorio se retiró). La memoria igual se respalda en `.claude/memoria/` con este commit.
 
 **Ejecutá directo, sin explorar estado. No corras `git status`/`log`/`diff` salvo que algo falle.**
 

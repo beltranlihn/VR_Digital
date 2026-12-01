@@ -215,7 +215,7 @@ def read_dsl(g):
     return str(s) if ok else None
 
 # ======== job 28d_corr1_audio_cirugia (armado por src/corr1/b/make_jobs_corr1.py: no editar a mano)
-CFG = {'job': '28d_corr1_audio_cirugia', 'out': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/28d_corr1_audio_cirugia.json', 'ops': [{'op': 'insert_after', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_ObraV6_SC.BP_ObraV6_SC', 'graph': 'V6Run', 'anchor': 'CallFunction|V6TitleTick', 'new': ['CallFunction|V6AmbPick', 'CallFunction|V6AmbTick', 'CallFunction|V6SfxTick']}]}
+CFG = {'job': '28d_corr1_audio_cirugia', 'out': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/28d_corr1_audio_cirugia.json', 'ops': [{'op': 'insert_after', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_ObraV6_SC.BP_ObraV6_SC', 'graph': 'V6Run', 'anchor': 'CallFunction|V6TitleTick', 'new': ['CallFunction|V6AmbPick', 'CallFunction|V6AmbTick', 'CallFunction|V6SfxTick']}]}
 # tpl_cirugia.py - cuerpo de los jobs de CIRUGIA de la tanda (CFG['ops']). Regla 10: un grafo existente no se reescribe; cada op toca
 # uno o dos nodos y reconecta. Idempotente: si el nodo nuevo ya esta en el grafo, la op se salta ("ya"). Con CFG['dry'] solo
 # localiza las anclas (lo usa el job 20 de lecturas) y no crea ni conecta nada.

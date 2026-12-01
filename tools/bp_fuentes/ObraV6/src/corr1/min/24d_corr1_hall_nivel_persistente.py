@@ -145,7 +145,7 @@ def compile_bp(bp):
 def read_dsl(g):
     ok, s = T(BT + 'read_graph_dsl', {'graph': {'refPath': g}})
     return str(s) if ok else None
-CFG = {'nivel': '/Game/SoulCharger/ObraV6/L_SoulCharger_V6', 'delta': 0, 'pasos': [{'do': 'set', 'que': 'HallRingFit en Soul_V6', 'cls': 'BP_SoulV6_SC_C', 'values': {'HallRingFit': 1.0}}], 'job': '24d_corr1_hall_nivel_persistente', 'out': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/24d_corr1_hall_nivel_persistente.json'}
+CFG = {'nivel': '/Game/SoulCharger/ObraV6/L_SoulCharger_V6', 'delta': 0, 'pasos': [{'do': 'set', 'que': 'HallRingFit en Soul_V6', 'cls': 'BP_SoulV6_SC_C', 'values': {'HallRingFit': 1.0}}], 'job': '24d_corr1_hall_nivel_persistente', 'out': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/24d_corr1_hall_nivel_persistente.json'}
 import math
 import re
 def num(x, d=0.0):

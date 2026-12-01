@@ -1,5 +1,5 @@
 import sys, numpy as np
-sys.path.insert(0, r"C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/.claude/skills/unreal-vr/scripts")
+sys.path.insert(0, r"D:/Studio/02_Proyectos/06_VR Development/VR Unreal/.claude/skills/unreal-vr/scripts")
 import sim_vida as sv, vida_model as vm
 L=np.array([0,-vm.IPD/2,0.]); R=np.array([0,vm.IPD/2,0.])
 def estados():

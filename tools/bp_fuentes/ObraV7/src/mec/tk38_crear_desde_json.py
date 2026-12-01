@@ -4,7 +4,7 @@ import json, time
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 SC = 'editor_toolset.toolsets.scene.SceneTools.'
-O = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+O = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 HF = '/Game/SoulCharger/ObraV7/Blueprints'
 LBP = HF + '/BP_ObjetosLab_SC.BP_ObjetosLab_SC'
 NEUTRO = '/Game/SoulCharger/Shared/QuestController/Test_QuestCtrl'

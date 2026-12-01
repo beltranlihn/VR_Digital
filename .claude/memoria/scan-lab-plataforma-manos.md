@@ -50,6 +50,6 @@ metadata:
 
 - Velocidad: armado 0,9 s, desarmado 0,72 s (perilla `asmTime`). Beltrán: "Perfe".
 
-**📦 LISTO PARA IMPORTAR (2026-11-23):** `VR_Test/Saved/ClaudeScripts/ParaImportar/PlataformaEscaneo/` (LEEME, SK con 6 mitades por hueso + 37 morphs del plano, SM, aros, textura SDF de manos, prueba reimportada). Video y fotos en el escritorio: `Soul Charger - Modelos nuevos/7 Plataforma de escaneo/`. Tracker `.claude/skills/blender-3d/assets/scan-plat.md`. Al Director SOLO cuando Beltrán diga.
+**📦 LISTO PARA IMPORTAR (2026-11-23):** `VR_Test/Saved/ClaudeScripts/ParaImportar/PlataformaEscaneo/` (LEEME, SK con 6 mitades por hueso + 37 morphs del plano, SM, aros, textura SDF de manos, prueba reimportada). Video y fotos en `D:\Studio\02_Proyectos\06_VR Development\Soul Charger - Modelos nuevos/7 Plataforma de escaneo/`. Tracker `.claude/skills/blender-3d/assets/scan-plat.md`. Al Director SOLO cuando Beltrán diga.
 
 El hang queda guardado como estaba (`web/hang-lab`, versión A): [[hang-lab-botones-alma]]. Línea de diseño: [[direccion-de-arte-objetos-2026-11-21]], [[sensor-v4-piedra-en-capas]].

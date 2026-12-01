@@ -7,7 +7,7 @@ EA = 'EditorToolset.EditorAppToolset.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 L = '/Game/SoulCharger/EntornoLomas/Maps/Test_EntornoLomas.Test_EntornoLomas:PersistentLevel.'
-B = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoLomas/'
+B = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoLomas/'
 def canary():
     try:
         return len(execute_tool('editor_toolset.toolsets.scene.SceneTools.find_actors', json.dumps({'name': '', 'tag': '', 'collision_channels': []}))['returnValue'] or [])

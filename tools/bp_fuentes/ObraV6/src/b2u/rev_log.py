@@ -1,5 +1,5 @@
 import re, sys, datetime
-L = r"C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/Logs/VR_Test.log"
+L = r"D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/Logs/VR_Test.log"
 ds = sys.argv[1]; stop = sys.argv[2] if len(sys.argv) > 2 else None
 lines = open(L, encoding='utf-8', errors='replace').read().splitlines()
 st = max(i for i, l in enumerate(lines) if 'V6: arranque, DebugStage = %s' % ds in l)

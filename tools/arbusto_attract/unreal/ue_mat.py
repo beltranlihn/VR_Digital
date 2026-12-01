@@ -2,7 +2,7 @@ import json
 # ue_mat.py - (execute_tool_script) builds ONE material from spec_<WHICH>.json. Idempotent (finds params by name, helpers by
 # Desc, Customs by Description); never raises; returns only text keys and simple values. Based on AttractWorlds/mat_builder2.py.
 WHICH = '__WHICH__'
-DIRP = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Arbustos/'
+DIRP = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Arbustos/'
 MT = 'editor_toolset.toolsets.material.MaterialTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'

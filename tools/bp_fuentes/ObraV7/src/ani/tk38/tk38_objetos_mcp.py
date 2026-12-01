@@ -5,8 +5,8 @@ import json
 # GUARDA solo ese BP nuevo (no toca ningun asset existente). Antes, en el mismo turno: ArmarDesdeCero en el componente
 # (writer_v7_mcp.py con out/ani/armadov7_dsl_tk38.json + bp_builder_v7_mcp.py con out/ani/armadov7_spec.json).
 IDX = 0
-SPEC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/tk38_objetos_spec.json'
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/tk38_obj_'
+SPEC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/tk38_objetos_spec.json'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/tk38_obj_'
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'

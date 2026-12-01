@@ -10,7 +10,7 @@ BORRAR = False              # primero en False: solo informa referencias; despue
 AT = 'editor_toolset.toolsets.asset.AssetTools.'
 SK = 'editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
-SRC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/import_cm/'
+SRC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/import_cm/'
 DST = '/Game/SoulCharger/ObraV7/Modelos/'
 CASOS = {   # clave: (carpeta, malla, morphs esperados)
     'ContenedorHUD': ('ContenedorHUD', 'SK_Contenedor_SC', 45),
@@ -120,7 +120,7 @@ def run():
         rep.update({'import': ok, 'renombres': ren, 'morphs': len(morphs), 'esperados': esperados,
                     'bounds': T(SK + 'get_bounds', {'mesh': m})[1], 'tomas': largos,
                     'pasa': len(morphs) == esperados and not faltan and not sobran})
-        T(AT + 'write_file', {'file_path': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/tk09_' + SOLO + '.json', 'content': json.dumps(rep, indent=1)})
+        T(AT + 'write_file', {'file_path': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/tk09_' + SOLO + '.json', 'content': json.dumps(rep, indent=1)})
         return {'errores': ERRS[:10], 'pasa': rep['pasa'], 'morphs': rep['morphs'], 'faltan': faltan[:5], 'sobran': sobran[:5],
                 'slots_iguales': rep.get('antes_slots') == rep['despues_slots'], 'mats_iguales': rep.get('antes_mats') == rep['despues_mats'], 'lod_igual': rep.get('antes_lod') == rep['despues_lod'],
                 'tomas': largos, 'renombres': len(ren), 'json': 'out/tk09_' + SOLO + '.json'}

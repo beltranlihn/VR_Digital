@@ -8,7 +8,7 @@ AS = 'editor_toolset.toolsets.asset.AssetTools.'
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 DA = '/Game/SoulCharger/Obra/Partitura/DA_Partitura_Obra.DA_Partitura_Obra'
 PB = '/Game/SoulCharger/Obra/Partitura/BP_Partitura_SC.BP_Partitura_SC'
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/dump/partitura_live.json'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/dump/partitura_live.json'
 def run():
     vs = execute_tool(BT + 'list_variables', json.dumps({'blueprint': {'refPath': PB}}))['returnValue']
     names = [v['name'] if isinstance(v, dict) and 'name' in v else str(v) for v in vs]

@@ -8,7 +8,7 @@ Rehacer con cuidado el HUD2 y el contenedor del paquete v2, que en Unreal se ve�
   - El HUD: *"Perfeecto"*.
   - La opción B y el armado: *"Super. Ahí está"*.
 - 📦 Paquete en `VR_Test/Saved/ClaudeScripts/ParaImportar/HUD3/` (LEEME, prueba reimportada y video).
-- Video y fotos en el escritorio: `Soul Charger - Modelos nuevos/8 HUD y contenedor/`.
+- Video y fotos en `D:\Studio\02_Proyectos\06_VR Development\Soul Charger - Modelos nuevos/8 HUD y contenedor/`.
 - ⬜ Unreal: Beltrán se lo pasa él mismo al Director.
 
 ## Construcción (`HUD3/scripts/gen_hud4.py`, Blender sin interfaz)

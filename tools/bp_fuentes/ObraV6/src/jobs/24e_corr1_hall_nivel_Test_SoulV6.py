@@ -215,7 +215,7 @@ def read_dsl(g):
     return str(s) if ok else None
 
 # ======== job 24e_corr1_hall_nivel_Test_SoulV6 (armado por src/corr1/b/make_jobs_corr1.py: no editar a mano)
-CFG = {'nivel': '/Game/SoulCharger/ObraV6/Maps/Test_SoulV6', 'delta': 0, 'pasos': [{'do': 'set', 'que': 'HallRingFit en SoulV6_Test', 'cls': 'BP_SoulV6_SC_C', 'values': {'HallRingFit': 1.0}}], 'job': '24e_corr1_hall_nivel_Test_SoulV6', 'out': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/24e_corr1_hall_nivel_Test_SoulV6.json'}
+CFG = {'nivel': '/Game/SoulCharger/ObraV6/Maps/Test_SoulV6', 'delta': 0, 'pasos': [{'do': 'set', 'que': 'HallRingFit en SoulV6_Test', 'cls': 'BP_SoulV6_SC_C', 'values': {'HallRingFit': 1.0}}], 'job': '24e_corr1_hall_nivel_Test_SoulV6', 'out': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/24e_corr1_hall_nivel_Test_SoulV6.json'}
 # tpl_nivel.py - cuerpo de los jobs de NIVEL de la tanda (valores de INSTANCIA y actores colocados). CFG['nivel'] = el nivel que
 # tiene que estar abierto (canario: si es otro, no toca nada). Cuenta los actores antes y despues y compara con CFG['delta'].
 # Pasos (CFG['pasos']):

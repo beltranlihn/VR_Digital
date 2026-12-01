@@ -2,7 +2,7 @@ import json
 # writer_v7_mcp.py (ANI) - COPIA de tools/alma_lab/unreal/writer_mcp.py (vacia cada grafo de la lista y lo escribe entero:
 # "grafo vacio = se escribe completo"). Cambia PATH y deja el resultado tambien en un json al lado.
 # Uso: PATH = out/ani/armadov7_dsl.json (componente nuevo) o out/ani/almav7_dsl.json (la piel). Pegar entero.
-PATH = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/armadov7_dsl.json'
+PATH = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/armadov7_dsl.json'
 RES = PATH.replace('.json', '_write_result.json')
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'

@@ -50,7 +50,7 @@ def run():
         for g in ('EventGraph','UserConstructionScript','PacerPlay'):
             ok,d=T(BT+'read_graph_dsl',{'graph':{'refPath':BPP+':'+g}}); out['bp.dsl.'+g]=d
         out['errores']=ERRS
-        T(AT+'write_file',{'file_path':'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/pacer_read.json','content':json.dumps(out,indent=1,default=str)})
+        T(AT+'write_file',{'file_path':'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/pacer_read.json','content':json.dumps(out,indent=1,default=str)})
         return {'claves':len(out),'customs':cus,'pacer':out.get('pacer.inst'),'ritmo':out.get('pacer.inst.vals'),'errores':ERRS[:8]}
     except BaseException as e:
         return {'errores':ERRS[:8]+['run :: '+str(e)[:300]]}

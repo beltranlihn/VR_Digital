@@ -8,7 +8,7 @@ import json
 # set_properties exige `values` como TEXTO JSON (gotcha 483).
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
-PLAN = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/oceano/draw_sea_bp.json'
+PLAN = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/oceano/draw_sea_bp.json'
 LOG = []
 def T(name, payload):
     try:

@@ -3,7 +3,7 @@
 # lo unico que leen los materiales de Hall2), Hall2 y sus componentes visibles, los V7Off ocultos, y la foto
 # (CaptureEditorImage; HighResShot no sale con el editor en segundo plano, TK-26). Escribe out/tk29_leer.json. No guarda.
 import json
-O='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+O='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 OT='editor_toolset.toolsets.object.ObjectTools.'
 AS='editor_toolset.toolsets.asset.AssetTools.'
 AT='editor_toolset.toolsets.actor.ActorTools.'

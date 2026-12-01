@@ -1,7 +1,7 @@
 import json
 # ue_mi.py - (execute_tool_script) creates/updates ONE material instance from mi_values.json. Placeholder: __NAME__.
 NAME = '__NAME__'
-DIRP = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Arbustos/'
+DIRP = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Arbustos/'
 FOLDER = '/Game/SoulCharger/Mechanics/Arbustos/Materials'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 MI = 'editor_toolset.toolsets.material_instance.MaterialInstanceTools.'

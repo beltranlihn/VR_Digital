@@ -18,7 +18,7 @@ def run():
     except BaseException as e:
         out['err'] = str(e)[:300]
     try:
-        execute_tool('editor_toolset.toolsets.asset.AssetTools.write_file', json.dumps({'file_path': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoLomas/out/%s.json', 'content': json.dumps(out)}))
+        execute_tool('editor_toolset.toolsets.asset.AssetTools.write_file', json.dumps({'file_path': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoLomas/out/%s.json', 'content': json.dumps(out)}))
     except BaseException:
         pass
     return out

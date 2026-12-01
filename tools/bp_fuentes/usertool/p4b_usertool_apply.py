@@ -6,7 +6,7 @@ OT='editor_toolset.toolsets.object.ObjectTools.'
 SC='editor_toolset.toolsets.scene.SceneTools.'
 AT='editor_toolset.toolsets.asset.AssetTools.'
 LVL='/Game/SoulCharger/Obra/L_SoulCharger_Obra.L_SoulCharger_Obra:PersistentLevel.'
-IN='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/usertool_vals.json'
+IN='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/usertool_vals.json'
 ERRS=[]
 def T(n,p):
     try:

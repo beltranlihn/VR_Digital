@@ -7,7 +7,7 @@ AT='editor_toolset.toolsets.asset.AssetTools.'
 ST='/Game/SoulCharger/Mechanics/Breath/BP_BreathStage_SC.BP_BreathStage_SC'
 HM='/Game/SoulCharger/Mechanics/Heart/BP_HeartManager_SC.BP_HeartManager_SC'
 LVL='/Game/SoulCharger/Obra/L_SoulCharger_Obra.L_SoulCharger_Obra:PersistentLevel.'
-OUT='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/obra_check.json'
+OUT='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/obra_check.json'
 ERRS=[]
 def T(n,p):
     try:

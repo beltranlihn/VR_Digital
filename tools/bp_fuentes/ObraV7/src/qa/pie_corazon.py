@@ -19,7 +19,7 @@ AC = 'editor_toolset.toolsets.actor.ActorTools.'
 EA = 'EditorToolset.EditorAppToolset.'
 SC = 'editor_toolset.toolsets.scene.SceneTools.'
 LG = 'EditorToolset.LogsToolset.'
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/qa_corazon_'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/qa_corazon_'
 LOG = []
 
 

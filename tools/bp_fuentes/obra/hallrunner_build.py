@@ -8,7 +8,7 @@ SC = 'editor_toolset.toolsets.scene.SceneTools.'
 PKG = '/Game/SoulCharger/Obra/BP_HallRunner_SC'
 BP = PKG + '.BP_HallRunner_SC'
 LVL = '/Game/SoulCharger/Mechanics/Hall/Test_Hall'
-SRC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/hallrunner.json'
+SRC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/hallrunner.json'
 XF0 = {'location': {'x': 0, 'y': 0, 'z': 0}, 'rotation': {'x': 0, 'y': 0, 'z': 0, 'w': 1}, 'scale': {'x': 1, 'y': 1, 'z': 1}}
 LOG = []
 def T(name, payload):

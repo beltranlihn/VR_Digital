@@ -145,7 +145,7 @@ def compile_bp(bp):
 def read_dsl(g):
     ok, s = T(BT + 'read_graph_dsl', {'graph': {'refPath': g}})
     return str(s) if ok else None
-CFG = {'job': '22b_corr1_partitura', 'out': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/22b_corr1_partitura.json', 'da': '/Game/SoulCharger/ObraV6/Partitura/DA_Partitura_V6.DA_Partitura_V6', 'da_pkg': '/Game/SoulCharger/ObraV6/Partitura/DA_Partitura_V6', 'valores': {'Attr_HangSeVa': 1.5, 'Attr_HangSaleA': 0.5, 'Attr_HangSaleTope': 20.0, 'Attr_CodaCola': 2.5}, 'indices': {'Instr_Tope': (1, 20.0)}}
+CFG = {'job': '22b_corr1_partitura', 'out': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/22b_corr1_partitura.json', 'da': '/Game/SoulCharger/ObraV6/Partitura/DA_Partitura_V6.DA_Partitura_V6', 'da_pkg': '/Game/SoulCharger/ObraV6/Partitura/DA_Partitura_V6', 'valores': {'Attr_HangSeVa': 1.5, 'Attr_HangSaleA': 0.5, 'Attr_HangSaleTope': 20.0, 'Attr_CodaCola': 2.5}, 'indices': {'Instr_Tope': (1, 20.0)}}
 def run():
     res = {'job': CFG['job']}
     try:

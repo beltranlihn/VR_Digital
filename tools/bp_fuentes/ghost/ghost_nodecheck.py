@@ -6,7 +6,7 @@ import json
 # exactos, con candidatos por la ultima palabra. Se pega ENTERO. Nunca levanta excepcion.
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
-IDS = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ghost/node_ids.json'
+IDS = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ghost/node_ids.json'
 CTX = {'ghost_player': '/Game/SoulCharger/Mechanics/Ghost/BP_GhostPlayer_SC.BP_GhostPlayer_SC:GhReset',
        'ghost_recorder': '/Game/SoulCharger/Mechanics/Ghost/BP_GhostRecorder_SC.BP_GhostRecorder_SC:RcBoot'}
 

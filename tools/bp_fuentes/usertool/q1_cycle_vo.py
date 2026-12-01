@@ -6,7 +6,7 @@ BT='editor_toolset.toolsets.blueprint.BlueprintTools.'
 AT='editor_toolset.toolsets.asset.AssetTools.'
 BPP='/Game/SoulCharger/Mechanics/Breath/BP_BreathStage_SC.BP_BreathStage_SC'
 BP={'refPath':BPP}
-DSL='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/cycle_vo_dsl.txt'
+DSL='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/cycle_vo_dsl.txt'
 NEW=[('bCycleVO','bool','0-Contrato',True),('InhaleCueAt','float','0-Contrato',True),('CueLead','float','0-Contrato',True),
      ('bPacerCued','bool','Z-Estado',False),('CueStep','int','Z-Estado',False)]
 OBJ=[('HoldSound','0-Contrato'),('ExhaleSound','0-Contrato')]

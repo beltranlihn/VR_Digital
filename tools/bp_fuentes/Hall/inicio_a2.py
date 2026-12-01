@@ -5,7 +5,7 @@ SC = 'editor_toolset.toolsets.scene.SceneTools.'
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 BP = '/Game/SoulCharger/Mechanics/Hall/BP_HallDirector_SC.BP_HallDirector_SC'
-DIR = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall/dsl_txt/'
+DIR = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall/dsl_txt/'
 GRAPHS = ['HallEnterIntro', 'HallWalk', 'HallEnterExit']
 LOG = []
 def T(name, payload):

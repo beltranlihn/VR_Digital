@@ -145,7 +145,7 @@ def compile_bp(bp):
 def read_dsl(g):
     ok, s = T(BT + 'read_graph_dsl', {'graph': {'refPath': g}})
     return str(s) if ok else None
-CFG = {'nivel': '/Game/SoulCharger/ObraV6/Maps/V6_Hall', 'delta': 0, 'pasos': [{'do': 'set', 'que': 'las perillas nuevas del guion en la instancia', 'cls': 'BP_StageHall_V6_SC_C', 'values': {'RingFrom': 15, 'RingForce': 17, 'RingUntil': 24, 'RingNearCm': 5.0}}], 'job': '24c_corr1_hall_nivel_V6_Hall', 'out': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/24c_corr1_hall_nivel_V6_Hall.json'}
+CFG = {'nivel': '/Game/SoulCharger/ObraV6/Maps/V6_Hall', 'delta': 0, 'pasos': [{'do': 'set', 'que': 'las perillas nuevas del guion en la instancia', 'cls': 'BP_StageHall_V6_SC_C', 'values': {'RingFrom': 15, 'RingForce': 17, 'RingUntil': 24, 'RingNearCm': 5.0}}], 'job': '24c_corr1_hall_nivel_V6_Hall', 'out': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/24c_corr1_hall_nivel_V6_Hall.json'}
 import math
 import re
 def num(x, d=0.0):

@@ -9,7 +9,7 @@ import json
 # con dos capturas del interior (tienen que DIFERIR; si son iguales la CollectionParameter no resolvió → deshacer el empalme).
 MPC = '/Game/SoulCharger/Mechanics/Hall/MPC_Hall_SC.MPC_Hall_SC'
 M = '/Game/SoulCharger/Mechanics/Hall/M_Hall_Interior_SC.M_Hall_Interior_SC'
-SRC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall/HallGrooveRevealPS.txt'
+SRC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall/HallGrooveRevealPS.txt'
 GID = '9E4ABC17-2C7A-4156-9382-20B4D1751F6A'
 MT = 'editor_toolset.toolsets.material.MaterialTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'

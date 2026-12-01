@@ -145,7 +145,7 @@ def compile_bp(bp):
 def read_dsl(g):
     ok, s = T(BT + 'read_graph_dsl', {'graph': {'refPath': g}})
     return str(s) if ok else None
-CFG = {'job': '26b_corr1_loving_cirugias', 'out': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/26b_corr1_loving_cirugias.json', 'ops': [{'op': 'insert_after', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_LovingFocus_V6_SC.BP_LovingFocus_V6_SC', 'graph': 'EventGraph', 'anchor': 'CallFunction|LfStep', 'new': ['CallFunction|LfFocusFx']}, {'op': 'replace', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_LovingFocus_V6_SC.BP_LovingFocus_V6_SC', 'graph': 'LfStep', 'anchor': 'CallFunction|LfDot', 'new': 'CallFunction|LfDotC1'}]}
+CFG = {'job': '26b_corr1_loving_cirugias', 'out': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/26b_corr1_loving_cirugias.json', 'ops': [{'op': 'insert_after', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_LovingFocus_V6_SC.BP_LovingFocus_V6_SC', 'graph': 'EventGraph', 'anchor': 'CallFunction|LfStep', 'new': ['CallFunction|LfFocusFx']}, {'op': 'replace', 'bp': '/Game/SoulCharger/ObraV6/Blueprints/BP_LovingFocus_V6_SC.BP_LovingFocus_V6_SC', 'graph': 'LfStep', 'anchor': 'CallFunction|LfDot', 'new': 'CallFunction|LfDotC1'}]}
 def op_insert(g, ns, src_node, new_ids, res):
     outp = pin(src_node, 'out', 'then')
     if outp is None:

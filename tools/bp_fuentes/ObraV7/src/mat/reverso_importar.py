@@ -4,7 +4,7 @@
 # M_PaletteDomoV7_SC a la nueva. La aprobada queda intacta (vuelta atras = volver a apuntar BCTex). Sin recompile adentro:
 # el recompile va aparte, leyendo el log.
 import json
-SRC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/import_cm/PaletaDibujo/reverso_lila/T_PaletteTerr4_BC.png'
+SRC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/import_cm/PaletaDibujo/reverso_lila/T_PaletteTerr4_BC.png'
 DIRT = '/Game/SoulCharger/ObraV7/Modelos/PaletaDibujo'
 VIEJA = DIRT + '/T_PaletteTerr4_BC.T_PaletteTerr4_BC'
 NOM = 'T_PaletteTerr4_BC_Lila_SC'

@@ -32,7 +32,7 @@ import os
 import sys
 import traceback
 
-sys.path.insert(0, r"C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/.claude/skills/blender-3d/scripts")
+sys.path.insert(0, r"D:/Studio/02_Proyectos/06_VR Development/VR Unreal/.claude/skills/blender-3d/scripts")
 import anim_palette_base as P  # noqa: E402
 import bmesh  # noqa: E402
 import bpy  # noqa: E402

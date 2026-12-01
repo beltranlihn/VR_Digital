@@ -33,7 +33,7 @@ def run():
     return {'err': 'run :: ' + str(e)[:300], 'log': LOG}
 def run2():
     out = {}
-    ok, txt = T(AS + 'read_file', {'file_path': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/valley_build.json'})
+    ok, txt = T(AS + 'read_file', {'file_path': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/valley_build.json'})
     plan = json.loads(txt)
     ok, exprs = T(MT + 'get_expressions', {'material_or_function': MAT})
     byParam = {}

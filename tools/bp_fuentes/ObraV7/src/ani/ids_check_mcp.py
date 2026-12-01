@@ -4,7 +4,7 @@ import json
 # .dsl antes de escribir). Ademas vuelca todos los Variables|... del BP (los ids reales, para build_almav7.py dsl).
 # find_node_types NO crea nodos (get_node_type_pins si: no se usa aca).
 X = 'armadov7'
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/'
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 LOG = []

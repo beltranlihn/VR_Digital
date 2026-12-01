@@ -2,7 +2,7 @@
 import json
 AS='editor_toolset.toolsets.asset.AssetTools.'
 OT='editor_toolset.toolsets.object.ObjectTools.'
-O='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+O='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 M='/Game/SoulCharger/ObraV7/Maps/'
 DA='/Game/SoulCharger/ObraV7/Partitura/DA_Partitura_V7.DA_Partitura_V7'
 CELLS=[('V7_Entering','BP_StageRunner_SC_C_0',True),('V7_Recognizing','BP_StageRunner_SC_C_0',True),('V7_Loving','BP_StageRunner_SC_C_0',True),

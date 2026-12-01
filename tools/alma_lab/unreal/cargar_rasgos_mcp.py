@@ -5,7 +5,7 @@ import json
 #   - si PERILLAS es True, ademas los valores del preset de Beltran (almalab_defaults.json, de build_almalab.py defaults).
 # Arreglos: primero vacios, despues llenos (un set_properties que cambia tamano y valores a la vez falla, gotcha 141).
 # Las instancias colocadas que ya tengan un override de estos arreglos NO cambian: los feat* no son instance-editable.
-SAL = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/AlmaLab/'
+SAL = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/AlmaLab/'
 CDO = {'refPath': '/Game/SoulCharger/AlmaLab/Blueprints/BP_AlmaLab_SC.Default__BP_AlmaLab_SC_C'}
 BP = {'refPath': '/Game/SoulCharger/AlmaLab/Blueprints/BP_AlmaLab_SC.BP_AlmaLab_SC'}
 PERILLAS = True

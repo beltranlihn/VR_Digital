@@ -4,7 +4,7 @@ guardando cada cuadro (-dumpmovie). Corta cuando el log muestra regex_fin (+extr
 log en rec_<tag>.log. Los cuadros se numeran igual que el contador de cuadros del log (0 = primer cuadro)."""
 import argparse, glob, os, re, shutil, subprocess, sys, time
 
-ROOT = r"C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\VR_Test\Saved\Packaged\Win64_Robot"
+ROOT = r"D:\Studio\02_Proyectos\06_VR Development\VR Unreal\VR_Test\Saved\Packaged\Win64_Robot"
 EXE = os.path.join(ROOT, 'VR_Test.exe')
 SS = os.path.join(ROOT, 'VR_Test', 'Saved', 'Screenshots', 'Windows')
 SP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'VR_Test', 'Saved', 'ClaudeScripts', 'clips')  # cuadros y logs (no se versionan)

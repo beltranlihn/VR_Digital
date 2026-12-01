@@ -8,7 +8,7 @@ OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AT = 'editor_toolset.toolsets.actor.ActorTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
-PLAN = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall/hall_director_plan.json'
+PLAN = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall/hall_director_plan.json'
 VO = ['VO_01a', 'VO_01b', 'VO_01c', 'VO_01d', 'VO_01h', 'VO_02', 'VO_03', 'VO_03h', 'VO_04', 'VO_04b', 'VO_05',
       'VO_06a', 'VO_06b', 'VO_06c', 'VO_06d', 'VO_06e', 'VO_06f', 'VO_06g', 'VO_07', 'VO_34a', 'VO_35a']
 LOG = []

@@ -13,7 +13,7 @@ F = '/Game/SoulCharger/Mechanics/Subtitles/'
 WW = F + 'WBP_SubWord_SC.WBP_SubWord_SC'
 WL = F + 'WBP_SubLine_SC.WBP_SubLine_SC'
 BP = F + 'BP_Subtitles_SC.BP_Subtitles_SC'
-DUMP = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/subtitles/build4_out.json'
+DUMP = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/subtitles/build4_out.json'
 DATA = __DATA__
 WCODE = {
  (WW, 'Setup', (('Word', 'string'),)): '(fn Setup (Word)\n  (Widget|SetText(Text) (Variables|WBP_SubWord_SC|GetT) (Utilities|Text|ToText(String) Word)))\n',

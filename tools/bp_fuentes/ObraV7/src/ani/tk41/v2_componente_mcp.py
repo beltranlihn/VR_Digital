@@ -2,7 +2,7 @@ import json
 # TK-41 v2 (ANI) · paso 1 de 2 · CON Test_QuestCtrl ABIERTO (estructura). Agrega bSKConDomo (bool, editable, false) a
 # BPC_ArmadoV7_SC, reescribe SOLO ArmSKApply desde out/ani/armadov7_dsl.json (build_armadov7.py dsl, ya regenerado),
 # compila y guarda el componente. Regla 4: devuelve solo texto.
-DSL = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/armadov7_dsl.json'
+DSL = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/armadov7_dsl.json'
 BPP = '/Game/SoulCharger/ObraV7/Blueprints/BPC_ArmadoV7_SC'
 BP = BPP + '.BPC_ArmadoV7_SC'
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'

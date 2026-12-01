@@ -16,7 +16,7 @@ import types
 import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-REPO = "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal"
+REPO = "D:/Studio/02_Proyectos/06_VR Development/VR Unreal"
 SCRIPTS = os.path.join(REPO, ".claude", "skills", "unreal-vr", "scripts")
 V1DIR = os.path.join(REPO, "VR_Test", "Saved", "ClaudeScripts", "valle_v1_backup")
 

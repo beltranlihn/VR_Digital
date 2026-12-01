@@ -11,7 +11,7 @@ import json
 #   'recorder' -> BP_GhostRecorder_SC: igual, sin componentes.
 # Idempotente salvo 'clear'. Re-correr una parte que se corto es seguro.
 PARTE = 'clear'
-SPEC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ghost/ghost_spec.json'
+SPEC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ghost/ghost_spec.json'
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'

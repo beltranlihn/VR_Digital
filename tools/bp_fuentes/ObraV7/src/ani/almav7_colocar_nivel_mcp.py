@@ -5,7 +5,7 @@ import json
 NIVEL = '/Game/SoulCharger/ObraV7/Maps/V7_Entering'
 SAVE = False
 DUR_IN, DUR_OUT = 1.8, 1.8   # D30
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/colocar_'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/colocar_'
 ALMA_C = '/Game/SoulCharger/Core/Alma/BP_Alma_SC.BP_Alma_SC_C'
 PIEL = '/Game/SoulCharger/ObraV7/Blueprints/BP_AlmaV7_SC.BP_AlmaV7_SC'
 ST = 'editor_toolset.toolsets.scene.SceneTools.'

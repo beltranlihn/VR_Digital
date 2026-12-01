@@ -1,6 +1,6 @@
 # Genera los dos scripts MCP de T11 desde tools/unreal/partitura_v6_def.py (patron de gen_partitura_da.py).
 import json, ast, sys, os
-sys.path.insert(0, r"C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/tools/unreal")
+sys.path.insert(0, r"D:/Studio/02_Proyectos/06_VR Development/VR Unreal/tools/unreal")
 from partitura_v6_def import P
 HERE=os.path.dirname(os.path.abspath(__file__))
 VARS=[[n, ('a' if t!='f' else 'f'), c] for (n,t,v,c,d) in P]
@@ -81,7 +81,7 @@ def run():
         if ok: rb.update(json.loads(v))
     bad=[n for n in names if (n not in rb) or json.dumps(rb[n])!=json.dumps(VALS[n]) and not (isinstance(VALS[n],float) and abs(float(rb[n])-VALS[n])<1e-4)]
     out['leidas']=len(rb); out['distintas']=bad[:20]
-    T(AS+'write_file',{'file_path':'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/t11_readback.json','content':json.dumps(rb,indent=0)})
+    T(AS+'write_file',{'file_path':'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV6/out/t11_readback.json','content':json.dumps(rb,indent=0)})
     out['log']=LOG[:10]
     return out
   except BaseException as e:

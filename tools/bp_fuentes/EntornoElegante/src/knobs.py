@@ -33,7 +33,7 @@ def run():
                 ok,tr=T(AC+'get_actor_transform',{'actor':{'refPath':rp}})
                 res[n]={'vals':vals,'comps':cs,'xf':tr}
         res['errores']=ERRS[:8]
-        T(AT+'write_file',{'file_path':'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoElegante/out/knobs_'+str(lv).split('/')[-1]+'.json','content':json.dumps(res,indent=1)})
+        T(AT+'write_file',{'file_path':'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoElegante/out/knobs_'+str(lv).split('/')[-1]+'.json','content':json.dumps(res,indent=1)})
         return {'errores':ERRS[:8],'ok':lv}
     except BaseException as e:
         return {'errores':ERRS[:8]+['run :: '+str(e)[:300]]}

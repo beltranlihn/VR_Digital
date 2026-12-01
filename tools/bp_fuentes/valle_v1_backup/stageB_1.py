@@ -21,7 +21,7 @@ def S(ref, vals):
     return T(OT + 'set_properties', {'instance': {'refPath': ref}, 'values': json.dumps(vals)})[0]
 def run():
     out = {}
-    ok, txt = T(AS + 'read_file', {'file_path': 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/valley_build.json'})
+    ok, txt = T(AS + 'read_file', {'file_path': 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/valley_build.json'})
     if not ok:
         return {'err': 'no pude leer el plan', 'log': LOG}
     plan = json.loads(txt)

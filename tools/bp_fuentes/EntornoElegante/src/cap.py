@@ -2,7 +2,7 @@ import json
 EA='EditorToolset.EditorAppToolset.'
 AS='editor_toolset.toolsets.asset.AssetTools.'
 SC='editor_toolset.toolsets.scene.SceneTools.'
-B='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoElegante/caps/'
+B='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoElegante/caps/'
 ERRS=[]
 V=__VIEWS__
 def cnt():

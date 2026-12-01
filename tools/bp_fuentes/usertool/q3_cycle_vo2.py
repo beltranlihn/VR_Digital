@@ -7,7 +7,7 @@ OT='editor_toolset.toolsets.object.ObjectTools.'
 AT='editor_toolset.toolsets.asset.AssetTools.'
 BPP='/Game/SoulCharger/Mechanics/Breath/BP_BreathStage_SC.BP_BreathStage_SC'
 BP={'refPath':BPP}; G={'refPath':BPP+':StepCycleVO'}
-DSL='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/cycle_vo2_dsl.txt'
+DSL='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/cycle_vo2_dsl.txt'
 MOVE=['bCycleVO','InhaleCueAt','CueLead','bPacerCued','CueStep','HoldSound','ExhaleSound','bContract']
 ERRS=[]
 def T(n,p):

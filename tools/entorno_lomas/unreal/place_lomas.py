@@ -5,7 +5,7 @@ SC = 'editor_toolset.toolsets.scene.SceneTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AT = 'editor_toolset.toolsets.actor.ActorTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
-DIR = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoLomas/'
+DIR = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/EntornoLomas/'
 LOG = []
 def T(n, p):
     try:

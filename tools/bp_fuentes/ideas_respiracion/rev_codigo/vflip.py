@@ -1,6 +1,6 @@
 # Revisor: efecto de la V invertida del importador FBX de Unreal (gotcha 302) sobre las semillas de SM_BreathAir_SC.
 import sys
-sys.path.insert(0, r"C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/.claude/skills/unreal-vr/scripts")
+sys.path.insert(0, r"D:/Studio/02_Proyectos/06_VR Development/VR Unreal/.claude/skills/unreal-vr/scripts")
 import numpy as np
 import breath_air_model as m
 sd = m.seeds()

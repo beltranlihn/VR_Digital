@@ -7,7 +7,7 @@ import json
 BT='editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS='editor_toolset.toolsets.asset.AssetTools.'
 EA='EditorToolset.EditorAppToolset.'
-O='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+O='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 BPS=['/Game/SoulCharger/Hall/Blueprints/BP_HallDirector_SC.BP_HallDirector_SC',
      '/Game/SoulCharger/ObraV7/Blueprints/BP_HallDirectorV7_SC.BP_HallDirectorV7_SC',
      '/Game/SoulCharger/ObraV7/Blueprints/BP_ObraV7_SC.BP_ObraV7_SC']

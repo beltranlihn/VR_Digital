@@ -5,7 +5,7 @@ OT='editor_toolset.toolsets.object.ObjectTools.'
 SC='editor_toolset.toolsets.scene.SceneTools.'
 AS='editor_toolset.toolsets.asset.AssetTools.'
 TAG='A'
-OUT='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/tbcheck/'
+OUT='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/tbcheck/'
 ERRS=[]
 def T(n,p):
     try:

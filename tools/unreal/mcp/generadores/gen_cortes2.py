@@ -1,5 +1,5 @@
 import json, ast, sys
-sys.path.insert(0, r"C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/tools/unreal")
+sys.path.insert(0, r"D:/Studio/02_Proyectos/06_VR Development/VR Unreal/tools/unreal")
 import importlib, partitura_def
 importlib.reload(partitura_def)
 P = partitura_def.P
@@ -100,7 +100,7 @@ SRE_TB = %r
 CORTES = %r
 SIMCUT = %r
 TIMEUP = %r
-DUMP = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/dump/cortes_out.json'
+DUMP = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/dump/cortes_out.json'
 def run():
     out = {}
     try:

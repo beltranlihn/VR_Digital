@@ -3,7 +3,7 @@ BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 ST = 'editor_toolset.toolsets.scene.SceneTools.'
-DUMP = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/dump/__TAG___out.json'
+DUMP = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/dump/__TAG___out.json'
 __DATA__
 # JOBS = [{'bp': '/Game/..BP.BP', 'pkg': '/Game/..BP', 'cdo': '/Game/..Default__BP_C',
 #          'vars': [(name, type, default, category)], 'graphs': [(name, code)], 'write': True}]

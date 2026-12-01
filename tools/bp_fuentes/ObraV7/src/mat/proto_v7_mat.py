@@ -12,7 +12,7 @@ MT = 'editor_toolset.toolsets.material.MaterialTools.'
 MIT = 'editor_toolset.toolsets.material_instance.MaterialInstanceTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
-PLAN = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/mat/plan_proto.json'
+PLAN = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/mat/plan_proto.json'
 LOG = []
 def T(name, payload):
     try:

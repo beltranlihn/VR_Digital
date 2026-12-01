@@ -2,7 +2,7 @@
 # Drawing): cinta en la ranura (r y z de gen_draw_palette), UV0.x = fraccion del contorno desde arriba, antihorario visto
 # desde la cara; UV0.y = 0..1 a lo ancho (60 mm). Uso: blender --background --python export_palette_trace.py
 import sys, os, traceback
-sys.path.insert(0, r"C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/.claude/skills/blender-3d/scripts")
+sys.path.insert(0, r"D:/Studio/02_Proyectos/06_VR Development/VR Unreal/.claude/skills/blender-3d/scripts")
 try:
     import bpy
     import anim_luz_objects as LZ

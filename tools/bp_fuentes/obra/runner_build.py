@@ -6,7 +6,7 @@ OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 PKG = '/Game/SoulCharger/Obra/BP_StageRunner_SC'
 BP = PKG + '.BP_StageRunner_SC'
-SRC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/runner.json'
+SRC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Obra/runner.json'
 LOG = []
 def T(name, payload):
     try:

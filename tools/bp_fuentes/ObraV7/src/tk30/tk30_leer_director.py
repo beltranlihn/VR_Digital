@@ -2,7 +2,7 @@
 # celda del director V7 en la INSTANCIA y en el CDO (TK-01: la copia guarda las rutas en la instancia): LevelPaths, LevelNames,
 # StartLoc, StartYaw. Escribe out/tk30_director.json (es tambien la vuelta atras de P2).
 import json
-O='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+O='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 OT='editor_toolset.toolsets.object.ObjectTools.'
 AS='editor_toolset.toolsets.asset.AssetTools.'
 EA='EditorToolset.EditorAppToolset.'

@@ -3,7 +3,7 @@
 # Uso: python importar_mezcla.py [--dry]
 import os,glob,shutil,sys,json
 DRY='--dry' in sys.argv
-C=os.path.expanduser('~')+'/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Content'
+C='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Content'
 SRC=os.path.expanduser('~')+'/Desktop/Soul Charger VO MEZCLA final'
 ex={}
 for p in glob.glob(C+'/**/VO_*.uasset',recursive=True):

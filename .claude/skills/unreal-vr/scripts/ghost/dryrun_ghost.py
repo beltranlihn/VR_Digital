@@ -50,7 +50,7 @@ class Editor:
 
     def t_read_file(self, p):
         path = p['file_path']
-        if not path.startswith('C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/'):
+        if not path.startswith('D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/'):
             raise RuntimeError('read_file fuera de Saved: ' + path)
         loc = os.path.join(SAVED, path.split('/ghost/')[-1])
         return io.open(loc, encoding='utf-8').read()

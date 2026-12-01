@@ -8,7 +8,7 @@ PV7 = [e for e in m.P_V7 if e[0] != 'Hall2_LuzDur']          # REV F-2
 VARS = [[n, ('a' if t != 'f' else 'f'), c] for (n, t, v, c, d) in PV7]
 VALS = {n: v for (n, t, v, c, d) in PV7}
 os.makedirs(os.path.join(HERE, 'jobs'), exist_ok=True)
-O = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
+O = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/'
 
 HDR = open(os.path.join(HERE, 'job_header.txt'), encoding='utf-8').read().replace('__O__', O)
 

@@ -17,7 +17,7 @@ Para trabajar los **assets 3D de Soul Charger** se conectó el **MCP oficial de 
 - **Blender 5.2.1 LTS** en `C:\Program Files\Blender Foundation\Blender 5.2\`. Se **desinstaló Blender 4.0.2** (no tenía ningún add-on; solo 180 KB de preferencias, que quedaron en AppData).
 - Repo clonado en `C:\Users\beltr\.blender-mcp\src`, venv en `C:\Users\beltr\.blender-mcp\venv`.
 - Registrado en Claude Code a **nivel usuario** (`~/.claude.json`, server `blender`) — NO en el `.mcp.json` del proyecto, porque el path es absoluto y le rompería a Nico.
-- Backup de los `.blend` en `Desktop\Alma Digital Studio\Projects\Soul Charger VR\Modelos 3D _BACKUP_pre-Blender52` (485 MB).
+- Backup de los `.blend` en `D:\Studio\02_Proyectos\06_VR Development\Soul Charger VR\Modelos 3D _BACKUP_pre-Blender52` (485 MB).
 
 **Las 3 trampas del setup (costaron tiempo, no repetirlas):**
 1. **`blender_version_min = "5.1.0"`** en el manifiesto del add-on. Blender 4.x **no lo corre**, por eso hubo que actualizar.

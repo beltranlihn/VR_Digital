@@ -7,7 +7,7 @@ SC='editor_toolset.toolsets.scene.SceneTools.'
 AT='editor_toolset.toolsets.asset.AssetTools.'
 BPP='/Game/SoulCharger/Mechanics/Pacer/BP_Pacer_SC.BP_Pacer_SC'
 VARS=['PulseMode','CurPhase','InhaleTime','Hold1Time','ExhaleTime','T','PulseInterval','PulseT','SndPulse','SfxVolume','SndInhale','SndHold','SndExhale']
-OUT='C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/pulse_read.json'
+OUT='D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/usertool/pulse_read.json'
 ERRS=[]
 def T(n,p):
     try:

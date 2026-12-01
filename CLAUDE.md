@@ -139,7 +139,9 @@ Reglas completas en [`docs/WORKFLOW-EQUIPO.md`](docs/WORKFLOW-EQUIPO.md). Resume
 ## 9. Conocimiento y memoria — repo = canónico compartido
 - El conocimiento compartido vive en el **repo** (esta doc, `docs/`, la skill). Cuando descubras algo reusable, va acá.
 - La memoria de Claude Code es **local por usuario**: notas de sesión y preferencias, no conocimiento de equipo.
-  Beltrán trabaja en **dos PC**: su memoria viaja en `.claude/memoria/` (`/commit` la sube; `python tools/pc_nuevo/sincronizar_memoria.py` la baja).
+  Desde 2026-12-01 Beltrán trabaja en **un solo PC**: el clon está en `D:\Studio\02_Proyectos\06_VR Development\VR Unreal` y abre Claude en la
+  carpeta de arriba (`06_VR Development`, con su propio `CLAUDE.md`, `.mcp.json` y enlaces a las skills y la memoria). La memoria se respalda en
+  `.claude/memoria/` (`/commit` la sube; `python tools/pc_nuevo/sincronizar_memoria.py` la baja si alguna vez hay otro PC).
 - Al terminar de trabajar un BP: actualiza su tracker en `blueprints/`.
 
 ## 10. Arranque de sesión — checklist

@@ -5,7 +5,7 @@ Para cada mota visible (alfa > 0,1, ojo central) en plena corriente, con la cabe
 largo de su vida (de s donde se enciende a s donde se apaga)."""
 import math, os, sys
 import numpy as np
-sys.path.insert(0, r"C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\.claude\skills\unreal-vr\scripts")
+sys.path.insert(0, r"D:\Studio\02_Proyectos\06_VR Development\VR Unreal\.claude\skills\unreal-vr\scripts")
 import breath_air_model as am
 
 sd = am.seeds()

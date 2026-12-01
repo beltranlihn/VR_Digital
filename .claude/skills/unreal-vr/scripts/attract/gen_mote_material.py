@@ -16,7 +16,7 @@
 # direccion gira Bend alrededor del eje del chorro (cada chorro se curva en su plano) y, al llegar, sigue girando sobre la
 # burbuja (Swirl, eje propio por particula = abanico). Ondulacion coherente por tiempo de emision (manguera viva).
 import json, os
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/'
 
 CORE = r'''
 float t = View.GameTime;

@@ -4,7 +4,7 @@ import json, math
 # Mesh / Mat / Xf: PerInstanceSMData can not be written by set_properties - text fails, JSON drops the translation).
 # Idempotent: actors found by label are only re-set. Placeholder __ONLY__ = '' (all) or one key (e.g. 'ArbOlaT3').
 ONLY = '__ONLY__'
-DIRP = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Arbustos/'
+DIRP = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Arbustos/'
 BP = '/Game/SoulCharger/Mechanics/Arbustos/Blueprints/BP_ArbCampo_SC'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'

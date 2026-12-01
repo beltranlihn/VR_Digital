@@ -3,7 +3,7 @@ import json
 # Idempotent: if the asset exists it only re-applies the settings. Never raises; returns text keys and simple values.
 KIND = '__KIND__'
 NAME = '__NAME__'
-SRC = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Arbustos/'
+SRC = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Arbustos/'
 BASE = '/Game/SoulCharger/Mechanics/Arbustos'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'

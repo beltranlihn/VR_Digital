@@ -3,7 +3,7 @@ import json
 # Una muestra por llamada: escribe out/ani/tk25_m_<N>.json. Se llama ~10 veces seguidas desde "ENSAYO: StageIntro".
 # Las rutas del mundo de PIE salen de tk25_poses.json (mismo nombre de objeto con UEDPIE_0_ en el paquete).
 N = 0
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/ani/'
 P = '/Game/SoulCharger/ObraV7/Maps/UEDPIE_0_V7_Entering.V7_Entering:PersistentLevel.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'

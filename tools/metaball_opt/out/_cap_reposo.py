@@ -7,7 +7,7 @@ OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 EA = 'EditorToolset.EditorAppToolset.'
 M = '/Game/SoulCharger/MetaballMesh/Materials/M_BreathBlobMesh_SC.M_BreathBlobMesh_SC'
-D = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/metaball_opt/cap/'
+D = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/metaball_opt/cap/'
 ST = (1.0, 0.0, 0.0, 0.25, 6.0, "reposo", 1, 0)
 def T(n, p):
     try:

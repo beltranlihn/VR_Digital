@@ -6,7 +6,7 @@ import json
 NS_NAME, M_NAME = 'NS_HallDust_SC', 'M_HallDust_SC'
 DST = '/Game/SoulCharger/ObraV7/VFX/'
 N_DST, M_DST = DST + 'NS_GaleriaPolvo_SC', DST + 'M_GaleriaPolvo_SC'
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/mat/tk68_leer.json'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/mat/tk68_leer.json'
 MT = 'editor_toolset.toolsets.material.MaterialTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'

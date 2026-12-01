@@ -4,6 +4,10 @@ Guía para dejar un PC nuevo listo, y para que el Claude de ese PC arranque con 
 versiones entregadas. Escrita el 2026-12-01, al mudar el trabajo a un PC nuevo. Para un compañero que se suma al proyecto (no
 Beltrán), la guía es [`ONBOARDING.md`](ONBOARDING.md).
 
+> **Estado (2026-12-01):** la mudanza se hizo y **el PC viejo se retiró**. El único PC es el nuevo, con el clon en
+> `D:\Studio\02_Proyectos\06_VR Development\VR Unreal`. Las rutas del Escritorio que aparecen abajo describen el PC viejo; la guía queda
+> para un próximo cambio de PC.
+
 ## Qué viaja por git y qué no
 
 | Viaja con `git pull` | Va en el disco duro (git no lo lleva) |
@@ -47,6 +51,46 @@ git clone -b core/esqueleto https://github.com/beltranlihn/VR_DigitalSanctuary.g
 ```
 
 Usa **esa ruta exacta** (`Escritorio\Alma Digital Studio\Projects\VR Unreal`): hay scripts y documentos que la dan por hecho.
+
+**Ubicaciones válidas del clon** (la carpeta del clon se llama siempre `VR Unreal`; adentro, `VR_Test\VR_Test.uproject`):
+
+| PC | Ruta |
+|---|---|
+| PC viejo (retirado el 2026-12-01) | `%USERPROFILE%\Desktop\Alma Digital Studio\Projects\VR Unreal` |
+| **PC actual** (desde 2026-12-01) | `D:\Studio\02_Proyectos\06_VR Development\VR Unreal` |
+
+En el PC actual, cambia en los comandos de esta guía `$P = "$env:USERPROFILE\Desktop\Alma Digital Studio\Projects"` por
+`$P = "D:\Studio\02_Proyectos\06_VR Development"`. Los scripts de uso diario (`tools/unreal/smoke_obra.py`, `empaquetar_obra.py`,
+`instalar_quest.ps1`, `tools/pc_nuevo/sincronizar_memoria.py`) calculan la raíz solos. Los generadores que se pegan en
+`execute_tool_script` (sin `__file__`: `tools/unreal/mcp/`, `tools/alma_lab/unreal/`, `tools/bp_fuentes/`, `.claude/skills/*/scripts/`)
+llevan la ruta escrita a mano: el 2026-12-01 se pasaron todos a la ruta del PC actual (también los originales de `ClaudeScripts/`).
+Si el clon cambia de lugar otra vez, hay que repetir ese reemplazo.
+
+Claude se abre en `06_VR Development` (la carpeta de arriba del clon), que tiene su propio `CLAUDE.md` (importa el del repo),
+`.mcp.json` (MCP `unreal`), `.claude/launch.json` (labs con rutas completas) y dos enlaces: `.claude/skills` → las del repo, y la
+memoria de esa carpeta → la del repo.
+
+Lo que llegó en disco, en el PC actual (2026-12-01):
+
+| Qué | Dónde |
+|---|---|
+| `Packagings\` | `VR Unreal\Packagings` |
+| `ClaudeScripts\` | `VR Unreal\VR_Test\Saved\ClaudeScripts` |
+| `.secrets\` (ElevenLabs) | `C:\Users\beltr\.secrets` |
+| Los `.blend` originales (`Soul Charger VR\`) | `06_VR Development\Soul Charger VR` |
+| Videos, fotos y sonidos de los objetos nuevos | `06_VR Development\Soul Charger - Modelos nuevos` |
+| Fuentes (las de `Rito Digital Visual\TypeWriter\fonts`) | `06_VR Development\Recursos\fonts` |
+
+Siguen con rutas del PC viejo, porque esas carpetas no se trajeron: `Immersive Studio Pro`/VEATION
+(`web/editor-obra/mockup/build.py`), `open-brush` y `Neural Canvas` (solo documentación).
+
+**Trampas del PC nuevo** (vistas el 2026-12-01):
+- Los binarios de `VR_Test/Plugins/Marketplace/PICOOpenXR/` (`Binaries/`, `Intermediate/`) **no viajan por git**. Sin ellos Unreal
+  pide recompilar el plugin y, sin Visual Studio, falla. Cópialos por disco, o instala Visual Studio con C++ y deja que compile.
+- `bAutoStartServer` vive en `VR_Test/Saved/Config` (no viaja). La primera vez, en la consola del editor:
+  `ModelContextProtocol.StartServer 8000`.
+- Si Python vino de python.org sin marcar *Add to PATH*, `python` abre la Microsoft Store: agrega
+  `%LOCALAPPDATA%\Programs\Python\Python312` (y `\Scripts`) al PATH del usuario.
 
 Pega lo del disco:
 
@@ -105,6 +149,8 @@ Tiene que decir `-> local 247` (o el número que haya).
 - [ ] `adb devices` ve el Quest.
 
 ## 7. Trabajar en dos PC
+
+(No aplica desde el 2026-12-01: hay un solo PC. Queda por si vuelve a haber dos.)
 
 - **Al terminar** en un PC: Save All en Unreal y `/commit` (sube también la memoria).
 - **Al empezar** en el otro, con Unreal cerrado: `git pull` y después `python tools/pc_nuevo/sincronizar_memoria.py`.

@@ -12,7 +12,7 @@ SOSPECHOSOS = ['BP_AlmaV7', 'BP_Alma_SC', 'BP_AlmaAura', 'BP_ObraV7_SC', 'BP_Obr
 SALTAR = ['TargetPoint', 'Note', 'WorldSettings', 'GameMode', 'GameState', 'PlayerState', 'PlayerController', 'HUD_',
           'AbstractNavData', 'Brush', 'LevelInstance', 'AudioVolume', 'PostProcessVolume', 'LightmassImportance', 'SkyLight',
           'DirectionalLight', 'PointLight', 'SpotLight', 'RectLight', 'GameNetworkManager', 'ParticleEventManager', 'BP_AuthorMark']
-R0 = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/'
+R0 = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 AC = 'editor_toolset.toolsets.actor.ActorTools.'

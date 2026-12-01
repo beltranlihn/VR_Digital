@@ -6,7 +6,7 @@ import json
 # NO toca CreditsStep ni el EventGraph (la llamada a StarsGrow se cuelga aparte, por cirugia directa).
 B = '/Game/SoulCharger/Obra/BP_Credits_SC.BP_Credits_SC'   # CONFIRMAR con turn_read.py (credits_bp)
 CDO = '/Game/SoulCharger/Obra/BP_Credits_SC.Default__BP_Credits_SC_C'
-GJ = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/credits/credits_graphs.json'
+GJ = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/credits/credits_graphs.json'
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 OT = 'editor_toolset.toolsets.object.ObjectTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'

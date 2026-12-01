@@ -5,7 +5,7 @@ import json
 NAME = 'base'
 EA = 'EditorToolset.EditorAppToolset.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall/caps/'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/Hall/caps/'
 def run():
   try:
     xf = {'location': {'x': -300.0, 'y': 0.0, 'z': 170.0}, 'rotation': {'pitch': 18.0, 'yaw': 0.0, 'roll': 0.0}, 'scale': {'x': 1, 'y': 1, 'z': 1}}

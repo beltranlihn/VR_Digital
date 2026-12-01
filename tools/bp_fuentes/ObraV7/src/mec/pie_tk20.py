@@ -28,7 +28,7 @@ AS = 'editor_toolset.toolsets.asset.AssetTools.'
 AC = 'editor_toolset.toolsets.actor.ActorTools.'
 EA = 'EditorToolset.EditorAppToolset.'
 SC = 'editor_toolset.toolsets.scene.SceneTools.'
-OUT = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/pie_tk20_'
+OUT = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ObraV7/out/pie_tk20_'
 I = '/Game/SoulCharger/ObraV7/L_SoulCharger_V7.L_SoulCharger_V7:PersistentLevel.BP_ObraV7_SC_C_0'
 DIRPAT = 'BP_ObraV7_SC_C'   # control en la Obra original: I = el BP_Obra_SC_C_n de L_SoulCharger_Obra (leer su nombre) y DIRPAT = 'BP_Obra_SC_C'
 LOG = []

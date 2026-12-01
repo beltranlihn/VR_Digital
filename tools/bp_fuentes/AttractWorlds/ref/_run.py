@@ -7,7 +7,7 @@ OT = 'editor_toolset.toolsets.object.ObjectTools.'
 NAME = 'breath'
 VIEWS = [[0,0],[0,-12],[60,0],[-60,0]]
 EYEZ = 40
-DIR = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/AttractWorlds/ref/'
+DIR = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/AttractWorlds/ref/'
 def run():
     out = {}
     try:

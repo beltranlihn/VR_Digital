@@ -6,7 +6,7 @@ import json
 # 'hechos' dice hasta donde llego. Se pega ENTERO como `script` de execute_tool_script.
 # CUAL = 'ghost_player' | 'ghost_recorder'  (cambiar antes de cada corrida)
 CUAL = 'ghost_player'
-DIR = 'C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/ghost/'
+DIR = 'D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/ghost/'
 BT = 'editor_toolset.toolsets.blueprint.BlueprintTools.'
 AS = 'editor_toolset.toolsets.asset.AssetTools.'
 LOG = []

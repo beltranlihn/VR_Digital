@@ -2,7 +2,7 @@
 # Flujo optico por bloques (el metodo del verificador de confort, b2_flow.bloques) sobre cuadros del modelo vexp.
 import sys, json, math, time
 import numpy as np
-sys.path.insert(0, "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/valle_v2_verif_confort")
+sys.path.insert(0, "D:/Studio/02_Proyectos/06_VR Development/VR Unreal/VR_Test/Saved/ClaudeScripts/valle_v2_verif_confort")
 import vexp as vm
 import b2_flow as bf
 
