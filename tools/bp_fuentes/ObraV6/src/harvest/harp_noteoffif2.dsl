@@ -1,0 +1,5 @@
+(fn NoteOffIf2 (I Right)
+  (bind _returnvalue (CallFunction|LatchAny I -1))
+  (if (and (and (>= I 0) (!= I (- (select Right (Variables|Z-Estado|GetHeldL1) (Variables|Z-Estado|GetHeldR1)) 1))) (not _returnvalue))
+    (Audio|Parameter|ExecuteTriggerParameter (Variables|Default|GetSynth) (Utilities|String|StringToName (Utilities|String|Append "Rel_" (Utilities|String|ToString(Integer) I))))
+    (Development|PrintString (Utilities|String|Append "HARP release " (Utilities|String|ToString(Integer) I)) false)))

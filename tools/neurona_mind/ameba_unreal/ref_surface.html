@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Amoeba surface reference</title>
+<pre id="o">running…</pre>
+<script type="module">
+// ref_surface.html — the REFERENCE for the Unreal port: runs the lab's own WGSL surface() (web/neurona-lab/shaders.js, the
+// approved vertex shader) as a compute shader over every mesh vertex, for the same cases as dump_ref.mjs, and POSTs the
+// result (p.xyz, n.xyz per vertex) to the local capture server (scratchpad save_server.py, port 8773).
+// Open through the lab server: http://localhost:8771/tools/neurona_mind/ameba_unreal/ref_surface.html
+import { WGSL } from '/web/neurona-lab/shaders.js';
+import * as N from '/web/neurona-lab/neuron.js';
+const CASES = [[0.0, 40.0], [0.35, 57.3], [0.7, 123.9], [1.0, 311.2], [0.5, 1000.0]];
+const log = (s) => { document.getElementById('o').textContent += '\n' + s; };
+const ad = await navigator.gpu.requestAdapter();
+const device = await ad.requestDevice();
+device.addEventListener('uncapturederror', (e) => log('GPU ERROR ' + e.error.message));
+const code = WGSL + `
+@group(1) @binding(0) var<storage, read> inAttr: array<vec4f>;
+@group(1) @binding(1) var<storage, read_write> outS: array<vec4f>;
+@compute @workgroup_size(64) fn cs(@builtin(global_invocation_id) id: vec3u) {
+  if (id.x >= arrayLength(&inAttr)) { return; }
+  let sf = surface(inAttr[id.x], true);
+  outS[id.x * 2u] = vec4f(sf.p, sf.th);
+  outS[id.x * 2u + 1u] = vec4f(sf.n, 0.0);
+}`;
+const mod = device.createShaderModule({ code });
+const ci = await mod.getCompilationInfo();
+for (const m of ci.messages) if (m.type === 'error') log('WGSL ' + m.lineNum + ': ' + m.message);
+const pipe = device.createComputePipeline({ layout: 'auto', compute: { module: mod, entryPoint: 'cs' } });
+const mesh = N.buildMesh();
+const nv = mesh.verts.length / 4;
+const sb = (n, extra = 0) => device.createBuffer({ size: n, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | extra });
+const ubuf = device.createBuffer({ size: 84 * 4, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+const pB = sb(N.prims.byteLength), oB = sb(N.own.byteLength), qB = sb(N.pieces.byteLength), aB = sb(N.arms.byteLength);
+const inB = sb(mesh.verts.byteLength); device.queue.writeBuffer(inB, 0, mesh.verts);
+const outB = sb(nv * 32, GPUBufferUsage.COPY_SRC);
+const rd = device.createBuffer({ size: nv * 32, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST });
+const bg0 = device.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [
+  { binding: 0, resource: { buffer: ubuf } }, { binding: 1, resource: { buffer: pB } }, { binding: 2, resource: { buffer: oB } },
+  { binding: 3, resource: { buffer: qB } }, { binding: 4, resource: { buffer: aB } }] });
+const bg1 = device.createBindGroup({ layout: pipe.getBindGroupLayout(1), entries: [
+  { binding: 0, resource: { buffer: inB } }, { binding: 1, resource: { buffer: outB } }] });
+for (let c = 0; c < CASES.length; c++) {
+  const [a, T] = CASES[c];
+  const Rc = N.skeleton(a, T);
+  device.queue.writeBuffer(pB, 0, N.prims); device.queue.writeBuffer(oB, 0, N.own);
+  device.queue.writeBuffer(qB, 0, N.pieces); device.queue.writeBuffer(aB, 0, N.arms);
+  const u = new Float32Array(84);
+  u.set([N.NPRIM, 0.9 * Rc, 0.08, 0.004], 20);   // p0: nPrims, thickD, delta, tol (lab defaults)
+  u.set([0.3, 0, 10, 10], 24);                    // p1: oslack, debug, nTrace, nBis
+  u.set([0, 0, 0, 0.06], 56);                     // part.w = seam-fix reach
+  u.set([1, 1.12, 1, 1], 60);                     // shade: two colours, brightness, smooth normals ON, seam fix ON
+  u.set([0.10, 0, 0, 0], 76);                     // p3.x = normal blur radius
+  u.set([0, 0, 0, 1], 80);                        // model
+  device.queue.writeBuffer(ubuf, 0, u);
+  const enc = device.createCommandEncoder();
+  const ps = enc.beginComputePass(); ps.setPipeline(pipe); ps.setBindGroup(0, bg0); ps.setBindGroup(1, bg1);
+  ps.dispatchWorkgroups(Math.ceil(nv / 64)); ps.end();
+  enc.copyBufferToBuffer(outB, 0, rd, 0, nv * 32);
+  device.queue.submit([enc.finish()]);
+  await rd.mapAsync(GPUMapMode.READ);
+  const res = new Float32Array(rd.getMappedRange().slice(0)); rd.unmap();
+  const r = await fetch('http://localhost:8773/ref_surf_' + c + '.f32', { method: 'POST', body: res.buffer });
+  log('case ' + c + ' posted ' + r.status);
+}
+log('DONE');
+window.__done = true;
+</script>

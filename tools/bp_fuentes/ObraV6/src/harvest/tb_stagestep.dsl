@@ -1,0 +1,7 @@
+(fn StageStep ()
+  (bind _tbtool (Variables|Default|GetTBTool))
+  (bind _stagecount (Class|BPCTBToolNC|GetStageCount _tbtool))
+  (if (!= _stagecount (Variables|Default|GetLastStage))
+    (Variables|Default|SetLastStage _stagecount)
+    (Development|PrintString "Stage finished")
+    (Default|CallOnStageFinished)))

@@ -1,0 +1,18 @@
+(fn V6F05 ()
+  ;; 5 Instrucciones: si Alma todavia no se corrio, se corre ahora; el panel (StageIntro) abre recien cuando Alma llego al
+  ;; costado (AsideAt + Alma_AlLadoDur). Sale con bInstrReady del guion (tope Instr_Tope[K]).
+  (if (not (Variables|Z-Estado|GetFA))
+    (Variables|Z-Estado|SetFA true)
+    (if (< (Variables|Z-Estado|GetAsideAt) 0.0)
+      (Variables|Z-Estado|SetAsideAt (Variables|Z-Estado|GetT))
+      (CallFunction|V6AlmaAside)))
+  (if (and (not (Variables|Z-Estado|GetFB)) (>= (Variables|Z-Estado|GetT) (+ (Variables|Z-Estado|GetAsideAt) (Variables|C-Partitura|GetAlmaAlLadoDur))))
+    (Variables|Z-Estado|SetFB true)
+    (Variables|Z-Estado|SetVerb 1)
+    (CallFunction|V6StageCall)
+    (Development|PrintString "V6: panel de instrucciones (Alma ya al costado)" :bPrintToScreen false))
+  (if (Variables|Z-Estado|GetFB)
+    (CallFunction|V6StageRead))
+  (if (and (Variables|Z-Estado|GetFB) (or (Variables|Z-Estado|GetReady) (>= (Variables|Z-Estado|GetPT) (Utilities|Array|Get(acopy) (Variables|C-Partitura|GetInstrTope) (Variables|Z-Estado|GetK)))))
+    (Variables|Z-Estado|SetFaseNext 6)
+    (CallFunction|V6GoFase)))

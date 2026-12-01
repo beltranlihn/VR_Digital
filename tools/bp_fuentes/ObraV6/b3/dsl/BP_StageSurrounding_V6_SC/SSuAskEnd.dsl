@@ -1,0 +1,10 @@
+;; GUION §9 S11: V6_59 y el dibujo se junta (TimeUp: guarda y presenta). Una sola vez (lo llaman el guion y el director)
+(fn SSuAskEnd ()
+  (if (not (Variables|Z-Estado|GetEndAsked))
+    (Variables|Z-Estado|SetEndAsked true)
+    (CallFunction|SSuSay :Clip (Variables|A-Autor|GetVo59))
+    (Utilities|IsValid (Variables|Z-Estado|GetTB)
+        (:"Is Valid"
+          (if (Variables|Z-Estado|GetWaitTB)
+            (CallFunction|SSuStart))
+          (Class|BPTBDirectorNC|StageRequestEnd (Variables|Z-Estado|GetTB))))))

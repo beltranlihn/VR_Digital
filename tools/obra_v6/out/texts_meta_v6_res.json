@@ -1,0 +1,204 @@
+{
+ "res_journey": {
+  "grupo": "title",
+  "texto": "YOUR JOURNEY",
+  "px": 104,
+  "cm": 6.0,
+  "plano_alto_cm": 8.7,
+  "plano_ancho_cm": 47.82,
+  "px_rect": [
+   0,
+   0,
+   830,
+   151
+  ]
+ },
+ "res_soul_f": {
+  "grupo": "res",
+  "texto": "Charged by your breath, heart, focus, sound and movement.",
+  "px": 72,
+  "cm": 2.6,
+  "plano_alto_cm": 3.77,
+  "plano_ancho_cm": 72.36,
+  "px_rect": [
+   0,
+   159,
+   1996,
+   104
+  ]
+ },
+ "res_melody_f": {
+  "grupo": "res",
+  "texto": "The notes you played. Pull the trigger to hear them again.",
+  "px": 72,
+  "cm": 2.6,
+  "plano_alto_cm": 3.77,
+  "plano_ancho_cm": 69.09,
+  "px_rect": [
+   0,
+   271,
+   1906,
+   104
+  ]
+ },
+ "res_focus_f": {
+  "grupo": "res",
+  "texto": "The time your attention rested, and the light it gathered.",
+  "px": 72,
+  "cm": 2.6,
+  "plano_alto_cm": 3.77,
+  "plano_ancho_cm": 67.64,
+  "px_rect": [
+   0,
+   383,
+   1866,
+   104
+  ]
+ },
+ "res_breath_f": {
+  "grupo": "res",
+  "texto": "One circle for each cycle you breathed with the place.",
+  "px": 72,
+  "cm": 2.6,
+  "plano_alto_cm": 3.77,
+  "plano_ancho_cm": 64.49,
+  "px_rect": [
+   0,
+   495,
+   1779,
+   104
+  ]
+ },
+ "res_heart_f": {
+  "grupo": "res",
+  "texto": "Every beat you felt with your hand on your chest.",
+  "px": 72,
+  "cm": 2.6,
+  "plano_alto_cm": 3.77,
+  "plano_ancho_cm": 58.76,
+  "px_rect": [
+   0,
+   607,
+   1621,
+   104
+  ]
+ },
+ "res_drawing_f": {
+  "grupo": "res",
+  "texto": "What you carried inside, given a shape.",
+  "px": 72,
+  "cm": 2.6,
+  "plano_alto_cm": 3.77,
+  "plano_ancho_cm": 47.49,
+  "px_rect": [
+   0,
+   719,
+   1310,
+   104
+  ]
+ },
+ "res_drawing_t": {
+  "grupo": "res",
+  "texto": "YOUR DRAWING",
+  "px": 72,
+  "cm": 2.6,
+  "plano_alto_cm": 3.77,
+  "plano_ancho_cm": 21.93,
+  "px_rect": [
+   838,
+   0,
+   605,
+   104
+  ]
+ },
+ "res_melody_t": {
+  "grupo": "res",
+  "texto": "YOUR MELODY",
+  "px": 72,
+  "cm": 2.6,
+  "plano_alto_cm": 3.77,
+  "plano_ancho_cm": 20.23,
+  "px_rect": [
+   1451,
+   0,
+   558,
+   104
+  ]
+ },
+ "res_breath_t": {
+  "grupo": "res",
+  "texto": "YOUR BREATH",
+  "px": 72,
+  "cm": 2.6,
+  "plano_alto_cm": 3.77,
+  "plano_ancho_cm": 19.36,
+  "px_rect": [
+   1318,
+   719,
+   534,
+   104
+  ]
+ },
+ "res_focus_t": {
+  "grupo": "res",
+  "texto": "YOUR FOCUS",
+  "px": 72,
+  "cm": 2.6,
+  "plano_alto_cm": 3.77,
+  "plano_ancho_cm": 18.16,
+  "px_rect": [
+   0,
+   831,
+   501,
+   104
+  ]
+ },
+ "res_heart_t": {
+  "grupo": "res",
+  "texto": "YOUR HEART",
+  "px": 72,
+  "cm": 2.6,
+  "plano_alto_cm": 3.77,
+  "plano_ancho_cm": 17.73,
+  "px_rect": [
+   509,
+   831,
+   489,
+   104
+  ]
+ },
+ "res_soul_t": {
+  "grupo": "res",
+  "texto": "YOUR SOUL",
+  "px": 72,
+  "cm": 2.6,
+  "plano_alto_cm": 3.77,
+  "plano_ancho_cm": 16.17,
+  "px_rect": [
+   1006,
+   831,
+   446,
+   104
+  ]
+ },
+ "dot": {
+  "grupo": "util",
+  "texto": "(circulo)",
+  "px_rect": [
+   0,
+   943,
+   128,
+   128
+  ]
+ },
+ "white": {
+  "grupo": "util",
+  "texto": "(bloque)",
+  "px_rect": [
+   160,
+   959,
+   32,
+   32
+  ]
+ }
+}

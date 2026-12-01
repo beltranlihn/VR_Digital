@@ -1,0 +1,5 @@
+(fn StageTimes (K)
+  (Variables|Partitura|SetInstrTime (Utilities|Array|Get(acopy) (|GetInstr_Dur) K))
+  (Variables|Partitura|SetOutroTime (Utilities|Array|Get(acopy) (|GetSalida_Dur) K))
+  (|SetEtapa_TopeK (+ (Utilities|Array|Get(acopy) (|GetEtapa_Tope) K) (|GetCorte_Espera)))
+  (Variables|Partitura|SetAlmaTime (+ (Variables|Interno|GetVODur) (|GetAlma_TrasVoz))))

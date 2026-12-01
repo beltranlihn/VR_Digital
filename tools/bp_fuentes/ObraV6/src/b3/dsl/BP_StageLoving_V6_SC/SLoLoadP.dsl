@@ -1,0 +1,12 @@
+;; los tiempos de Loving de DA_Partitura_V6 (sin DA quedan los de creacion, en el CDO)
+(fn SLoLoadP ()
+  (Utilities|IsValid (Variables|A-Autor|GetPartitura)
+    (:"Is Valid"
+      (Variables|C-Partitura|SetLovingTut (Class|BPPartituraV6SC|GetLovingTut (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetLovingInicioTope (Class|BPPartituraV6SC|GetLovingInicioTope (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetLovingGracia (Class|BPPartituraV6SC|GetLovingGracia (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetLovingVoz36A (Class|BPPartituraV6SC|GetLovingVoz36A (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetLovingVoz37A (Class|BPPartituraV6SC|GetLovingVoz37A (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetLovingCierreQuieto (Class|BPPartituraV6SC|GetLovingCierreQuieto (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetLovingDistraeA (Class|BPPartituraV6SC|GetLovingDistraeA (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetLovingDistraeEntre (Class|BPPartituraV6SC|GetLovingDistraeEntre (Variables|A-Autor|GetPartitura))))))

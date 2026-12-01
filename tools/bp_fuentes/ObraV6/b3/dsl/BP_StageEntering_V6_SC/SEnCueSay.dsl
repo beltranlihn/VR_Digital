@@ -1,0 +1,27 @@
+;; BreathSay de la demo con las voces V6 (GUION §5 E7-E9): 0 inhala · 1 sostiene · 2 exhala · 3 sostiene vacio; una
+;; retencion de 0 s no habla. El primer inhalar lo dice V6_15b.
+(fn SEnCueSay ()
+  (bind ci (Class|BPPacerSC|GetCycleIndex (Variables|Z-Estado|GetPacer)))
+  (bind n (Class|BPPacerSC|GetCycles (Variables|Z-Estado|GetPacer)))
+  (bind ph (Variables|Z-Estado|GetLastPh))
+  (if (== ph 0)
+    (if (== ci (- n 2))
+      (CallFunction|SEnSay :Clip (Variables|A-Autor|GetVo16d))
+      (elif (== ci (- n 1))
+        (CallFunction|SEnSay :Clip (Variables|A-Autor|GetVo16g))
+        (elif (>= ci 1)
+          (CallFunction|SEnSay :Clip (Variables|A-Autor|GetVo16a)))))
+    (elif (== ph 2)
+      (if (== ci (- n 2))
+        (CallFunction|SEnSay :Clip (Variables|A-Autor|GetVo16e))
+        (elif (== ci (- n 1))
+          (CallFunction|SEnSay :Clip (Variables|A-Autor|GetVo16h))
+          (else
+            (CallFunction|SEnSay :Clip (Variables|A-Autor|GetVo16c)))))
+      (elif (and (== ph 1) (> (Class|BPPacerSC|GetHold1Time (Variables|Z-Estado|GetPacer)) 0.05))
+        (CallFunction|SEnSay :Clip (Variables|A-Autor|GetVo16b))
+        (elif (and (== ph 3) (> (Class|BPPacerSC|GetHold2Time (Variables|Z-Estado|GetPacer)) 0.05))
+          (if (== ci (- n 2))
+            (CallFunction|SEnSay :Clip (Variables|A-Autor|GetVo16f))
+            (else
+              (CallFunction|SEnSay :Clip (Variables|A-Autor|GetVo16b)))))))))

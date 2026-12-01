@@ -1,0 +1,180 @@
+{
+ "bps": [
+  {
+   "name": "BP_InstrPanel_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_InstrPanel_V6_SC",
+   "create": false,
+   "vars": [],
+   "comps": [
+    {
+     "name": "Mote",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "mat": "/Game/SoulCharger/Mechanics/Mind/Materials/M_MindMote_SC.M_MindMote_SC",
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "coll": false,
+     "hidden": false,
+     "vis": false
+    },
+    {
+     "name": "Pt0",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "mat": "/Game/SoulCharger/Mechanics/Mind/Materials/M_MindMote_SC.M_MindMote_SC",
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "coll": false,
+     "hidden": false,
+     "vis": false
+    },
+    {
+     "name": "Pt1",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "mat": "/Game/SoulCharger/Mechanics/Mind/Materials/M_MindMote_SC.M_MindMote_SC",
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "coll": false,
+     "hidden": false,
+     "vis": false
+    },
+    {
+     "name": "Pt2",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "mat": "/Game/SoulCharger/Mechanics/Mind/Materials/M_MindMote_SC.M_MindMote_SC",
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "coll": false,
+     "hidden": false,
+     "vis": false
+    },
+    {
+     "name": "Pt3",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "mat": "/Game/SoulCharger/Mechanics/Mind/Materials/M_MindMote_SC.M_MindMote_SC",
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "coll": false,
+     "hidden": false,
+     "vis": false
+    },
+    {
+     "name": "Pt4",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "mat": "/Game/SoulCharger/Mechanics/Mind/Materials/M_MindMote_SC.M_MindMote_SC",
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "coll": false,
+     "hidden": false,
+     "vis": false
+    },
+    {
+     "name": "Pt5",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "mat": "/Game/SoulCharger/Mechanics/Mind/Materials/M_MindMote_SC.M_MindMote_SC",
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "coll": false,
+     "hidden": false,
+     "vis": false
+    }
+   ],
+   "cdo": {},
+   "funcs": [
+    [
+     "Demo1",
+     []
+    ],
+    [
+     "Demo1Tick",
+     []
+    ],
+    [
+     "Demo4",
+     []
+    ],
+    [
+     "Demo4Tick",
+     []
+    ],
+    [
+     "Demo5",
+     []
+    ],
+    [
+     "Demo5Tick",
+     []
+    ],
+    [
+     "Demo6",
+     []
+    ],
+    [
+     "Demo6Tick",
+     []
+    ]
+   ]
+  }
+ ]
+}

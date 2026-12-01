@@ -1,0 +1,1 @@
+(fn ArmQuiero (W) (if (Variables|Default|GetIni) (Variables|Default|SetIni false) (Variables|Default|SetArmado W) (Variables|Default|SetFase (select W 2 0)) (Variables|Default|SetU 1000.0) (elif (!= W (Variables|Default|GetArmado)) (if W (CallFunction|Armar) (else (CallFunction|Desarmar))))))

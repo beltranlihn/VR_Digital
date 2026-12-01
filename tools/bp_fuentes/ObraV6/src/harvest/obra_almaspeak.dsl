@@ -1,0 +1,12 @@
+(fn AlmaSpeak (K)
+  (if (== K 0)
+    (CallFunction|ObraSayLater "/Game/SoulCharger/Obra/Audio/VO_10.VO_10" (|GetAlma_VozRetardo))
+    (elif (== K 1)
+      (CallFunction|ObraSayLater "/Game/SoulCharger/Obra/Audio/VO_15.VO_15" (|GetAlma_VozRetardo))
+      (elif (== K 2)
+        (CallFunction|ObraSayLater "/Game/SoulCharger/Obra/Audio/VO_20.VO_20" (|GetAlma_VozRetardo))
+        (elif (== K 3)
+          (CallFunction|ObraSayLater "/Game/SoulCharger/Obra/Audio/VO_26.VO_26" (|GetAlma_VozRetardo))
+          (else
+            (CallFunction|ObraSayLater "/Game/SoulCharger/Obra/Audio/VO_31.VO_31" (|GetAlma_VozRetardo)))))))
+  (Variables|Partitura|SetAlmaTime (+ (Variables|Interno|GetVODur) 3.5)))

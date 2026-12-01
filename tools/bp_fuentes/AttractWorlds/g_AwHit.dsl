@@ -1,0 +1,8 @@
+(fn AwHit (E)
+  (bind v (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetEvV) E))
+  (Class|BPHarpSC|Pluck :self (Variables|8-Mundo|GetVoice) :I v :Speed (* (Variables|3-Eco|GetEchoSpeed) (+ 0.4 (* 0.6 (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetEvVel) E)))) :Right false)
+  (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetFlash) v (Math|Float|Max(Float) (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetFlash) v) (* (Variables|3-Eco|GetEchoFlash) (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetEvVel) E))))
+  (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetEvLast) E (Variables|Z-Estado|GetClock))
+  (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetLastT) v (Variables|Z-Estado|GetClock))
+  (if (< (Variables|Z-Estado|GetPhase) 2)
+    (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetEvLives) E (- (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetEvLives) E) 1))))

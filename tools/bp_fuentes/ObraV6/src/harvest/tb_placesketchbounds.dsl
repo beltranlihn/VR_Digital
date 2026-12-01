@@ -1,0 +1,6 @@
+(fn PlaceSketchBounds ()
+  (bind _tbtool (Variables|Default|GetTBTool))
+  (Class|BPCTBToolNC|SetBMin (Math|Vector|MakeVector 1000000000.0 1000000000.0 1000000000.0) _tbtool)
+  (Class|BPCTBToolNC|SetBMax (Math|Vector|MakeVector -1000000000.0 -1000000000.0 -1000000000.0) _tbtool)
+  (for _array_element (Class|BPCTBToolNC|GetSketchSet _tbtool)
+    (Class|BPCTBToolNC|GrowBounds _tbtool _array_element)))

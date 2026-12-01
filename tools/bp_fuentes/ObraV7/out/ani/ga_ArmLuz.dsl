@@ -1,0 +1,1 @@
+(fn ArmLuz () (if (Variables|Default|GetSeguirAparicion) (Variables|Default|SetLuz (Utilities|Casting|CastToBPC_AppearLuz_SC (Actor|GetComponentbyClass (Components|GetOwner) "/SC_Base/Blueprints/BPC_AppearLuz_SC.BPC_AppearLuz_SC_C")))))

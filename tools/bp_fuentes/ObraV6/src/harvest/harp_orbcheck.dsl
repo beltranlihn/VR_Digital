@@ -1,0 +1,5 @@
+(fn OrbCheck (I V LP)
+  (Utilities|Array|Resize (Variables|Z-Estado|GetPadSeen) (Math|Integer|Max(Integer) (Utilities|Array|Length (Variables|Z-Estado|GetPadSeen)) (Utilities|Array|Length (Variables|Z-Estado|GetHangPads))))
+  (if (and (|GetbShowOrbs) (> LP (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPadSeen) I)))
+    (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetPadSeen) I LP)
+    (CallFunction|OrbLaunch I V (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetEnergy) V))))

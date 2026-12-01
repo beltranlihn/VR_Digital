@@ -81,3 +81,19 @@ Sin tocar el shader del raymarch. `BlobApplyEnv` (vaciada y reescrita) + funció
 ## Conexión con la respiración
 Ninguna referencia de clase: lee **`MPC_Breath`** (lo escribe [[BP_BreathRig_SC]]). Sin umbral (`On` = 0) sigue su reloj de atracción; con umbral la respiración toma el spread, el curl, el radio y el brillo (mapeo `m = 1 + S·lerp(−Out, In, smoothstep)`, ver el tracker del original).
 - **2026-09-30 (tarde):** `IntroTime` 4 → **2,5** s (agilidad, decisión de Narrativa; CDO e instancia de Test_Breath).
+
+## 🧊 2026-11-23 — MODO MALLA por instancia (`bMeshMode`, apagado por defecto)
+Pedido de Beltrán: "reemplaza en el nivel de Breath el metaball por este nuevo metaball". El actor sigue siendo ESTA clase, así que `BP_BreathStage_SC`, `BP_BreathValley_SC`, `BP_ValleyLife_SC` y `BP_PerfEntering_SC` lo siguen encontrando por clase.
+- **Variables nuevas:**
+  - `bMeshMode` (bool, `E - Calidad`, instance-editable, default **false**).
+  - `DrawMat` (MaterialInterface, interna; default `M_BreathBlob_SC`).
+- **Función nueva `ApplyDrawMode`.** Se llama en el CS justo después de `SetRelativeScale3D` y antes de `CreateDynamicMaterialInstance`, cuyo `SourceMaterial` ahora sale del getter de `DrawMat`.
+  - `bMeshMode` true: `Volume.SetStaticMesh(/SC_Breath/Meshes/SM_BreathBlobMesh_Opt_SC)`, `SetBoundsScale(1,5)` y `DrawMat = /SC_Breath/Materials/M_BreathBlobMesh_Opt2_SC` (opaco, una cara, VS que desliza los vértices al smooth-min, PS con el sombreado del raymarch; ver [[BP_BreathBlobMesh_SC]]).
+  - `bMeshMode` false: Sphere, BoundsScale 1 y `M_BreathBlob_SC`. Es exactamente el raymarch de antes; la demo y V6 no cambian.
+- **`ApplyProxy` NO se salta:** el material de la malla usa `ProxyStretch` igual que el raymarch. La malla tiene radio 50 local × `fit`, así que el alcance se ajusta solo.
+- **Los assets de la malla viven DENTRO del plugin**, como copias de `/Game/SoulCharger/MetaballMesh/...`. `verificar_plugins.py` da OK.
+- **Test_Breath:** `Entering_Blob.bMeshMode` = true. Los otros 44 valores, verificados sin cambios; 25 actores antes y después.
+- **Volver al raymarch:** `Entering_Blob` → `E - Calidad` → desmarcar `bMeshMode`.
+- **Diferencias de composición, porque ahora es OPACO y respeta la profundidad:**
+  - El pacer está en el MISMO centro que el blob (380, 0, 157,18, plano vertical). Con el raymarch, `TranslucencySortPriority` 10 pintaba el blob por encima. Ahora el aro del pacer se ve por delante de las partes del blob que quedan detrás de su plano (por ejemplo, gotas abiertas al exhalar).
+  - Alma, translúcida y más cerca, se pinta por delante del blob donde se superponen. En el ensayo, Alma se va al costado en `StageIntro`.

@@ -1,0 +1,11 @@
+(fn SSuMech ()
+  (if (== (Variables|Z-Estado|GetPh) 1)
+    (CallFunction|SSuTut))
+  (if (and (>= (Variables|Z-Estado|GetPh) 2) (not (Variables|Z-Estado|GetWaitTB)))
+    (CallFunction|SSuDraw))
+  (Utilities|IsValid (Variables|Z-Estado|GetTB)
+    (:"Is Valid"
+      (if (and (Variables|Z-Estado|GetWaitTB) (and (Class|BPTBDirectorNC|GetReady (Variables|Z-Estado|GetTB)) (not (Class|BPTBDirectorNC|GetIntroPending (Variables|Z-Estado|GetTB)))))
+        (CallFunction|SSuStart))
+      (if (and (>= (Variables|Z-Estado|GetPh) 2) (Class|BPTBDirectorNC|GetStageDone (Variables|Z-Estado|GetTB)))
+        (Variables|0-Contrato|SetStageDone true)))))

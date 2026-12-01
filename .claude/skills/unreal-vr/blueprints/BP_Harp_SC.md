@@ -302,3 +302,8 @@
 - ⬜ Medir la CPU de 15 voces + FX en el Quest.
 - ⬜ Arpegiador (un solo reloj con el gusano) — diseño en la investigación §4.
 - ⬜ Borrar `MIDs` (variable sin uso) cuando se haga la próxima limpieza.
+
+## 2026-11-21 · V6 (T24b): la funcion nueva `Release()`
+- Es la unica excepcion prevista del plan V6. El respaldo previo esta en `_Deprecated/respaldo-v6-2026-11-21/`. La funcion es nueva y no toca ninguna de las existentes.
+- Que hace: apaga el tick, quita `IMCRight`/`IMCLeft`, pone `bHandsHidden` en false (es `Variables|Z-Estado|SetHandsHidden`, no Default), vuelve a mostrar las mallas hijas de `HandR`/`HandL` y destruye `QCtrlR`/`QCtrlL`. La llama `BP_StageAttracting_V6_SC` en su Outro.
+- Verificado: `Test_Attract_ContraluzV4` en Simulate con `bDebugNotes` da 24 notas en 23 s y 0 errores. Release no se llama ahi, asi que se comporta como antes. El nivel no se guardo.

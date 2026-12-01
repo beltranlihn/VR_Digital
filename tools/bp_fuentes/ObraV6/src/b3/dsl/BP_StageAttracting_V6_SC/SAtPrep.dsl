@@ -1,0 +1,18 @@
+;; (T24b) como el minimo (hang oculto y sin tick hasta las instrucciones) + los tiempos y la altura de reposo del hang
+(fn SAtPrep ()
+  (CallFunction|SAtLoadP)
+  (Variables|Z-Estado|SetHangHold true)
+  (Variables|Z-Estado|SetPrereq false)
+  (Variables|Z-Estado|SetRising false)
+  (Variables|Z-Estado|SetHangSeen false)
+  (Variables|Z-Estado|SetNotesN 0)
+  (Variables|Z-Estado|SetHelpN 0)
+  (Variables|Z-Estado|SetSaid44 false)
+  (Variables|Z-Estado|SetSaid45 false)
+  (Variables|Z-Estado|SetDisOn false)
+  (Variables|Z-Estado|SetWorldPlays false)
+  (Variables|Z-Estado|SetInstrHelp false)
+  (Variables|Z-Estado|SetCodaT 0.0)
+  (Utilities|IsValid (Variables|Z-Estado|GetHang)
+    (:"Is Valid"
+      (Variables|Z-Estado|SetHangZ0 (.z (Transformation|GetActorLocation (Variables|Z-Estado|GetHang)))))))

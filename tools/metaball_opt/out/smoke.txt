@@ -1,0 +1,72 @@
+lanzando la Obra (Speed 4, tope 1800 s)...
+    30 s  fase 9 etapa 0 reloj 3.665362 speed 4.0
+   202 s  fase 4 etapa 0 reloj 179.09365 speed 4.0
+   207 s  fase 6 etapa 0 reloj 184.105364 speed 4.0
+   268 s  fase 7 etapa 0 reloj 244.12352 speed 4.0
+   273 s  fase 8 etapa 0 reloj 245.815662 speed 4.0
+   283 s  fase 4 etapa 1 reloj 260.390714 speed 4.0
+   288 s  fase 6 etapa 1 reloj 263.572801 speed 4.0
+   334 s  fase 8 etapa 1 reloj 310.035239 speed 4.0
+   344 s  fase 2 etapa 1 reloj 320.793774 speed 4.0
+   349 s  fase 4 etapa 2 reloj 324.389922 speed 4.0
+   354 s  fase 6 etapa 2 reloj 328.594223 speed 4.0
+   384 s  fase 8 etapa 2 reloj 360.130685 speed 4.0
+   395 s  fase 2 etapa 2 reloj 370.898664 speed 4.0
+   400 s  fase 5 etapa 3 reloj 376.399001 speed 4.0
+   410 s  fase 6 etapa 3 reloj 382.909608 speed 4.0
+   430 s  fase 8 etapa 3 reloj 406.224561 speed 4.0
+   440 s  fase 2 etapa 3 reloj 416.989484 speed 4.0
+   445 s  fase 4 etapa 4 reloj 420.099587 speed 4.0
+   450 s  fase 6 etapa 4 reloj 423.580205 speed 4.0
+   471 s  fase 8 etapa 4 reloj 446.723712 speed 4.0
+   476 s  fase 11 etapa 4 reloj 449.724395 speed 4.0
+   486 s  fase 12 etapa 4 reloj 463.640984 speed 4.0
+   506 s  fase 13 etapa 4 reloj 483.892788 speed 4.0
+   517 s  fase 14 etapa 4 reloj 490.594968 speed 4.0
+   532 s  fase 15 etapa 4 reloj 505.600947 speed 4.0
+
+== PRUEBA DE HUMO: OK ==
+      0.0 s  modo humo
+      0.0 s  config
+      5.6 s  Hall: inicio
+      6.4 s  Hall: HallIntro
+    179.7 s  Hall: salida a las etapas
+    181.1 s  Entering: entra Alma
+    183.9 s  Entering: StageIntro
+    186.1 s  Entering: StageBegin
+    246.1 s  Entering: StageOutro
+    247.8 s  Entering: carga
+    262.4 s  Recognizing: entra Alma
+    264.0 s  Recognizing: StageIntro
+    265.5 s  Recognizing: StageBegin
+    310.6 s  Recognizing: StageOutro
+    312.0 s  Recognizing: carga
+    326.4 s  Loving: entra Alma
+    329.0 s  Loving: StageIntro
+    330.6 s  Loving: StageBegin
+    360.6 s  Loving: StageOutro
+    362.1 s  Loving: carga
+    376.5 s  Attracting: entra Alma
+    378.4 s  Attracting: StageIntro
+    384.9 s  Attracting: StageBegin
+    407.4 s  Attracting: StageOutro
+    408.2 s  Attracting: carga
+    422.1 s  Surrounding: entra Alma
+    425.4 s  Surrounding: StageIntro
+    425.5 s  Surrounding: StageBegin
+    448.1 s  Surrounding: StageOutro
+    448.7 s  Surrounding: carga
+    451.7 s  final: regreso al Hall
+    465.7 s  final: resultados
+    486.0 s  final: salida del Hall
+    492.7 s  final: creditos
+    507.7 s  final: fundido
+    508.5 s  fin
+  StageOutro, por fin propio = true
+  StageOutro, por fin propio = true
+  StageOutro, por fin propio = true
+  StageOutro, por fin propio = true
+  StageOutro, por fin propio = true
+  errores de Blueprint: 0
+reporte: C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\VR_Test\Saved\Smoke\smoke_20261123-021430.json
+EXIT 0

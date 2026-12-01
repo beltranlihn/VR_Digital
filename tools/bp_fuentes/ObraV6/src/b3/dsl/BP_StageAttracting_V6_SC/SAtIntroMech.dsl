@@ -1,0 +1,13 @@
+;; (T24b) GUION §8 A1-A2: el hang SUBE desde HangDrop cm (Attr_HangSube) y empieza a tickear (monta los dos mandos)
+(fn SAtIntroMech ()
+  (CallFunction|SAtAutoNotes)
+  (Variables|Z-Estado|SetHangHold false)
+  (Variables|Z-Estado|SetRising true)
+  (Variables|Z-Estado|SetHangK 0.0)
+  (Utilities|IsValid (Variables|Z-Estado|GetHang)
+    (:"Is Valid"
+      (Transformation|SetActorLocation (Variables|Z-Estado|GetHang) (+ (Transformation|GetActorLocation (Variables|Z-Estado|GetHang)) (Math|Vector|MakeVector 0.0 0.0 (- (- (Variables|Z-Estado|GetHangZ0) (Variables|A-Autor|GetHangDrop)) (.z (Transformation|GetActorLocation (Variables|Z-Estado|GetHang)))))) false true)
+      (Rendering|SetActorHiddenInGame (Variables|Z-Estado|GetHang) false)
+      (Actor|Tick|SetActorTickEnabled :self (Variables|Z-Estado|GetHang) :bEnabled true)
+      (Variables|Z-Estado|SetSeenP (Class|BPHarpSC|GetLastPluck (Variables|Z-Estado|GetHang)))
+      (Development|PrintString "V6 StageAttracting: sube el hang" :bPrintToScreen false))))

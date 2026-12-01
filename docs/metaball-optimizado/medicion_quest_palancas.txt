@@ -1,0 +1,31 @@
+fase              pas    n  App med  App p95    GPU%    FPS FPSmin GPU nivel/MHz
+MB_optimizada       1   12     5.04     5.21    0.42   72.8     72 [(2, 456), (2, 492), (3, 492)]
+MB_optimizada       2   12     5.43     5.62    0.46   72.5     72 [(2, 456)]
+MB_optimizada       3   12     5.21     5.52    0.45   72.6     72 [(2, 456)]
+MB_actual           1   12     6.60     6.92    0.54   72.6     72 [(2, 456)]
+MB_actual           2   12     6.37     6.59    0.54   72.5     72 [(2, 456)]
+MB_actual           3   10     6.54     6.81    0.54   72.6     72 [(2, 456)]
+MB_unacara          1   12     5.39     5.75    0.46   72.6     72 [(2, 456)]
+MB_unacara          2   12     5.48     5.64    0.46   72.7     72 [(2, 456)]
+MB_iter10           1   12     6.12     6.35    0.51   72.5     72 [(2, 456)]
+MB_iter10           2   12     6.17     6.66    0.52   72.8     72 [(2, 456)]
+MB_L4               1   12     3.77     3.97    0.34   72.7     72 [(2, 456)]
+MB_L4               2   12     3.70     3.81    0.34   72.7     72 [(2, 456)]
+MB_psplano          1   12     5.44     6.22    0.46   72.3     72 [(2, 456)]
+MB_psplano          2   12     5.92     6.09    0.50   72.6     72 [(2, 456)]
+MB_vsbarato         1   12     5.24     5.58    0.45   72.5     72 [(2, 456)]
+MB_vsbarato         2   12     5.21     5.45    0.45   72.7     72 [(2, 456)]
+raymarch            1   12     9.16     9.77    0.74   72.5     72 [(2, 456)]
+raymarch            2   12     9.20     9.74    0.75   72.5     72 [(2, 456)]
+ninguno             1   12     2.19     2.23    0.23   72.5     72 [(2, 456)]
+ninguno             2   12     2.21     2.26    0.23   72.5     72 [(2, 456)]
+
+base (ninguno) por pasada: ['2.19', '2.21']  -> resolucion del instrumento ~ 0.02 ms
+costo MB_optimizada     = 2.85, 3.21 ms (por pasada, mediana de App menos ninguno)
+costo MB_actual         = 4.41, 4.15 ms (por pasada, mediana de App menos ninguno)
+costo MB_unacara        = 3.20, 3.27 ms (por pasada, mediana de App menos ninguno)
+costo MB_iter10         = 3.93, 3.95 ms (por pasada, mediana de App menos ninguno)
+costo MB_L4             = 1.58, 1.48 ms (por pasada, mediana de App menos ninguno)
+costo MB_psplano        = 3.25, 3.70 ms (por pasada, mediana de App menos ninguno)
+costo MB_vsbarato       = 3.05, 3.00 ms (por pasada, mediana de App menos ninguno)
+costo raymarch          = 6.97, 6.98 ms (por pasada, mediana de App menos ninguno)

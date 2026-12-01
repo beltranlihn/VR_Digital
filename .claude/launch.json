@@ -29,6 +29,38 @@
         "C:/Users/beltr/AppData/Local/Temp/claude/C--Users-beltr-Desktop-Alma-Digital-Studio-Projects-VR-Unreal/38f16213-db1c-4774-ae3a-52e766f53867/scratchpad/bake"
       ],
       "port": 8768
+    },
+    {
+      "name": "alma-lab",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        ".claude/serve_nocache.py",
+        "8769",
+        "."
+      ],
+      "port": 8769
+    },
+    {
+      "name": "neurona-lab",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        ".claude/serve_nocache.py",
+        "8771",
+        "."
+      ],
+      "port": 8771,
+      "autoPort": false
+    },
+    {
+      "name": "arbusto-lab",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        ".claude/serve_nocache.py",
+        "8772",
+        "web/arbusto-lab"
+      ],
+      "port": 8772,
+      "autoPort": false
     }
   ]
 }

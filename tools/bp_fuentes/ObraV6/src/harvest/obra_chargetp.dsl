@@ -1,0 +1,8 @@
+(fn ChargeTP (K)
+  (bind _output (Utilities|Array|Get(acopy) (Actor|GetAllActorsWithTag (Utilities|Array|Get(acopy) (Variables|Etapas|GetTpCharge) K))))
+  (bind _output_1 (Utilities|Array|Get(acopy) (Actor|GetAllActorsWithTag "ObraChargeTarget")))
+  (bind _outactors (Actor|GetAllActorsWithTag (Utilities|Array|Get(acopy) (Variables|Etapas|GetTpCharge) K)))
+  (if (> (Utilities|Array|Length _outactors) 0)
+    (bind _outactors_1 (Actor|GetAllActorsWithTag "ObraChargeTarget"))
+    (Transformation|SetActorLocation _output_1 (Math|Vector|vector+vector (Transformation|GetActorLocation _output) (Math|Vector|MakeVector 0.0 0.0 (- (.z (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) (+ (.z (Utilities|Array|Get(acopy) (Variables|Etapas|GetStartLoc) K)) 120.0)))) false true)
+    (Transformation|SetActorScale3D _output_1 (Transformation|GetActorScale3D _output))))

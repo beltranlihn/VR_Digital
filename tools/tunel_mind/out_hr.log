@@ -1,0 +1,18 @@
+C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\tunel_mind\gen_tunel.py:168: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+02:57.703  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\tunel_mind\gen_tunel.py:220: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world = bpy.data.worlds.new('W'); sc.world.use_nodes = True
+03:01.015  render           | Saved: 'C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\tunel_mind\out_hr\poseA_v0.png'
+03:03.984  render           | Saved: 'C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\tunel_mind\out_hr\poseA_v1.png'
+03:07.062  render           | Saved: 'C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\tunel_mind\out_hr\poseB_v0.png'
+03:10.015  render           | Saved: 'C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\tunel_mind\out_hr\poseB_v1.png'
+03:13.390  render           | Saved: 'C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\tunel_mind\out_hr\poseC_v0.png'
+03:16.531  render           | Saved: 'C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\tunel_mind\out_hr\poseC_v1.png'
+03:19.687  render           | Saved: 'C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\tunel_mind\out_hr\poseD_v0.png'
+03:22.875  render           | Saved: 'C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\tunel_mind\out_hr\poseD_v1.png'
+Info: Saved as "tunel_poses.blend"
+RESULT {"verts": 209732, "faces": 262926, "stats": [{"pose": "B", "snapped": 183283, "unsnapped": 26449, "flipped": 25}, {"pose": "C", "snapped": 184655, "unsnapped": 25077, "flipped": 46}, {"pose": "D", "snapped": 186446, "unsnapped": 23286, "flipped": 22}], "secs": 200.9}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

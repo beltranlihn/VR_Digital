@@ -1,0 +1,6 @@
+(fn HaloStart (I Z)
+  (CallFunction|LightEnsure)
+  (Rendering|Material|SetScalarParameterValueOnMaterials (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetStrings) I) "HaloZ" Z)
+  (if (not (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetHaloOn) I))
+    (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetHaloT0) I (Utilities|Time|GetGameTimeInSeconds))
+    (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetHaloT1) I (Utilities|Time|GetGameTimeInSeconds))))

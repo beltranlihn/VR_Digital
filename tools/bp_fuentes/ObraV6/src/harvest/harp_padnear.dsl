@@ -1,0 +1,5 @@
+(fn PadNear (I P Extra)
+  (if (Utilities|Array|IsValidIndex (Variables|Z-Estado|GetPadC) I)
+    (return (and (and (< (- (Math|Vector|DotProduct (Math|Vector|vector-vector P (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPadC) I)) (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPadN) I)) (Variables|4-Hang|GetPadTopH)) (+ (Variables|4-Hang|GetPadHoldAbove) Extra)) (> (- (Math|Vector|DotProduct (Math|Vector|vector-vector P (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPadC) I)) (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPadN) I)) (Variables|4-Hang|GetPadTopH)) (- (Variables|4-Hang|GetPadHoldBelow)))) (< (Math|Vector|VectorLength (Math|Vector|vector-vector (Math|Vector|vector-vector P (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPadC) I)) (Math|Vector|vector*vector (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPadN) I) (Math|Vector|DotProduct (Math|Vector|vector-vector P (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPadC) I)) (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPadN) I))))) (+ (+ (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPadR) I) (Variables|4-Hang|GetPadSlop)) Extra))))
+    (else
+      (return false))))

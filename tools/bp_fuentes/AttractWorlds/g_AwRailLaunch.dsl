@@ -1,0 +1,6 @@
+(fn AwRailLaunch (V)
+  (bind tt (+ (+ (Variables|Z-Estado|GetClock) (Variables|A-Trama|GetRailBack)) (Variables|A-Trama|GetEchoLead)))
+  (if (< (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPulA) V) (Variables|Z-Estado|GetClock))
+    (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetPulA) V tt)
+    (elif (< (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPulB) V) (Variables|Z-Estado|GetClock))
+      (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetPulB) V tt))))

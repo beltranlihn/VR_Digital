@@ -1,0 +1,5 @@
+(fn SlotRel (K I)
+  (bind _returnvalue (CallFunction|LatchAny I K))
+  (if (and (and (!= I (- (Variables|Z-Estado|GetHeldR1) 1)) (!= I (- (Variables|Z-Estado|GetHeldL1) 1))) (not _returnvalue))
+    (Audio|Parameter|ExecuteTriggerParameter (Variables|Default|GetSynth) (Utilities|String|StringToName (Utilities|String|Append "Rel_" (Utilities|String|ToString(Integer) I))))
+    (Development|PrintString (Utilities|String|Append (Utilities|String|Append "HARP latch release k=" (Utilities|String|ToString(Integer) K)) (Utilities|String|Append " i=" (Utilities|String|ToString(Integer) I))) false)))

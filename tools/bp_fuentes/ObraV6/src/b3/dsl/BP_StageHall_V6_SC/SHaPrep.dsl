@@ -1,0 +1,13 @@
+;; (T20b) OBSERVA al BP_HallDirector_SC (no lo modifica); sus valores de instancia y voces van en niveles_b3.json
+(fn SHaPrep ()
+  (CallFunction|SHaLoadP)
+  (Variables|Z-Estado|SetHandDone false)
+  (Variables|Z-Estado|SetBornDone false)
+  (Variables|Z-Estado|SetHudDone false)
+  (Variables|Z-Estado|SetP1 false)
+  (Variables|Z-Estado|SetP2 false)
+  (Variables|Z-Estado|SetHelp1 false)
+  (Variables|Z-Estado|SetHelp2 false)
+  (Variables|Z-Estado|SetBlinkK -1)
+  (Variables|Z-Estado|SetPulseAt -1.0)
+  (Development|PrintString "V6 StageHall: observa el Hall" :bPrintToScreen false))

@@ -1,0 +1,6 @@
+(fn SReGatePh ()
+  (if (!= (Variables|Z-Estado|GetPh) (Variables|Z-Estado|GetGatePh))
+    (Variables|Z-Estado|SetGatePh (Variables|Z-Estado|GetPh))
+    (Variables|Z-Estado|SetZoneT 0.0)
+    (Variables|Z-Estado|SetNoZoneT 0.0)
+    (CallFunction|SReUnforce)))

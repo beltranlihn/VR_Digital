@@ -1,0 +1,17 @@
+;; (T25b) la mano elegida dibuja; tiempos del tutorial y del dibujo
+(fn SSuPrep ()
+  (CallFunction|SSuLoadP)
+  (Variables|Z-Estado|SetWaitTB false)
+  (Variables|Z-Estado|SetStep 0)
+  (Variables|Z-Estado|SetDrawT0 -1.0)
+  (Variables|Z-Estado|SetPoem1Ask -1.0)
+  (Variables|Z-Estado|SetPoem2Ask -1.0)
+  (Variables|Z-Estado|SetHelped false)
+  (Variables|Z-Estado|SetSaid55 false)
+  (Variables|Z-Estado|SetSaid56 false)
+  (Variables|Z-Estado|SetSaid57 false)
+  (Variables|Z-Estado|SetSaid58 false)
+  (Variables|Z-Estado|SetEndAsked false)
+  (Utilities|IsValid (Variables|Z-Estado|GetTB)
+    (:"Is Valid"
+      (Class|BPTBDirectorNC|SetHandedness :self (Variables|Z-Estado|GetTB) :LeftHanded (not (Variables|0-Contrato|GetRightUse))))))

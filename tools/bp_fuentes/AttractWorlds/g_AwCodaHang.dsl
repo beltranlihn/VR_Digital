@@ -1,0 +1,8 @@
+(fn AwCodaHang ()
+  (Actor|Tick|AddTickPrerequisiteActor :self (Variables|8-Mundo|GetHarp) :PrerequisiteActor self)
+  (for j (range (Utilities|Array|Length (Class|BPHarpSC|GetHangPads (Variables|8-Mundo|GetHarp))))
+    (Utilities|Array|Add (Variables|Z-Estado|GetPadRest) (Transformation|GetWorldLocation (Utilities|Array|Get(acopy) (Class|BPHarpSC|GetHangPads (Variables|8-Mundo|GetHarp)) j)))
+    (Utilities|Array|Add (Variables|Z-Estado|GetPadGo) 0.0))
+  (Variables|Z-Estado|SetBodyRest (Transformation|GetWorldLocation (Class|BPHarpSC|GetHangBody (Variables|8-Mundo|GetHarp))))
+  (for j (range (Utilities|Array|Length (Class|BPHarpSC|GetHangRings (Variables|8-Mundo|GetHarp))))
+    (Rendering|SetVisibility (Utilities|Array|Get(acopy) (Class|BPHarpSC|GetHangRings (Variables|8-Mundo|GetHarp)) j) false false)))

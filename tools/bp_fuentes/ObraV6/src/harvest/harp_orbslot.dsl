@@ -1,0 +1,6 @@
+(fn OrbSlot ()
+  (bind _orbcomps (Variables|Z-Estado|GetOrbComps))
+  (bind _returnvalue (Utilities|Array|Length _orbcomps))
+  (bind _returnvalue_1 (Math|Integer|Max(Integer) _returnvalue 1))
+  (Variables|Z-Estado|SetOrbNext (- (+ (Variables|Z-Estado|GetOrbNext) 1) (* _returnvalue_1 (/ (+ (Variables|Z-Estado|GetOrbNext) 1) _returnvalue_1))))
+  (return (- (+ (Variables|Z-Estado|GetOrbNext) (- _returnvalue_1 1)) (* _returnvalue_1 (/ (+ (Variables|Z-Estado|GetOrbNext) (- _returnvalue_1 1)) _returnvalue_1)))))

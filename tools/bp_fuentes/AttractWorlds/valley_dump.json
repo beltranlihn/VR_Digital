@@ -1,0 +1,663 @@
+{
+ "ex": [
+  {
+   "n": "MaterialExpressionScalarParameter_10",
+   "p": "DuneLow"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_11",
+   "p": "DuneHigh"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_16",
+   "p": "MorphAmt"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_17",
+   "p": "MorphSpeed"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_20",
+   "p": "LightAz"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_21",
+   "p": "LightEl"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_22",
+   "p": "Wrap"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_23",
+   "p": "ShadeFloor"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_24",
+   "p": "SlopeDark"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_0",
+   "p": "ColLit"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_1",
+   "p": "ColShadow"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_2",
+   "p": "ColSheen"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_25",
+   "p": "Sheen"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_27",
+   "p": "SheenBack"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_28",
+   "p": "CrestLight"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_29",
+   "p": "ShadowSoft"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_3",
+   "p": "ShadowTint"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_30",
+   "p": "ShadowMax"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_4",
+   "p": "SkyZenith"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_5",
+   "p": "SkyHorizon"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_6",
+   "p": "SkyGlow"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_31",
+   "p": "SkyGradTop"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_32",
+   "p": "GlowAz"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_33",
+   "p": "GlowEl"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_34",
+   "p": "GlowPow"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_35",
+   "p": "GlowHeight"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_36",
+   "p": "GlowAmt"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_37",
+   "p": "MoonAz"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_38",
+   "p": "MoonEl"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_39",
+   "p": "MoonRadius"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_40",
+   "p": "MoonEdge"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_7",
+   "p": "MoonColor"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_41",
+   "p": "MoonOpacity"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_42",
+   "p": "MoonFill"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_43",
+   "p": "MoonRim"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_44",
+   "p": "FogStart"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_45",
+   "p": "FogDist"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_46",
+   "p": "FogMax"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_47",
+   "p": "DitherAmt"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_48",
+   "p": "Part"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_49",
+   "p": "PerfMode"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_8",
+   "p": "ShadowCenter"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_50",
+   "p": "ShadowRadius"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_51",
+   "p": "ShadowStrength"
+  },
+  {
+   "n": "MaterialExpressionLocalPosition_0"
+  },
+  {
+   "n": "MaterialExpressionVertexInterpolator_0"
+  },
+  {
+   "n": "MaterialExpressionVertexInterpolator_1"
+  },
+  {
+   "n": "MaterialExpressionTransform_0"
+  },
+  {
+   "n": "MaterialExpressionCameraVectorWS_0"
+  },
+  {
+   "n": "MaterialExpressionTransform_1"
+  },
+  {
+   "n": "MaterialExpressionWorldPosition_0"
+  },
+  {
+   "n": "MaterialExpressionCameraPositionWS_0"
+  },
+  {
+   "n": "MaterialExpressionDistance_0"
+  },
+  {
+   "n": "MaterialExpressionCosine_0"
+  },
+  {
+   "n": "MaterialExpressionSine_0"
+  },
+  {
+   "n": "MaterialExpressionCosine_1"
+  },
+  {
+   "n": "MaterialExpressionSine_1"
+  },
+  {
+   "n": "MaterialExpressionMultiply_0"
+  },
+  {
+   "n": "MaterialExpressionMultiply_1"
+  },
+  {
+   "n": "MaterialExpressionAppendVector_0"
+  },
+  {
+   "n": "MaterialExpressionAppendVector_1"
+  },
+  {
+   "n": "MaterialExpressionCosine_2"
+  },
+  {
+   "n": "MaterialExpressionSine_2"
+  },
+  {
+   "n": "MaterialExpressionCosine_3"
+  },
+  {
+   "n": "MaterialExpressionSine_3"
+  },
+  {
+   "n": "MaterialExpressionMultiply_2"
+  },
+  {
+   "n": "MaterialExpressionMultiply_3"
+  },
+  {
+   "n": "MaterialExpressionAppendVector_2"
+  },
+  {
+   "n": "MaterialExpressionAppendVector_3"
+  },
+  {
+   "n": "MaterialExpressionCosine_4"
+  },
+  {
+   "n": "MaterialExpressionSine_4"
+  },
+  {
+   "n": "MaterialExpressionCosine_5"
+  },
+  {
+   "n": "MaterialExpressionSine_5"
+  },
+  {
+   "n": "MaterialExpressionMultiply_4"
+  },
+  {
+   "n": "MaterialExpressionMultiply_5"
+  },
+  {
+   "n": "MaterialExpressionAppendVector_4"
+  },
+  {
+   "n": "MaterialExpressionAppendVector_5"
+  },
+  {
+   "n": "MaterialExpressionCosine_6"
+  },
+  {
+   "n": "MaterialExpressionCustom_0",
+   "desc": "ValleyHeightVS",
+   "ot": "CMOT_Float3",
+   "in": [
+    "LP",
+    "Part",
+    "PerfMode",
+    "HillAmp",
+    "HillScale",
+    "HillSeed",
+    "HillNear",
+    "HillFull",
+    "HillFade",
+    "HillEnd",
+    "DuneLow",
+    "DuneHigh",
+    "FarBase",
+    "FarAmp",
+    "FarScale",
+    "FarSeed",
+    "FarIn",
+    "FarFull",
+    "FarCrest",
+    "FarBack",
+    "SwellAmp",
+    "SwellNear",
+    "SwellIn",
+    "SwellFar",
+    "SwellScale",
+    "SwellSpeed",
+    "SwellSeed",
+    "MorphAmt",
+    "MorphSpeed",
+    "SwellTimeOfs"
+   ]
+  },
+  {
+   "n": "MaterialExpressionCustom_1",
+   "desc": "ValleyGradVS",
+   "ot": "CMOT_Float4",
+   "in": [
+    "LP",
+    "Part",
+    "PerfMode",
+    "HillAmp",
+    "HillScale",
+    "HillSeed",
+    "HillNear",
+    "HillFull",
+    "HillFade",
+    "HillEnd",
+    "DuneLow",
+    "DuneHigh",
+    "FarBase",
+    "FarAmp",
+    "FarScale",
+    "FarSeed",
+    "FarIn",
+    "FarFull",
+    "FarCrest",
+    "FarBack",
+    "SwellAmp",
+    "SwellNear",
+    "SwellIn",
+    "SwellFar",
+    "SwellScale",
+    "SwellSpeed",
+    "SwellSeed",
+    "MorphAmt",
+    "MorphSpeed",
+    "SwellTimeOfs",
+    "SwellShade",
+    "SwellShadeFull"
+   ]
+  },
+  {
+   "n": "MaterialExpressionCustom_2",
+   "desc": "ValleyPS",
+   "ot": "CMOT_Float3",
+   "in": [
+    "VI1",
+    "LPi",
+    "CamL",
+    "Dist",
+    "Part",
+    "PerfMode",
+    "LightDir",
+    "Wrap",
+    "ShadeFloor",
+    "SlopeDark",
+    "ColLit",
+    "ColShadow",
+    "ColSheen",
+    "Sheen",
+    "SheenW",
+    "SheenBack",
+    "CrestLight",
+    "ShadowCenter",
+    "ShadowRadius",
+    "ShadowStrength",
+    "ShadowSoft",
+    "ShadowTint",
+    "ShadowMax",
+    "SkyZenith",
+    "SkyHorizon",
+    "SkyGlow",
+    "SkyGradTop",
+    "GlowDir",
+    "GlowPow",
+    "GlowHeight",
+    "GlowAmt",
+    "MoonDir",
+    "MoonCosR",
+    "MoonEdge",
+    "MoonColor",
+    "MoonOpacity",
+    "MoonFill",
+    "MoonRim",
+    "FogStart",
+    "FogDist",
+    "FogMax",
+    "HFogDist",
+    "HFogFall",
+    "DitherAmt"
+   ]
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_52",
+   "p": "HillAmp"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_53",
+   "p": "HillScale"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_54",
+   "p": "HillSeed"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_55",
+   "p": "HillNear"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_56",
+   "p": "HillFull"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_57",
+   "p": "HillFade"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_58",
+   "p": "HillEnd"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_59",
+   "p": "FarBase"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_60",
+   "p": "FarAmp"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_61",
+   "p": "FarScale"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_62",
+   "p": "FarSeed"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_63",
+   "p": "FarIn"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_64",
+   "p": "FarFull"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_65",
+   "p": "FarCrest"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_66",
+   "p": "FarBack"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_67",
+   "p": "SwellAmp"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_68",
+   "p": "SwellNear"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_69",
+   "p": "SwellIn"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_70",
+   "p": "SwellFar"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_71",
+   "p": "SwellScale"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_72",
+   "p": "SwellSpeed"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_73",
+   "p": "SwellSeed"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_74",
+   "p": "SwellShade"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_75",
+   "p": "SwellShadeFull"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_76",
+   "p": "SheenW"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_77",
+   "p": "HFogDist"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_78",
+   "p": "HFogFall"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_9",
+   "p": "ShadowWarm"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_10",
+   "p": "BreathTint"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_0",
+   "p": "LiveFogDist"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_1",
+   "p": "LiveHFogDist"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_2",
+   "p": "LiveHFogFall"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_3",
+   "p": "LiveWarm"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_4",
+   "p": "LiveGlowAmt"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_5",
+   "p": "LiveGlowPow"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_6",
+   "p": "LiveShadowSoft"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_7",
+   "p": "LiveShadowStrength"
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_8",
+   "p": "LiveShadowWarm"
+  },
+  {
+   "n": "MaterialExpressionMultiply_6"
+  },
+  {
+   "n": "MaterialExpressionMultiply_7"
+  },
+  {
+   "n": "MaterialExpressionSubtract_0"
+  },
+  {
+   "n": "MaterialExpressionMultiply_8"
+  },
+  {
+   "n": "MaterialExpressionAdd_0"
+  },
+  {
+   "n": "MaterialExpressionSubtract_1"
+  },
+  {
+   "n": "MaterialExpressionMultiply_9"
+  },
+  {
+   "n": "MaterialExpressionAdd_1"
+  },
+  {
+   "n": "MaterialExpressionMultiply_10"
+  },
+  {
+   "n": "MaterialExpressionMultiply_11"
+  },
+  {
+   "n": "MaterialExpressionMultiply_12"
+  },
+  {
+   "n": "MaterialExpressionMultiply_13"
+  },
+  {
+   "n": "MaterialExpressionMultiply_14"
+  },
+  {
+   "n": "MaterialExpressionMultiply_15"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_11",
+   "p": "GustP"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_12",
+   "p": "GustQ"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_13",
+   "p": "GustR"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_14",
+   "p": "GustK"
+  },
+  {
+   "n": "MaterialExpressionVectorParameter_15",
+   "p": "GustS"
+  },
+  {
+   "n": "MaterialExpressionCustom_3",
+   "desc": "GustLeanVS",
+   "ot": "CMOT_Float4",
+   "in": [
+    "G",
+    "LP",
+    "Part",
+    "GustP",
+    "GustQ",
+    "GustR",
+    "GustK",
+    "GustS"
+   ]
+  },
+  {
+   "n": "MaterialExpressionScalarParameter_9",
+   "p": "SwellTimeOfs"
+  }
+ ],
+ "outs": {
+  "MP_EmissiveColor": {
+   "output_name": "",
+   "expression": {
+    "refPath": "/Game/SoulCharger/Mechanics/Harp/Materials/M_AttractValley_SC.M_AttractValley_SC:MaterialExpressionCustom_2"
+   },
+   "input_name": ""
+  },
+  "MP_WorldPositionOffset": {
+   "output_name": "",
+   "expression": {
+    "refPath": "/Game/SoulCharger/Mechanics/Harp/Materials/M_AttractValley_SC.M_AttractValley_SC:MaterialExpressionTransform_0"
+   },
+   "input_name": ""
+  },
+  "MP_Opacity": {
+   "output_name": "",
+   "expression": "None",
+   "input_name": ""
+  }
+ }
+}

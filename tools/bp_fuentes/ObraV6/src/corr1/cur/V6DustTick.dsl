@@ -1,0 +1,8 @@
+(fn V6DustTick (Dt)
+  (bind _dust (Variables|Default|GetDust))
+  (Variables|Z-Estado|SetDustA (Math|Interpolation|FInterpTo_Constant (Variables|Z-Estado|GetDustA) (Variables|Z-Estado|GetDustTgt) Dt (/ 1.0 (Math|Float|Max(Float) (Variables|C-Partitura|GetTransVeloAbre) 0.05))))
+  (Transformation|SetWorldLocation _dust (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0)))
+  (Rendering|Material|SetScalarParameterValueOnMaterials _dust "Amount" (Variables|Z-Estado|GetDustA))
+  (Rendering|Material|SetVectorParameterValueOnMaterials _dust "Fwd" (Math|Vector|MakeVector (Math|Trig|Cos(Degrees) (.yaw (Camera|GetCameraRotation (Game|GetPlayerCameraManager 0)))) (Math|Trig|Sin(Degrees) (.yaw (Camera|GetCameraRotation (Game|GetPlayerCameraManager 0))))))
+  (Rendering|Material|SetScalarParameterValueOnMaterials _dust "Speed" (Variables|A-Autor|GetDustSpeed))
+  (Rendering|SetVisibility _dust (> (Variables|Z-Estado|GetDustA) 0.001)))

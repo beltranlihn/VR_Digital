@@ -1,0 +1,5 @@
+(fn LfCount ()
+  (Variables|Z-Foco|SetMerged 0)
+  (for i (range (Utilities|Array|Length (Variables|Z-Estado|GetMState)))
+    (if (== (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetMState) i) 2)
+      (Variables|Z-Foco|SetMerged (+ (Variables|Z-Foco|GetMerged) 1)))))

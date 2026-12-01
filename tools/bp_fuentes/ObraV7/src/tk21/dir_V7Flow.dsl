@@ -1,0 +1,7 @@
+(fn V7Flow (Dt)
+  (if (not (Variables|Default|GetV7Cmd))
+    (CallFunction|V7Cmd))
+  (CallFunction|V7Veil)
+  (CallFunction|V7Final)
+  (CallFunction|V7Salida)
+  (CallFunction|V7Panel))

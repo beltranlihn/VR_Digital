@@ -1,0 +1,11 @@
+(fn V6F02 ()
+  ;; 2 Velo cierra al color de la etapa K (Trans_VeloCierra); funde la musica de la celda; Alma se disuelve al AlmaVeloFrac
+  (if (not (Variables|Z-Estado|GetFA))
+    (Variables|Z-Estado|SetFA true)
+    (CallFunction|V6CellFadeAudio))
+  (if (and (not (Variables|Z-Estado|GetFB)) (>= (Variables|Z-Estado|GetPT) (* (Variables|C-Partitura|GetTransVeloCierra) (Variables|A-Autor|GetAlmaVeloFrac))))
+    (Variables|Z-Estado|SetFB true)
+    (CallFunction|V6AlmaOut))
+  (if (>= (Variables|Z-Estado|GetPT) (Variables|C-Partitura|GetTransVeloCierra))
+    (Variables|Z-Estado|SetFaseNext 3)
+    (CallFunction|V6GoFase)))

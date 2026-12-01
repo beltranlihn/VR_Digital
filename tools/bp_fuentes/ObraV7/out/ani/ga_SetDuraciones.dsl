@@ -1,0 +1,1 @@
+(fn SetDuraciones (DurA DurD) (Variables|Default|SetArmarDur (Math|Float|Max(Float) DurA 0.05)) (Variables|Default|SetDesarmarDur (Math|Float|Max(Float) DurD 0.05)))

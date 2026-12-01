@@ -1,0 +1,9 @@
+E5A horneada (125 s)
+E5B horneada (217 s)
+E5C horneada (328 s)
+mezcla 15 min (cada 7,5 s): separacion minima de anillos 2.15 cm · pendiente max 57.0 (por cuerda) · silueta max 0.430 grados/s
+normal mezclada vs normal real de la malla mezclada (t = 40 s, visible, sin filas de cresta): p50 0.98 · p99 11.98 · max 21.8 grados
+viaje TravelAmt 0.12, sin correccion: desvio agregado p99 2.46 · max 4.2 grados
+viaje TravelAmt 0.12, con correccion: desvio agregado p99 2.26 · max 4.3 grados
+texturas: pos (256, 1024, 4) float32 (4.2 MB) · luz (256, 1024, 4) RGBA8 (1.0 MB) · |dr| max 21156 cm · |dz| max 15701 cm
+listo (331 s)

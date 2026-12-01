@@ -1,0 +1,21 @@
+(fn V6F17 ()
+  ;; 17 Constelacion y creditos (X7-X8; FlowConst + CreditsShow de la Obra): se descarga V6_Surrounding; BP_Credits_SC frente
+  ;; a la cabeza; V6LeadTP vuelve a su casa (el lugar de la constelacion). SHARE: el alma llega volando a Const_AlmaLlega
+  ;; (Soul.ToConst). A Const_Voz: V6_69 (SHARE) o V6_69k (KEEP); a fin de voz + Const_TrasVoz: V6_70. Sale a Creditos_Dur.
+  (if (not (Variables|Z-Estado|GetFA))
+    (Variables|Z-Estado|SetFA true)
+    (CallFunction|V6UnloadKeep)
+    (CallFunction|V6CreditsShow)
+    (CallFunction|V6LeadHome))
+  (if (and (Variables|Z-Estado|GetShare) (and (not (Variables|Z-Estado|GetFB)) (>= (Variables|Z-Estado|GetPT) (Variables|C-Partitura|GetConstAlmaLlega))))
+    (Variables|Z-Estado|SetFB true)
+    (CallFunction|V6SoulConst))
+  (if (and (not (Variables|Z-Estado|GetFC)) (>= (Variables|Z-Estado|GetPT) (Variables|C-Partitura|GetConstVoz)))
+    (Variables|Z-Estado|SetFC true)
+    (CallFunction|V6Say :Clip (select (Variables|Z-Estado|GetShare) (Variables|A-Autor|GetVoConst69) (Variables|A-Autor|GetVoConst69k))))
+  (if (and (Variables|Z-Estado|GetFC) (and (not (Variables|Z-Estado|GetFD)) (>= (Variables|Z-Estado|GetT) (+ (Variables|Z-Estado|GetVoEndT) (Variables|C-Partitura|GetConstTrasVoz)))))
+    (Variables|Z-Estado|SetFD true)
+    (CallFunction|V6Say :Clip (Variables|A-Autor|GetVoConst70)))
+  (if (>= (Variables|Z-Estado|GetPT) (Variables|C-Partitura|GetCreditosDur))
+    (Variables|Z-Estado|SetFaseNext 18)
+    (CallFunction|V6GoFase)))

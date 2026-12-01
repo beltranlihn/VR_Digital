@@ -1,0 +1,1 @@
+(fn ArmLenD () (Utilities|IsValid (Variables|Default|GetAnimDesarmar) (:"Is Valid" (Variables|Default|SetLenD (Math|Float|Max(Float) (Animation|GetPlayLength (Variables|Default|GetAnimDesarmar)) 0.01))) (:"Is Not Valid")))

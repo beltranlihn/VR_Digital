@@ -1,0 +1,15 @@
+PARAMS {'seed': 0, 'n': 10, 'NR': 12, 'NT': 44, 'r_core': 0.1, 'r_out': 0.26, 'cap0': 55.0, 'cap1': 90.0, 'grow': 2.2, 'frames': 100, 'grow_frames': 75, 'quality': 6, 'bend': 600.0, 'tension': 30.0, 'mass': 0.15, 'self_dist': 0.006, 'coll_q': 3, 'pin_rho': 0.25, 'air': 1.0, 'single': 0, 'wexp': 2.5, 'layers': 3, 'lay_gap': 0.005, 'elong': 0.3}
+frame 10 48.2 s
+frame 20 100.2 s
+frame 30 152.4 s
+frame 40 218.6 s
+frame 50 283.0 s
+frame 60 347.0 s
+frame 70 409.1 s
+frame 80 469.3 s
+frame 90 519.7 s
+frame 100 579.7 s
+DONE out/tela/var_v2.npz 15840 verts 581.9 s
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

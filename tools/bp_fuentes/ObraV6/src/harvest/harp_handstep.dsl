@@ -1,0 +1,15 @@
+(fn HandStep (P Right DT)
+  (bind _prevr (Variables|Z-Estado|GetPrevR))
+  (bind _prevl (Variables|Z-Estado|GetPrevL))
+  (bind _returnvalue (select Right _prevr _prevl))
+  (bind _bhasr (|GetbHasR))
+  (bind _bhasl (|GetbHasL))
+  (bind _returnvalue_1 (select Right _bhasr _bhasl))
+  (CallFunction|DetectAll _returnvalue P DT Right _returnvalue_1)
+  (CallFunction|DetectPoke2 _returnvalue P DT Right _returnvalue_1)
+  (if Right
+    (Variables|Z-Estado|SetPrevR P)
+    (|SetbHasR true)
+    (else
+      (Variables|Z-Estado|SetPrevL P)
+      (|SetbHasL true))))

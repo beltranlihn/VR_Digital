@@ -1,0 +1,5 @@
+(fn SHaFind ()
+  (Variables|Z-Estado|SetAlma (Actor|GetActorOfClass "/Game/SoulCharger/Core/Alma/BP_Alma_SC.BP_Alma_SC_C"))
+  (Variables|Z-Estado|SetTool (Actor|GetActorOfClass "/Game/SoulCharger/Shared/UserTool/BP_UserTool_SC.BP_UserTool_SC_C"))
+  (Variables|Z-Estado|SetHD (Actor|GetActorOfClass "/Game/SoulCharger/Hall/Blueprints/BP_HallDirector_SC.BP_HallDirector_SC_C"))
+  (Variables|Z-Estado|SetSoul (Actor|GetActorOfClass "/Game/SoulCharger/ObraV6/Blueprints/BP_SoulV6_SC.BP_SoulV6_SC_C")))

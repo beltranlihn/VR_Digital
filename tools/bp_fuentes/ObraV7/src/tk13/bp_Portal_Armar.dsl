@@ -1,0 +1,5 @@
+(fn Armar ()
+  (Rendering|SetActorHiddenInGame :bNewHidden false)
+  (Variables|Portal|SetArmado true)
+  (Audio|PlaySoundAtLocation :Sound "/SC_Base/Audio/VR_shep_scale_up_01.VR_shep_scale_up_01" :Location (Transformation|GetActorLocation))
+  (Development|PrintString "PORTAL V7: armado (P0, estatico)" :bPrintToScreen false))

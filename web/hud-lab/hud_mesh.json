@@ -1,0 +1,256 @@
+{
+ "version": "hud3 2026-11-23",
+ "rc_cm": 3.4133333333333336,
+ "nv": 20750,
+ "ni": 113016,
+ "stride": 12,
+ "pieces": [
+  "cara",
+  "marco",
+  "membrana",
+  "canto",
+  "espalda",
+  "lamina",
+  "gotas"
+ ],
+ "islands": [
+  {
+   "name": "canto_R",
+   "piece": "canto",
+   "side": 1,
+   "v0": 0,
+   "nv": 1130,
+   "i0": 0,
+   "ni": 6048
+  },
+  {
+   "name": "espalda_R",
+   "piece": "espalda",
+   "side": 1,
+   "v0": 1130,
+   "nv": 1988,
+   "i0": 6048,
+   "ni": 11004
+  },
+  {
+   "name": "pod_R",
+   "piece": "espalda",
+   "side": 1,
+   "v0": 3118,
+   "nv": 1344,
+   "i0": 17052,
+   "ni": 7488
+  },
+  {
+   "name": "marco_R",
+   "piece": "marco",
+   "side": 1,
+   "v0": 4462,
+   "nv": 1067,
+   "i0": 24540,
+   "ni": 5760
+  },
+  {
+   "name": "membrana_R",
+   "piece": "membrana",
+   "side": 1,
+   "v0": 5529,
+   "nv": 2304,
+   "i0": 30300,
+   "ni": 12960
+  },
+  {
+   "name": "cara_R",
+   "piece": "cara",
+   "side": 1,
+   "v0": 7833,
+   "nv": 1528,
+   "i0": 43260,
+   "ni": 8172
+  },
+  {
+   "name": "canto_L",
+   "piece": "canto",
+   "side": -1,
+   "v0": 9361,
+   "nv": 1130,
+   "i0": 51432,
+   "ni": 6048
+  },
+  {
+   "name": "espalda_L",
+   "piece": "espalda",
+   "side": -1,
+   "v0": 10491,
+   "nv": 1988,
+   "i0": 57480,
+   "ni": 11004
+  },
+  {
+   "name": "pod_L",
+   "piece": "espalda",
+   "side": -1,
+   "v0": 12479,
+   "nv": 1344,
+   "i0": 68484,
+   "ni": 7488
+  },
+  {
+   "name": "marco_L",
+   "piece": "marco",
+   "side": -1,
+   "v0": 13823,
+   "nv": 1067,
+   "i0": 75972,
+   "ni": 5760
+  },
+  {
+   "name": "membrana_L",
+   "piece": "membrana",
+   "side": -1,
+   "v0": 14890,
+   "nv": 2304,
+   "i0": 81732,
+   "ni": 12960
+  },
+  {
+   "name": "cara_L",
+   "piece": "cara",
+   "side": -1,
+   "v0": 17194,
+   "nv": 1531,
+   "i0": 94692,
+   "ni": 8196
+  },
+  {
+   "name": "lamina",
+   "piece": "lamina",
+   "side": 0,
+   "v0": 18725,
+   "nv": 585,
+   "i0": 102888,
+   "ni": 2928
+  },
+  {
+   "name": "gota_0",
+   "piece": "gotas",
+   "side": 1,
+   "v0": 19310,
+   "nv": 288,
+   "i0": 105816,
+   "ni": 1440
+  },
+  {
+   "name": "gota_1",
+   "piece": "gotas",
+   "side": 1,
+   "v0": 19598,
+   "nv": 288,
+   "i0": 107256,
+   "ni": 1440
+  },
+  {
+   "name": "gota_2",
+   "piece": "gotas",
+   "side": 1,
+   "v0": 19886,
+   "nv": 288,
+   "i0": 108696,
+   "ni": 1440
+  },
+  {
+   "name": "gota_3",
+   "piece": "gotas",
+   "side": 1,
+   "v0": 20174,
+   "nv": 288,
+   "i0": 110136,
+   "ni": 1440
+  },
+  {
+   "name": "gota_4",
+   "piece": "gotas",
+   "side": 1,
+   "v0": 20462,
+   "nv": 288,
+   "i0": 111576,
+   "ni": 1440
+  }
+ ],
+ "tris": 37672,
+ "G": {
+  "A": 2.75,
+  "R": 1.0,
+  "FACE_Z": 0.1,
+  "DOME": 0.025,
+  "RE_TOP": 0.075,
+  "RE_BOT": 0.03,
+  "SLAB_B": -0.22,
+  "SLAB_TILT": 0.02,
+  "JOINT": [
+   -0.1,
+   -0.015,
+   0.01
+  ],
+  "INSET": 0.06,
+  "PLATE_B": -0.27,
+  "POD_B": -0.8,
+  "E_PLATE": 0.05,
+  "POD_R": 0.82,
+  "POD_F": 0.04,
+  "POD_E": 0.15,
+  "MEM_J": 0.89,
+  "RS": 0.745,
+  "ZC": 0.1,
+  "RHO": 0.12,
+  "WIN_HY": 0.8,
+  "WIN_RE": 1.14,
+  "WIN_K": 0.1,
+  "WIN_RF": 0.12,
+  "NW_ARC": 12,
+  "NW_FIL": 10,
+  "NW_LIN": 26,
+  "FRAME_W": 0.05,
+  "LIP": 0.03,
+  "GLASS_Z": -0.05,
+  "WIN_RB": 0.03,
+  "ARC_R": 0.83,
+  "ARC_H": 0.045,
+  "ARC_W0": 0.04,
+  "ARC_W1": 0.095,
+  "ARC_TAPER": 1.25,
+  "ARC_DRIFT": 0.045,
+  "ARC_SPAN": 63.0,
+  "NC": 48,
+  "NS": 64,
+  "NTC": 96,
+  "NW": 192,
+  "H_CDT": 0.07,
+  "AO_RAYS": 96,
+  "AO_DIST": 0.45,
+  "AO_SMOOTH": 2,
+  "NTC_POD": 64,
+  "H_BACK": 0.13
+ },
+ "box_cm": [
+  25.6,
+  6.83,
+  3.28
+ ],
+ "ameba": {
+  "center_cm": [
+   9.386666666666667,
+   0,
+   0.3413333333333334
+  ],
+  "r_cm": 2.4576000000000002
+ },
+ "sister": {
+  "center_cm": [
+   -9.386666666666667,
+   0,
+   0.3413333333333334
+  ],
+  "r_cm": 2.4576000000000002
+ }
+}

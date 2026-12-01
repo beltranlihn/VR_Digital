@@ -1,0 +1,29 @@
+# TK-<nn> · <SIGLA> · <tema>
+
+> Copia este archivo como `turnos/TK-<nn>-<SIGLA>-<tema>.md`. Arriba el plan (antes del turno); abajo el acta (al devolver).
+
+## Plan
+- **Objetivo:** …
+- **Tareas del tablero:** V7-xxx, …
+- **Riesgo:** A (director, Hall, mecánicas, BP con instancias colocadas) / B (importar, materiales, niveles de prueba)
+- **Revisión previa de REV** (solo riesgo A): aprobado / con notas / pendiente — ruta
+- **Assets que se CREAN** (rutas completas, todo en `/Game/SoulCharger/ObraV7/`):
+- **Assets que se MODIFICAN:**
+- **Nivel abierto que necesito:** (estructura de un BP = `Shared/QuestController/Test_QuestCtrl`)
+- **Fuentes y scripts ya escritos:** rutas en `VR_Test/Saved/ClaudeScripts/ObraV7/src/`
+- **Duración estimada:** … min (tope 40)
+- **Cómo se verifica dentro del turno:** …
+- **Punto seguro de corte** si no alcanza el tiempo: …
+
+## Acta
+- **Al empezar:** nivel abierto · PIE corriendo sí/no · paquetes sucios encontrados
+- **Hecho:** …
+- **No hecho:** …
+- **Conteo de actores** por nivel tocado (antes → después):
+- **Guardado con rutas explícitas:** lista
+- **Paquetes que quedan sucios y por qué:** (`BP_Obra_SC`, `BP_Harp_SC` y `BP_TBDirector_NC` no se guardan)
+- **Banderas de prueba en normal:** sí/no
+- **Nivel abierto al devolver:** …
+- **Evidencia:** rutas (json, log, capturas)
+- **Trackers escritos o actualizados:** …
+- **Lo que necesita el siguiente:** …

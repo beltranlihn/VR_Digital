@@ -70,8 +70,9 @@ obra/score/score.extracted.json
 # EEG Alma Center: repo propio (github.com/beltranlihn/EEG_Alma_Center)
 EEG Alma Center/
 
-# Builds empaquetados (2026-11-14): las versiones entregadas van a Projects/Packagings (fuera del repo); las copias de cada
-# empaquetado quedan en Recursos/ como archivo local. Ninguno va al repo (son GB).
+# Builds empaquetados: las versiones entregadas van a Packagings/ (dentro de esta carpeta desde 2026-11-20, IGNORADA por git);
+# las copias de cada empaquetado quedan en Recursos/ como archivo local. Ninguno va al repo (son GB).
+Packagings/
 Packaging/
 Recursos/Inner Canvas/APK/
 Recursos/Inner Canvas/APK Quest/
@@ -80,3 +81,7 @@ Recursos/Inner Canvas/Pantalla/
 # Copias de respaldo a mano de scripts y json
 *.bak
 *.bak_*
+
+# Cachés intermedias de numpy de los generadores (se regeneran; ~650 MB)
+tools/**/out/**/*.npy
+tools/**/out/**/*.npz

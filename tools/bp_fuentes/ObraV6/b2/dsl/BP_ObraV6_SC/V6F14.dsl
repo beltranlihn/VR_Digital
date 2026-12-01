@@ -1,0 +1,18 @@
+(fn V6F14 ()
+  ;; 14 Explorar (X3-X4): el laser de la mano elegida; V6_64 a ResV64Retardo; apuntar = Results.HoverAt (la franja muestra la
+  ;; frase del elemento). Sale a Res_Explorar, o ResTrasVerTodo despues de haber visto los seis.
+  ;; (Sobre MELODY el gatillo vuelve a tocar la melodia: T33, P2.)
+  (if (not (Variables|Z-Estado|GetFA))
+    (Variables|Z-Estado|SetFA true)
+    (CallFunction|V6RigFind)
+    (Variables|Z-Estado|SetSeenN 0)
+    (Variables|Z-Estado|SetAllSeenAt -1.0)
+    (Utilities|Array|Clear (Variables|Z-Estado|GetSeen))
+    (for _i (range 6)
+      (Utilities|Array|Add (Variables|Z-Estado|GetSeen) false)))
+  (if (and (not (Variables|Z-Estado|GetSaid)) (>= (Variables|Z-Estado|GetPT) (Variables|A-Autor|GetResV64Retardo)))
+    (CallFunction|V6Say :Clip (Variables|A-Autor|GetVoRes64)))
+  (CallFunction|V6ResHover)
+  (if (or (>= (Variables|Z-Estado|GetPT) (Variables|C-Partitura|GetResExplorar)) (and (>= (Variables|Z-Estado|GetAllSeenAt) 0.0) (>= (Variables|Z-Estado|GetPT) (+ (Variables|Z-Estado|GetAllSeenAt) (Variables|A-Autor|GetResTrasVerTodo)))))
+    (Variables|Z-Estado|SetFaseNext 15)
+    (CallFunction|V6GoFase)))

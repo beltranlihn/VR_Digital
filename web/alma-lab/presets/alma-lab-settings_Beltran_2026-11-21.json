@@ -1,0 +1,828 @@
+{
+ "sel": 1,
+ "view": "single",
+ "agent": "idle",
+ "point": "front",
+ "vo": "V6_03",
+ "voLoop": false,
+ "seq": false,
+ "P": [
+  {
+   "stretchGain": 0.26,
+   "stretchMax": 0.3,
+   "lagAmt": 0.12,
+   "springFreq": 3.2,
+   "springDamp": 0.32,
+   "arcHeight": 0.35,
+   "exciteAmt": 1,
+   "Size": 1,
+   "WobbleAmount": 0.096,
+   "WobbleFreq": 0.02,
+   "WobbleSpeed": 0.4,
+   "FloatAmount": 4,
+   "FloatSpeed": 0.1,
+   "RotAmount": 6,
+   "RotSpeed": 0.1,
+   "PhaseSeed": 0.344,
+   "CoreColor": [
+    1,
+    0.5852,
+    0.4259
+   ],
+   "RimColor": [
+    1,
+    0.5863,
+    0.3817
+   ],
+   "FresnelPower": 0.2,
+   "Brightness": 1.5,
+   "OpacityCore": 0.2,
+   "OpacityRim": 0.25,
+   "GradColorA": [
+    1,
+    0.5714,
+    0.1722
+   ],
+   "GradColorB": [
+    0.2851,
+    0.3296,
+    1
+   ],
+   "GradAmount": 0.4686,
+   "GradFreq": 0.01,
+   "GradSpeed": 0.25,
+   "EdgeColor": [
+    1,
+    0.389,
+    0.2633
+   ],
+   "EdgePower": 1.87,
+   "EdgeIntensity": 1.4,
+   "DitherAmt": 0.06,
+   "VOReact": 1,
+   "VOReactWobble": 0.8,
+   "VOReactBright": 0.35,
+   "VOReactSize": 0.05,
+   "VOReactWarm": 0.35,
+   "VOWarmColor": [
+    1,
+    0.72,
+    0.5
+   ],
+   "auraOn": true,
+   "AuraAlpha": 0.35,
+   "auraSize": 0.005,
+   "auraColA": [
+    1,
+    0.94,
+    0.86
+   ],
+   "auraColB": [
+    1,
+    0.8,
+    0.62
+   ]
+  },
+  {
+   "size": 0.8,
+   "mesh": 5,
+   "shapeAmp": 0.12,
+   "shapeFreq": 2.2,
+   "shapeSpeed": 0.55,
+   "detail": 0.73,
+   "warp": 0.05,
+   "seed": 0,
+   "floatAmt": 3.2,
+   "floatSpeed": 0.32,
+   "rotAmt": 4.5,
+   "rotSpeed": 0.21,
+   "cLight": [
+    0.665387298282272,
+    0.7758222183174236,
+    1
+   ],
+   "cMid": [
+    0.27467731206038465,
+    0.43415363617474895,
+    0.8549926081242338
+   ],
+   "cShadow": [
+    0.07618538148130785,
+    0.10224173308810132,
+    0.5840784178911641
+   ],
+   "cTerm": [
+    0.2581828529215958,
+    0.20155625379439707,
+    0.8713671191987972
+   ],
+   "cRim": [
+    0.7156935005064807,
+    0.8307698767746546,
+    1
+   ],
+   "cAmbTop": [
+    0.6583748172794485,
+    0.7758222183174236,
+    1
+   ],
+   "cAmbBot": [
+    0.18782077230067787,
+    0.22696587351009836,
+    0.6307571363461468
+   ],
+   "lightAz": -69,
+   "lightEl": 28,
+   "wrap": 0.25,
+   "midPos": 0.55,
+   "termPos": 0.3,
+   "termWidth": 0.15,
+   "termStr": 0.45,
+   "cavity": 0.9,
+   "rimPow": 4.05,
+   "rimStr": 0.32,
+   "ambAmt": 0.12,
+   "sheen": 0.1,
+   "dither": 1,
+   "react": 2.07,
+   "speedBoost": 1.4,
+   "voiceTint": 0.07,
+   "cVoice": [
+    0.6307571363461468,
+    0.6795424696330938,
+    0.799102738014409
+   ],
+   "voiceRim": 0.8,
+   "rippleAmp": 0.055,
+   "rippleSpeed": 1.5,
+   "rippleWidth": 0.26,
+   "rippleDecay": 1,
+   "frontBulge": 0.07,
+   "bodySwell": 0.02,
+   "shiver": 0.01,
+   "shiverFreq": 22,
+   "haloOn": false,
+   "haloSize": 2.6,
+   "haloAlpha": 0.14,
+   "haloVoice": 1.3,
+   "haloSoft": 0.45,
+   "haloRing": 0,
+   "haloRingR": 0.6,
+   "haloRingW": 0.09,
+   "cHalo": [
+    0.25415209433082675,
+    0.3613067797835095,
+    0.8549926081242338
+   ],
+   "glowAmt": 0.3,
+   "glowSize": 4,
+   "glowVoice": 0.6,
+   "cGlow": [
+    0.019382360956935723,
+    0.0295568344378088,
+    0.14412847085805777
+   ],
+   "ptMode": 4,
+   "ptLook": 0,
+   "moteCount": 700,
+   "moteSize": 0.0085,
+   "moteAlpha": 0.45,
+   "moteVoice": 0.4,
+   "moteSpeed": 0.08,
+   "moteSpread": 0.6,
+   "shellSpeed": 0.9,
+   "shellDecay": 1.1,
+   "shellFront": 0.55,
+   "swarmR": 1.45,
+   "swarmThick": 0.25,
+   "ptTrail": 0.18,
+   "cMote": [
+    0.768151147247507,
+    0.83879901174074,
+    1
+   ],
+   "cMote2": [
+    0.19806931955994886,
+    0.238397573812271,
+    0.6866853124353135
+   ],
+   "glyStyle": 1,
+   "glyPlace": 1,
+   "glyRelief": 0.048,
+   "glyReliefSoft": 0.08,
+   "glySize": 0.18,
+   "glyWeight": 0.06,
+   "glyReact": 1,
+   "glySpeed": 1,
+   "glyOpacity": 0,
+   "glyIdle": 0.35,
+   "glyDepth": 0.35,
+   "glySoft": 0.025,
+   "glyGap": 0.25,
+   "cGly": [
+    1,
+    1,
+    1
+   ],
+   "stretchGain": 0.26,
+   "stretchMax": 0.3,
+   "lagAmt": 0.12,
+   "springFreq": 3.2,
+   "springDamp": 0.32,
+   "arcHeight": 0.35,
+   "exciteAmt": 1,
+   "listenLean": 0.05,
+   "listenCalm": 0.45,
+   "thinkSpeed": 2.4,
+   "thinkPulse": 0.025
+  },
+  {
+   "size": 0.8,
+   "mesh": 5,
+   "shapeAmp": 0.07,
+   "shapeFreq": 1.7,
+   "shapeSpeed": 0.3,
+   "detail": 0.3,
+   "warp": 0.25,
+   "seed": 0,
+   "floatAmt": 2.5,
+   "floatSpeed": 0.3,
+   "rotAmt": 7,
+   "rotSpeed": 0.2,
+   "cLight": [
+    0.665387298282272,
+    0.7758222183174236,
+    1
+   ],
+   "cMid": [
+    0.27467731206038465,
+    0.43415363617474895,
+    0.8549926081242338
+   ],
+   "cShadow": [
+    0.10946171077829933,
+    0.13843161503245183,
+    0.6307571363461468
+   ],
+   "cTerm": [
+    0.2581828529215958,
+    0.20155625379439707,
+    0.8713671191987972
+   ],
+   "cRim": [
+    0.7156935005064807,
+    0.8307698767746546,
+    1
+   ],
+   "cAmbTop": [
+    0.6583748172794485,
+    0.7758222183174236,
+    1
+   ],
+   "cAmbBot": [
+    0.18782077230067787,
+    0.22696587351009836,
+    0.6307571363461468
+   ],
+   "lightAz": -68,
+   "lightEl": 36,
+   "wrap": 0.38,
+   "midPos": 0.55,
+   "termPos": 0.3,
+   "termWidth": 0.15,
+   "termStr": 0.35,
+   "cavity": 0.9,
+   "rimPow": 2.4,
+   "rimStr": 0.32,
+   "ambAmt": 0.12,
+   "sheen": 0.06,
+   "dither": 1,
+   "react": 1,
+   "speedBoost": 1,
+   "voiceTint": 0.2,
+   "cVoice": [
+    0.8962693533742664,
+    0.9301108583754237,
+    1
+   ],
+   "voiceRim": 0.8,
+   "lowSwell": 0.05,
+   "midLobes": 0.17,
+   "lobeFreq": 2.1,
+   "lobeSpin": 0.9,
+   "highGrain": 0.025,
+   "grainFreq": 8,
+   "bandColor": 0.85,
+   "cLow": [
+    0.04518620438567554,
+    0.10702310297826761,
+    0.7454042095403874
+   ],
+   "cMidB": [
+    0.2788942634768104,
+    0.14995978981060856,
+    0.83879901174074
+   ],
+   "cHigh": [
+    0.09758734714186246,
+    0.5271151257058131,
+    0.7912979403326302
+   ],
+   "haloOn": false,
+   "haloSize": 2.4,
+   "haloAlpha": 0.14,
+   "haloVoice": 1,
+   "haloSoft": 0.45,
+   "haloRing": 0,
+   "haloRingR": 0.6,
+   "haloRingW": 0.09,
+   "cHalo": [
+    0.25415209433082675,
+    0.3613067797835095,
+    0.8549926081242338
+   ],
+   "glowAmt": 0.3,
+   "glowSize": 4,
+   "glowVoice": 0.6,
+   "cGlow": [
+    0.019382360956935723,
+    0.0295568344378088,
+    0.14412847085805777
+   ],
+   "ptMode": 3,
+   "ptLook": 1,
+   "moteCount": 900,
+   "moteSize": 0.006,
+   "moteAlpha": 0.55,
+   "moteVoice": 1.6,
+   "moteSpeed": 0.3,
+   "moteSpread": 0.6,
+   "shellSpeed": 0.9,
+   "shellDecay": 1.1,
+   "shellFront": 0.55,
+   "swarmR": 1.55,
+   "swarmThick": 0.25,
+   "ptTrail": 0.18,
+   "cMote": [
+    0.768151147247507,
+    0.83879901174074,
+    1
+   ],
+   "cMote2": [
+    0.19806931955994886,
+    0.238397573812271,
+    0.6866853124353135
+   ],
+   "glyStyle": 2,
+   "glyPlace": 3,
+   "glyRelief": 0.045,
+   "glyReliefSoft": 0.08,
+   "glySize": 0.42,
+   "glyWeight": 0.06,
+   "glyReact": 1,
+   "glySpeed": 1,
+   "glyOpacity": 0.85,
+   "glyIdle": 0.35,
+   "glyDepth": 0.35,
+   "glySoft": 0.025,
+   "glyGap": 0.25,
+   "cGly": [
+    0.042311410620809675,
+    0.0595112381629812,
+    0.45641102318040466
+   ],
+   "stretchGain": 0.26,
+   "stretchMax": 0.3,
+   "lagAmt": 0.12,
+   "springFreq": 3.2,
+   "springDamp": 0.32,
+   "arcHeight": 0.35,
+   "exciteAmt": 1,
+   "listenLean": 0.05,
+   "listenCalm": 0.45,
+   "thinkSpeed": 2.4,
+   "thinkPulse": 0.025
+  },
+  {
+   "size": 0.8,
+   "mesh": 5,
+   "shapeAmp": 0.07,
+   "shapeFreq": 1.7,
+   "shapeSpeed": 0.3,
+   "detail": 0.3,
+   "warp": 0.25,
+   "seed": 0,
+   "floatAmt": 2.5,
+   "floatSpeed": 0.3,
+   "rotAmt": 7,
+   "rotSpeed": 0.2,
+   "cLight": [
+    0.8879231178819663,
+    0.9215818562772946,
+    1
+   ],
+   "cMid": [
+    0.5394794890121072,
+    0.6583748172794485,
+    0.9215818562772946
+   ],
+   "cShadow": [
+    0.1946178304415758,
+    0.23074004852434915,
+    0.7156935005064807
+   ],
+   "cTerm": [
+    0.2581828529215958,
+    0.20155625379439707,
+    0.8713671191987972
+   ],
+   "cRim": [
+    0.7156935005064807,
+    0.8307698767746546,
+    1
+   ],
+   "cAmbTop": [
+    0.6583748172794485,
+    0.7758222183174236,
+    1
+   ],
+   "cAmbBot": [
+    0.18782077230067787,
+    0.22696587351009836,
+    0.6307571363461468
+   ],
+   "lightAz": -68,
+   "lightEl": 36,
+   "wrap": 0.38,
+   "midPos": 0.55,
+   "termPos": 0.3,
+   "termWidth": 0.15,
+   "termStr": 0.45,
+   "cavity": 0.9,
+   "rimPow": 2.4,
+   "rimStr": 0.4,
+   "ambAmt": 0.12,
+   "sheen": 0.06,
+   "dither": 1,
+   "react": 1,
+   "speedBoost": 0.8,
+   "voiceTint": 0.18,
+   "cVoice": [
+    0.8962693533742664,
+    0.9301108583754237,
+    1
+   ],
+   "voiceRim": 0.8,
+   "rimDisp": 0.15,
+   "silPow": 1.6,
+   "histSpread": 1,
+   "rimVoice": 0.04,
+   "frontCalm": 0.65,
+   "contourSpin": 0.12,
+   "haloOn": true,
+   "haloSize": 2,
+   "haloAlpha": 0.13,
+   "haloVoice": 1,
+   "haloSoft": 0.45,
+   "haloRing": 0.7,
+   "haloRingR": 0.62,
+   "haloRingW": 0.09,
+   "cHalo": [
+    0.25415209433082675,
+    0.3613067797835095,
+    0.8549926081242338
+   ],
+   "glowAmt": 0.35,
+   "glowSize": 4,
+   "glowVoice": 0.6,
+   "cGlow": [
+    0.019382360956935723,
+    0.0295568344378088,
+    0.14412847085805777
+   ],
+   "ptMode": 4,
+   "ptLook": 2,
+   "moteCount": 500,
+   "moteSize": 0.004,
+   "moteAlpha": 0.5,
+   "moteVoice": 1.6,
+   "moteSpeed": 0.3,
+   "moteSpread": 0.6,
+   "shellSpeed": 0.9,
+   "shellDecay": 1.1,
+   "shellFront": 0.55,
+   "swarmR": 1.45,
+   "swarmThick": 0.25,
+   "ptTrail": 0.18,
+   "cMote": [
+    0.768151147247507,
+    0.83879901174074,
+    1
+   ],
+   "cMote2": [
+    0.19806931955994886,
+    0.238397573812271,
+    0.6866853124353135
+   ],
+   "glyStyle": 6,
+   "glyPlace": 0,
+   "glyRelief": 0.045,
+   "glyReliefSoft": 0.08,
+   "glySize": 0.42,
+   "glyWeight": 0.08,
+   "glyReact": 1,
+   "glySpeed": 1,
+   "glyOpacity": 0.85,
+   "glyIdle": 0.35,
+   "glyDepth": 0.35,
+   "glySoft": 0.025,
+   "glyGap": 0.25,
+   "cGly": [
+    0.042311410620809675,
+    0.0595112381629812,
+    0.45641102318040466
+   ],
+   "stretchGain": 0.26,
+   "stretchMax": 0.3,
+   "lagAmt": 0.12,
+   "springFreq": 3.2,
+   "springDamp": 0.32,
+   "arcHeight": 0.35,
+   "exciteAmt": 1,
+   "listenLean": 0.05,
+   "listenCalm": 0.45,
+   "thinkSpeed": 2.4,
+   "thinkPulse": 0.025
+  }
+ ],
+ "G": {
+  "inStyle": "bloom",
+  "inDur": 2.2,
+  "outStyle": "exhale",
+  "outDur": 1.8,
+  "moveStyle": "glide",
+  "moveDur": 2.4,
+  "camMode": "seated",
+  "fov": 58.703703575762205,
+  "viewFx": "camera",
+  "cBgTop": [
+   0.003346535763899161,
+   0.004391442037410293,
+   0.012286488356915872
+  ],
+  "cBgBot": [
+   0.00121410793419535,
+   0.0015176349177441874,
+   0.0027317428519395373
+  ],
+  "subs": true,
+  "master": 0.9,
+  "voVol": 1,
+  "sfxVol": 0.8,
+  "presenceOn": false,
+  "presenceVol": 0.25,
+  "sfxDrive": 0.6,
+  "attack": 0.05,
+  "release": 0.28,
+  "gain": 3,
+  "lowGain": 1,
+  "midGain": 1,
+  "highGain": 1.2,
+  "onsetThresh": 0.06,
+  "onsetGap": 0.14
+ },
+ "S": {
+  "in:bloom": {
+   "id": "Alma_In_Bloom_t1",
+   "vol": 1,
+   "delay": 0
+  },
+  "in:drop": {
+   "id": "Alma_In_Drop_t1",
+   "vol": 1,
+   "delay": 0
+  },
+  "in:gather": {
+   "id": "Alma_In_Gather_t1",
+   "vol": 1,
+   "delay": 0
+  },
+  "in:unfold": {
+   "id": "Alma_In_Bloom_t2",
+   "vol": 1,
+   "delay": 0
+  },
+  "in:linear": {
+   "id": "Alma_In_Bloom_t2",
+   "vol": 1,
+   "delay": 0
+  },
+  "out:exhale": {
+   "id": "Alma_Out_Exhale_t1",
+   "vol": 1,
+   "delay": 0
+  },
+  "out:implode": {
+   "id": "Alma_Out_Implode_t1",
+   "vol": 1,
+   "delay": 0
+  },
+  "out:scatter": {
+   "id": "Alma_Out_Scatter_t1",
+   "vol": 1,
+   "delay": 0
+  },
+  "out:rise": {
+   "id": "Alma_Out_Exhale_t2",
+   "vol": 1,
+   "delay": 0
+  },
+  "out:linear": {
+   "id": "Alma_Out_Exhale_t2",
+   "vol": 1,
+   "delay": 0
+  },
+  "move:glide": {
+   "id": "Alma_Move_Glide_t1",
+   "vol": 0.9,
+   "delay": 0
+  },
+  "move:arc": {
+   "id": "Alma_Move_Arc_t1",
+   "vol": 0.9,
+   "delay": 0
+  },
+  "move:fold": {
+   "id": "Alma_Move_Fold_t1",
+   "vol": 0.9,
+   "delay": 0
+  },
+  "move:linear": {
+   "id": "Alma_Move_Glide_t2",
+   "vol": 0.9,
+   "delay": 0
+  },
+  "presence": {
+   "id": "Alma_Presence_t1",
+   "vol": 1,
+   "delay": 0
+  }
+ },
+ "presets": {
+  "1": {
+   "TestAlma": {
+    "size": 0.8,
+    "mesh": 5,
+    "shapeAmp": 0.12,
+    "shapeFreq": 2.2,
+    "shapeSpeed": 0.55,
+    "detail": 0.73,
+    "warp": 0.05,
+    "seed": 0,
+    "floatAmt": 3.2,
+    "floatSpeed": 0.32,
+    "rotAmt": 4.5,
+    "rotSpeed": 0.21,
+    "cLight": [
+     0.665387298282272,
+     0.7758222183174236,
+     1
+    ],
+    "cMid": [
+     0.27467731206038465,
+     0.43415363617474895,
+     0.8549926081242338
+    ],
+    "cShadow": [
+     0.07618538148130785,
+     0.10224173308810132,
+     0.5840784178911641
+    ],
+    "cTerm": [
+     0.2581828529215958,
+     0.20155625379439707,
+     0.8713671191987972
+    ],
+    "cRim": [
+     0.7156935005064807,
+     0.8307698767746546,
+     1
+    ],
+    "cAmbTop": [
+     0.6583748172794485,
+     0.7758222183174236,
+     1
+    ],
+    "cAmbBot": [
+     0.18782077230067787,
+     0.22696587351009836,
+     0.6307571363461468
+    ],
+    "lightAz": -69,
+    "lightEl": 28,
+    "wrap": 0.25,
+    "midPos": 0.55,
+    "termPos": 0.3,
+    "termWidth": 0.15,
+    "termStr": 0.45,
+    "cavity": 0.9,
+    "rimPow": 4.05,
+    "rimStr": 0.32,
+    "ambAmt": 0.12,
+    "sheen": 0.1,
+    "dither": 1,
+    "react": 2.07,
+    "speedBoost": 1.4,
+    "voiceTint": 0.07,
+    "cVoice": [
+     0.6307571363461468,
+     0.6795424696330938,
+     0.799102738014409
+    ],
+    "voiceRim": 0.8,
+    "rippleAmp": 0.055,
+    "rippleSpeed": 1.5,
+    "rippleWidth": 0.26,
+    "rippleDecay": 1,
+    "frontBulge": 0.07,
+    "bodySwell": 0.02,
+    "shiver": 0.01,
+    "shiverFreq": 22,
+    "haloOn": false,
+    "haloSize": 2.6,
+    "haloAlpha": 0.14,
+    "haloVoice": 1.3,
+    "haloSoft": 0.45,
+    "haloRing": 0,
+    "haloRingR": 0.6,
+    "haloRingW": 0.09,
+    "cHalo": [
+     0.25415209433082675,
+     0.3613067797835095,
+     0.8549926081242338
+    ],
+    "glowAmt": 0.3,
+    "glowSize": 4,
+    "glowVoice": 0.6,
+    "cGlow": [
+     0.019382360956935723,
+     0.0295568344378088,
+     0.14412847085805777
+    ],
+    "ptMode": 4,
+    "ptLook": 0,
+    "moteCount": 700,
+    "moteSize": 0.0085,
+    "moteAlpha": 0.45,
+    "moteVoice": 0.4,
+    "moteSpeed": 0.08,
+    "moteSpread": 0.6,
+    "shellSpeed": 0.9,
+    "shellDecay": 1.1,
+    "shellFront": 0.55,
+    "swarmR": 1.45,
+    "swarmThick": 0.25,
+    "ptTrail": 0.18,
+    "cMote": [
+     0.768151147247507,
+     0.83879901174074,
+     1
+    ],
+    "cMote2": [
+     0.19806931955994886,
+     0.238397573812271,
+     0.6866853124353135
+    ],
+    "glyStyle": 1,
+    "glyPlace": 1,
+    "glyRelief": 0.048,
+    "glyReliefSoft": 0.08,
+    "glySize": 0.18,
+    "glyWeight": 0.06,
+    "glyReact": 1,
+    "glySpeed": 1,
+    "glyOpacity": 0,
+    "glyIdle": 0.35,
+    "glyDepth": 0.35,
+    "glySoft": 0.025,
+    "glyGap": 0.25,
+    "cGly": [
+     1,
+     1,
+     1
+    ],
+    "stretchGain": 0.26,
+    "stretchMax": 0.3,
+    "lagAmt": 0.12,
+    "springFreq": 3.2,
+    "springDamp": 0.32,
+    "arcHeight": 0.35,
+    "exciteAmt": 1,
+    "listenLean": 0.05,
+    "listenCalm": 0.45,
+    "thinkSpeed": 2.4,
+    "thinkPulse": 0.025
+   }
+  }
+ }
+}

@@ -10,8 +10,9 @@ Dónde está cada cosa del proyecto Unreal `VR_Test`, qué hace y cómo se prueb
 | Proyecto | Qué es | Niveles | Estado | Entregado |
 |---|---|---|---|---|
 | **Soul Charger · la Obra** | VR de sanación sentada, ~15 min: Hall + 5 etapas + final. Quest 3 | `SoulCharger/Obra/L_SoulCharger_Obra` (director `BP_Obra_SC`) + sus celdas `Test_Hall`, `Test_Breath`, `Test_Heart`, `Test_Mind`, `Test_Sequencer`, `Test_Draw` | 🟢 entera; Loving y Attracting en rediseño | — |
-| **Digital Sanctuary · la demo** | demo corta para ferias: menú bilingüe + Breath, Heart y Draw, con el sensor Muse y el robot de Windows | `SoulCharger/Demo/Maps/L_Demo_Menu`, `L_Demo_Breath`, `L_Demo_Heart`, `L_Demo_Draw` | 🟢 | `Projects/Packagings/Digital Sanctuary V1.0` (BCN Design Week, 10-2026) |
-| **Inner Canvas** | dibujo de pie (3 × 3 m, 5 min) para varios visores + un PC que muestra los dibujos en vivo | `InnerCanvas/Maps/L_InnerCanvas` (visor), `L_InnerCanvas_Wall` (PC) | 🟢 | `Projects/Packagings/Inner Canvas v1.0` (evento corporativo, 2026-11-13) |
+| **Soul Charger V6** (para Cannes) | la Obra rehecha entera (2026-11-21): panel de instrucciones de Inner Canvas, Loving de foco, Attracting con el hang, Surrounding = dibujo de IC, final continuo, resultados nuevos. App aparte | `SoulCharger/ObraV6/L_SoulCharger_V6` (director `BP_ObraV6_SC`) + celdas `ObraV6/Maps/V6_Hall`, `V6_Entering`, `V6_Recognizing`, `V6_Loving`, `V6_Attracting`, `V6_Surrounding` (copias: los originales no se tocan) | 🟡 humo OK; falta la pasada en el visor | — (APK de prueba `com.almadigital.soulchargerv6`) |
+| **Digital Sanctuary · la demo** | demo corta para ferias: menú bilingüe + Breath, Heart y Draw, con el sensor Muse y el robot de Windows | `SoulCharger/Demo/Maps/L_Demo_Menu`, `L_Demo_Breath`, `L_Demo_Heart`, `L_Demo_Draw` | 🟢 | `Packagings/Digital Sanctuary V1.0` (BCN Design Week, 10-2026) |
+| **Inner Canvas** | dibujo de pie (3 × 3 m, 5 min) para varios visores + un PC que muestra los dibujos en vivo | `InnerCanvas/Maps/L_InnerCanvas` (visor), `L_InnerCanvas_Wall` (PC) | 🟢 | `Packagings/Inner Canvas v1.0` (evento corporativo, 2026-11-13) |
 
 🔴 **Dependen entre sí:**
 - Inner Canvas usa 116 assets de `SoulCharger/Demo/` (HUD, voz, flujo).
@@ -26,11 +27,13 @@ Antes de mover o borrar algo de `Demo/` o de un plugin, hay que mirar quién lo 
 | Nivel | Para qué | Cómo probarlo |
 |---|---|---|
 | `Obra/L_SoulCharger_Obra` | la Obra entera; el editor arranca acá | `python tools/unreal/smoke_obra.py` (≈9 min, sin visor). Tiene que dar OK antes de un commit grande o un APK |
+| `ObraV6/L_SoulCharger_V6` | la V6 entera; guía en `docs/obra-v6/GUIA-V6.md` | `python tools/unreal/smoke_obra_v6.py` (≈8 min, sin visor; `--start N` para una etapa). En PIE: `DebugStage`, `Speed`, `bAuto` del director. En el visor: `python tools/unreal/empaquetar_obra.py --variante v6` → `instalar_quest.ps1 -Variante v6` → `bash tools/obra_v6/medir_v6.sh` |
 | `Hall/Maps/Test_Hall` y `Mechanics/<X>/Maps/Test_<X>` | cada etapa sola, con su ensayo (`BP_StageRunner_SC` / `BP_HallRunner_SC`). Lo que se ajusta acá es lo que se ve en la Obra | Play en el nivel |
 | `Demo/Maps/L_Demo_*` | la demo | `python tools/unreal/probar_nivel.py ... --extra="-MirrorRole=-1"`; con valores de público recorre todo sola |
 | `InnerCanvas/Maps/L_InnerCanvas` / `_Wall` | Inner Canvas visor / PC | `-game`; el PC con `tools/innercanvas/simular_visores.py` |
 | `Mechanics/Mind/Maps/Test_Thoughts`, `Test_Feed`, `Test_Focus` | ⏸️ Loving sin EEG: tres variantes en pausa desde 11-04 (falta elegir camino) | Play / Simulate |
 | `Mechanics/Harp/Maps/Test_AttractingHang` + `Test_Harp` | 🟡 Attracting reconstruido con un instrumento (hang, llamada y respuesta) + el arpa | Play (notas automáticas) |
+| `EntornoLomas/Maps/Test_EntornoLomas` | 🏞️ prueba de entorno: desierto mate de lomas tipo SixNFive (4 paletas, niebla, polvo). Terreno único `M_LomasValle_SC` (valle de Breath + 10 bultos editables en `MPC_EntornoLomas`); fuentes `tools/entorno_lomas/`; tracker `blueprints/BP_EntornoLomas_SC.md` | VR Preview (PALETTE 1-4, MORPH, ATMOS); APK `empaquetar_obra.py --variante entornolomas` + `tools/entorno_lomas/medir_lomas.sh` |
 | `Shared/QuestController/Test_QuestCtrl` | 🔴 **el nivel neutro**: abrir este para cambiar variables o funciones de un BP (regla de oro 3) | — |
 | `Shared/Appear/Test_Appear`, `Shared/Results/Maps/Test_Results`, `Shared/Ghost/Maps/L_GhostRec_SC`, `Mechanics/Draw/Maps/Test_DrawPalette` | probar una pieza sola: aparición, cuadro de resultados, grabar fantasmas, paleta de dibujo | Play |
 
@@ -82,7 +85,7 @@ Regla: nada de un plugin `SC_*` apunta a `/Game/SoulCharger` → `python tools/u
 | Inner Canvas pantalla (Windows) | `python tools/innercanvas/empaquetar_pantalla.py` | abrir con `InnerCanvas_Pantalla.bat` (corrige la escala de Windows) |
 
 - Cada empaquetado deja su copia en `Recursos/…/APK` o `Recursos/Inner Canvas/Pantalla` (local, fuera de git).
-- **Una versión entregada va a `Projects/Packagings/<Nombre vX.Y>/`**, con su LEEME. Nunca al escritorio.
+- **Una versión entregada va a `Packagings/<Nombre vX.Y>/`**, con su LEEME. Nunca al escritorio.
 - Siempre Development: Shipping recorta los logs y cambia las rutas de guardado.
 
 ## 6. Herramientas (`tools/`)

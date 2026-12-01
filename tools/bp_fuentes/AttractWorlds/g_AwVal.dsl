@@ -1,0 +1,7 @@
+(fn AwVal (I)
+  (bind n (Variables|2-Notas|GetVoices))
+  (bind j (Math|Integer|Min(Integer) I (- n 1)))
+  (bind lo (Math|Integer|Max(Integer) (- j (Variables|2-Notas|GetSymStep)) 0))
+  (bind hi (Math|Integer|Min(Integer) (+ j (Variables|2-Notas|GetSymStep)) (- n 1)))
+  (bind sy (* (Variables|2-Notas|GetSympathy) (+ (* (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetShown) lo) (select (>= (- j (Variables|2-Notas|GetSymStep)) 0) 1.0 0.0)) (* (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetShown) hi) (select (< (+ j (Variables|2-Notas|GetSymStep)) n) 1.0 0.0)))))
+  (return (select (< I n) (+ (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetShown) j) (select (== (Variables|1-Modo|GetMode) 0) sy 0.0)) 0.0)))

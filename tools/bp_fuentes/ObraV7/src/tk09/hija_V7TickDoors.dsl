@@ -1,0 +1,12 @@
+(fn V7TickDoors (DT)
+  (bind _m (Variables|Default|GetMode))
+  (bind _kw (/ 1.0 (Math|Float|Max(Float) (select (== _m 1) (Class|BPPartituraV7SC|GetHall2PuertaDur (Variables|Default|GetPartituraV7)) (Variables|Default|GetDoorTime)) 0.1)))
+  (bind _ke (/ 1.0 (Math|Float|Max(Float) (Variables|Default|GetDoorTime) 0.1)))
+  (Variables|Default|SetDoorW (Math|Interpolation|FInterptoConstant (Variables|Default|GetDoorW) (Variables|Default|GetDoorWT) DT _kw))
+  (if (and (== _m 1) (>= (Variables|Default|GetStep) 28))
+    (Variables|Default|SetDoorE (Math|Float|Clamp(Float) (/ (Variables|Default|GetWalkT) (Math|Float|Max(Float) (Variables|Default|GetWalkDur) 0.1)) 0.0 1.0))
+    (else
+      (Variables|Default|SetDoorE (Math|Interpolation|FInterptoConstant (Variables|Default|GetDoorE) (Variables|Default|GetDoorET) DT _ke))))
+  (if (== _m 1)
+    (Rendering|Material|SetVectorParameterValue :Collection "/Game/SoulCharger/Hall/Materials/MPC_Hall_SC.MPC_Hall_SC" :ParameterName "DoorColor" :ParameterValue (Math|Color|Lerp(LinearColor) (Variables|Default|GetDoorWarm) (Variables|Default|GetDoorCold) (Math|Float|FInterpEaseinOut 0.0 1.0 (select (> (Variables|Default|GetStep) 25) 1.0 (select (== (Variables|Default|GetStep) 25) (Math|Float|Clamp(Float) (/ (Variables|Default|GetStepTime) 3.0) 0.0 1.0) 0.0)) 2.0))))
+  (CallFunction|V7HallTick :DT DT))

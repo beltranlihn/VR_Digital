@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bush Field Lab</title>
+<style>
+  :root { --bg: #111; --panel: #1b1b1b; --ink: #e0e0e0; --ink2: #b8b8b8; --live: #4fc3e8; --warn: #e5b567; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.4 system-ui, sans-serif; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+  #hud { position: absolute; left: 12px; top: 12px; background: rgba(17,17,17,.82); padding: 10px 12px; border-radius: 6px; min-width: 250px; }
+  #hud b { color: var(--live); font-weight: 600; }
+  #hud .warn { color: var(--warn); }
+  #hud label { display: flex; justify-content: space-between; gap: 10px; margin: 4px 0; color: var(--ink2); }
+  #hud input[type=number] { width: 70px; background: #262626; color: var(--ink); border: 1px solid #333; border-radius: 3px; }
+  #hud select, #hud button { background: #262626; color: var(--ink); border: 1px solid #333; border-radius: 3px; padding: 2px 6px; }
+  #stats { white-space: pre; font-family: ui-monospace, Consolas, monospace; font-size: 12px; margin-bottom: 6px; }
+  #err { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; color: var(--warn); font-size: 16px; padding: 40px; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div id="stats">starting…</div>
+  <label>Bushes <input id="n" type="number" min="10" max="2000" step="10" value="600"></label>
+  <label>Near → mid (m) <input id="d0" type="number" min="1" max="60" step="1" value="6"></label>
+  <label>Mid → far (m) <input id="d1" type="number" min="2" max="120" step="1" value="15"></label>
+  <label>Not drawn beyond (m) <input id="dc" type="number" min="5" max="200" step="1" value="75"></label>
+  <label>Quest mode (2 eyes) <input id="quest" type="checkbox"></label>
+  <label>Pixel density <select id="pd"><option value="1.0">1.0 (1680×1760)</option><option value="1.2" selected>1.2 (2016×2112)</option></select></label>
+  <label>MSAA <select id="msaa"><option value="4" selected>4×</option><option value="1">off</option></select></label>
+  <label>All grown <input id="grown" type="checkbox"></label>
+  <label>Grown = baked low-poly <input id="baked" type="checkbox" checked></label>
+  <label>Palette <select id="pal"><option value="peach" selected>peach</option><option value="blue">blue</option></select></label>
+  <label>Auto look-around <input id="auto" type="checkbox" checked></label>
+  <button id="regrow">Regrow in waves (G)</button> <button id="growall">Grow all now</button>
+  <div style="margin-top:8px;color:var(--ink2)">Drag: look · WASD: move · Q/E: down/up · Shift: faster · R: back to the seat</div>
+</div>
+<div id="err"></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hang Visual</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:system-ui,Segoe UI,sans-serif;color:#E0E0E0}
+  canvas{width:100vw;height:100vh;display:block;cursor:grab}
+  #bar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px 14px;background:linear-gradient(transparent,rgba(17,17,17,.85));display:flex;flex-direction:column;gap:8px}
+  #row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  button{background:#1B1B1B;color:#E0E0E0;border:1px solid #262626;border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer}
+  button.on{border-color:#4FC3E8;color:#fff}
+  #track{position:relative;height:4px;background:#262626;border-radius:2px;cursor:pointer}
+  #fill{position:absolute;left:0;top:0;bottom:0;background:#4FC3E8;border-radius:2px;width:0}
+  .tick{position:absolute;top:-3px;width:2px;height:10px;background:#E5B567;opacity:.7}
+  #label{font-size:14px;color:#E0E0E0;min-width:260px}
+  #stats{margin-left:auto;font-size:12px;color:#B8B8B8}
+  #err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:16px;color:#E5B567;background:#111;padding:40px;text-align:center;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="bar">
+  <div id="track"><div id="fill"></div></div>
+  <div id="row">
+    <button id="bTrama" class="on">La trama</button>
+    <button id="bDosel">El dosel</button>
+    <button id="bPlay">Pausa</button>
+    <button id="bRestart">Reiniciar</button>
+    <button id="bSpeed">Velocidad 1×</button>
+    <button id="bSound">Sonido: no</button>
+    <button id="bQual">Calidad: media</button>
+    <span id="label"></span>
+    <span id="stats"></span>
+  </div>
+</div>
+<div id="err"></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

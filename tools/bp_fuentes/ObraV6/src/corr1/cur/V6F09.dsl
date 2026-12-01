@@ -1,0 +1,8 @@
+(fn V6F09 ()
+  (if (and (not (|GetbFA)) (>= (Variables|Z-Estado|GetPT) (Variables|C-Partitura|GetInvitaRetardo)))
+    (|SetbFA true)
+    (CallFunction|V6Say (Utilities|Array|Get(acopy) (Variables|A-Autor|GetVoInvite) (Variables|Z-Estado|GetK))))
+  (if (and (|GetbFA) (>= (Variables|Z-Estado|GetT) (- (Variables|Z-Estado|GetVoEndT) (Variables|C-Partitura|GetInvitaVeloAntesFinVoz))))
+    (Variables|Z-Estado|SetK (+ (Variables|Z-Estado|GetK) 1))
+    (Variables|Z-Estado|SetFaseNext 2)
+    (CallFunction|V6GoFase)))

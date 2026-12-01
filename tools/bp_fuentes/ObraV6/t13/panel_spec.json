@@ -1,0 +1,1970 @@
+{
+ "bps": [
+  {
+   "name": "BP_InstrPanel_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_InstrPanel_V6_SC",
+   "create": true,
+   "vars": [
+    [
+     "Dist",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "Below",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "FrameW",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "FrameH",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "FrameR",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "FrameX",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "FrameZ",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "RimW",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "FillA",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "InT",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "OutT",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "PedScale",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "PalScale",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "DotD",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "LabH",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "LineW",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "TipL",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "MSign",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "GiveTime",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "OkTime",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "StepOkSound",
+     "obj:/Script/Engine.SoundBase",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "PalInSound",
+     "obj:/Script/Engine.SoundBase",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "OutSound",
+     "obj:/Script/Engine.SoundBase",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "bAutoDestroy",
+     "bool",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "AnchorTag",
+     "name",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "GiveTarget",
+     "obj:/Script/Engine.Actor",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "TestDemo",
+     "int",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "TestTitle",
+     "string",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "TestLine",
+     "string",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "TestSteps",
+     "int",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "Keys",
+     "string",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "KRect",
+     "Vector",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "KMeta",
+     "Vector",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "LabB",
+     "Vector",
+     "Default",
+     true,
+     true
+    ],
+    [
+     "LabKeys2",
+     "string",
+     "Default",
+     true,
+     true
+    ],
+    [
+     "LabKeys7",
+     "string",
+     "Default",
+     true,
+     true
+    ],
+    [
+     "SlotA",
+     "LinearColor",
+     "Default",
+     true,
+     true
+    ],
+    [
+     "SlotB",
+     "LinearColor",
+     "Default",
+     true,
+     true
+    ],
+    [
+     "bOpen",
+     "bool",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "bClosing",
+     "bool",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "bGiveOut",
+     "bool",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "bES",
+     "bool",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "K",
+     "float",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "T",
+     "float",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "OutT0",
+     "float",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "OkT",
+     "float",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "Live",
+     "float",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "LiveSet",
+     "float",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "DemoId",
+     "int",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "DemoT",
+     "float",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "DemoPrev",
+     "float",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "Steps",
+     "int",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "StepI",
+     "int",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "Yaw",
+     "float",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "GiveP0",
+     "Vector",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "Ped",
+     "obj:/SC_Base/Blueprints/BP_QuestCtrl_SC.BP_QuestCtrl_SC_C",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "Pal",
+     "obj:/SC_Draw/Blueprints/BP_DrawPalette_SC.BP_DrawPalette_SC_C",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "Stroke",
+     "obj:/SC_Draw/Blueprints/BP_TBStroke.BP_TBStroke_C",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "TB",
+     "obj:/Script/Engine.Actor",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "Pc",
+     "Vector",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "PedP",
+     "Vector",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "RestRot",
+     "Rotator",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "DrawRot",
+     "Rotator",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "TouchC",
+     "Vector",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "TouchB",
+     "Vector",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "On",
+     "bool",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "LabK",
+     "float",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "Anch",
+     "Vector",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "Labs",
+     "obj:/Script/Engine.StaticMeshComponent",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "Lines",
+     "obj:/Script/Engine.StaticMeshComponent",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "DotsA",
+     "obj:/Script/Engine.StaticMeshComponent",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "DotsB",
+     "obj:/Script/Engine.StaticMeshComponent",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "Mants",
+     "obj:/Script/Engine.StaticMeshComponent",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "StepDots",
+     "obj:/Script/Engine.StaticMeshComponent",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "TestDone",
+     "bool",
+     "Default",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "PanelBoot",
+     []
+    ],
+    [
+     "PanelOpen",
+     [
+      [
+       "TitleKey",
+       "string",
+       true
+      ],
+      [
+       "Steps",
+       "int",
+       true
+      ]
+     ]
+    ],
+    [
+     "PanelLine",
+     [
+      [
+       "LineKey",
+       "string",
+       true
+      ]
+     ]
+    ],
+    [
+     "PanelLabel",
+     [
+      [
+       "Lab",
+       "int",
+       true
+      ],
+      [
+       "bOn",
+       "bool",
+       true
+      ]
+     ]
+    ],
+    [
+     "PanelDemo",
+     [
+      [
+       "Demo",
+       "int",
+       true
+      ]
+     ]
+    ],
+    [
+     "SetLive",
+     [
+      [
+       "R",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "PanelStepOk",
+     []
+    ],
+    [
+     "PanelClose",
+     [
+      [
+       "GiveOut",
+       "bool",
+       true
+      ]
+     ]
+    ],
+    [
+     "PanelTick",
+     [
+      [
+       "Dt",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "TextPut",
+     [
+      [
+       "Cm",
+       "obj:/Script/Engine.StaticMeshComponent",
+       true
+      ],
+      [
+       "Key",
+       "string",
+       true
+      ],
+      [
+       "Y",
+       "float",
+       true
+      ],
+      [
+       "Z",
+       "float",
+       true
+      ],
+      [
+       "Align",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "DemoClear",
+     []
+    ],
+    [
+     "Demo2",
+     []
+    ],
+    [
+     "Demo3",
+     []
+    ],
+    [
+     "Demo7",
+     []
+    ],
+    [
+     "DemoTick",
+     []
+    ],
+    [
+     "Kill",
+     [
+      [
+       "A",
+       "obj:/Script/Engine.Actor",
+       true
+      ]
+     ]
+    ],
+    [
+     "PlaceLabels",
+     []
+    ],
+    [
+     "MantleSet",
+     []
+    ],
+    [
+     "DemoStep",
+     []
+    ],
+    [
+     "LabTick",
+     [
+      [
+       "Dt",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "StrokeOut",
+     [
+      [
+       "R",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "TestTick",
+     []
+    ]
+   ],
+   "comps": [
+    {
+     "name": "Frame",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Panel_SC.M_V6Panel_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "Title",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "Line",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "SD0",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "SD1",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "SD2",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "Fig0",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6InstrFig_SC.M_V6InstrFig_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=-90.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "Fig1",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6InstrFig_SC.M_V6InstrFig_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=-90.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "Torso",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/MI_V6Torso_SC.MI_V6Torso_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "Beam",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "L0",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "L1",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "L2",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "L3",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "L4",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "L5",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "K0",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "K1",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "K2",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "K3",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "K4",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "K5",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "DA0",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "DA1",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "DA2",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "DA3",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "DA4",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "DA5",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "DB0",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "DB1",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "DB2",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "DB3",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "DB4",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "DB5",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "M0",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Mantle_SC.M_V6Mantle_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "M1",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Mantle_SC.M_V6Mantle_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "M2",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Mantle_SC.M_V6Mantle_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "M3",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Mantle_SC.M_V6Mantle_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    },
+    {
+     "name": "M4",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/ObraV6/Materials/M_V6Mantle_SC.M_V6Mantle_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.05,
+      0.03,
+      1
+     ],
+     "hidden": true
+    }
+   ],
+   "cdo": {
+    "Dist": 150.0,
+    "Below": 2.0,
+    "FrameW": 137.0,
+    "FrameH": 75.0,
+    "FrameR": 6.0,
+    "FrameX": 7.0,
+    "FrameZ": 0.0,
+    "RimW": 0.45,
+    "FillA": 0.272,
+    "InT": 0.5,
+    "OutT": 0.45,
+    "PedScale": 1.8,
+    "PalScale": 0.91,
+    "DotD": 1.1,
+    "LabH": 5.8,
+    "LineW": 0.22,
+    "TipL": 6.0,
+    "MSign": 1.0,
+    "GiveTime": 0.9,
+    "OkTime": 0.3,
+    "StepOkSound": "/SC_Base/Audio/ProtoSelect.ProtoSelect",
+    "PalInSound": "/Game/InnerCanvas/Audio/SFX/SND_IC_PaletteIn.SND_IC_PaletteIn",
+    "OutSound": "/Game/SoulCharger/Demo/Audio/Mix/SND_Demo_InOut.SND_Demo_InOut",
+    "bAutoDestroy": true,
+    "AnchorTag": "v6_start",
+    "TestDemo": 0,
+    "TestTitle": "t_entering",
+    "TestLine": "l_belly",
+    "TestSteps": 2,
+    "Keys": [
+     "t_hand",
+     "t_soul",
+     "t_surrounding",
+     "t_recognizing",
+     "t_attracting",
+     "t_entering",
+     "t_loving",
+     "f_headset",
+     "e_trigger",
+     "e_brush",
+     "e_color",
+     "e_undo",
+     "e_redo",
+     "e_point",
+     "e_size",
+     "l_hand",
+     "l_strike",
+     "l_breathe",
+     "l_palette",
+     "l_soul",
+     "l_drift",
+     "l_look",
+     "l_heart",
+     "l_belly",
+     "l_choose",
+     "l_draw",
+     "h_bell",
+     "h_closer",
+     "dot",
+     "white"
+    ],
+    "KRect": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.552734
+     },
+     {
+      "x": 0.0,
+      "y": 0.077637,
+      "z": 0.535156
+     },
+     {
+      "x": 0.556641,
+      "y": 0.0,
+      "z": 0.393555
+     },
+     {
+      "x": 0.539062,
+      "y": 0.077637,
+      "z": 0.375
+     },
+     {
+      "x": 0.0,
+      "y": 0.155273,
+      "z": 0.338867
+     },
+     {
+      "x": 0.342773,
+      "y": 0.155273,
+      "z": 0.275391
+     },
+     {
+      "x": 0.62207,
+      "y": 0.155273,
+      "z": 0.214844
+     },
+     {
+      "x": 0.0,
+      "y": 0.23291,
+      "z": 0.695801
+     },
+     {
+      "x": 0.0,
+      "y": 0.299316,
+      "z": 0.307617
+     },
+     {
+      "x": 0.84082,
+      "y": 0.155273,
+      "z": 0.130371
+     },
+     {
+      "x": 0.699707,
+      "y": 0.23291,
+      "z": 0.128906
+     },
+     {
+      "x": 0.83252,
+      "y": 0.23291,
+      "z": 0.128418
+     },
+     {
+      "x": 0.311523,
+      "y": 0.299316,
+      "z": 0.124512
+     },
+     {
+      "x": 0.439941,
+      "y": 0.299316,
+      "z": 0.12207
+     },
+     {
+      "x": 0.565918,
+      "y": 0.299316,
+      "z": 0.099609
+     },
+     {
+      "x": 0.0,
+      "y": 0.365723,
+      "z": 0.77832
+     },
+     {
+      "x": 0.0,
+      "y": 0.42334,
+      "z": 0.720215
+     },
+     {
+      "x": 0.0,
+      "y": 0.480957,
+      "z": 0.638184
+     },
+     {
+      "x": 0.0,
+      "y": 0.538574,
+      "z": 0.590332
+     },
+     {
+      "x": 0.0,
+      "y": 0.596191,
+      "z": 0.583984
+     },
+     {
+      "x": 0.0,
+      "y": 0.653809,
+      "z": 0.553711
+     },
+     {
+      "x": 0.0,
+      "y": 0.711426,
+      "z": 0.549316
+     },
+     {
+      "x": 0.0,
+      "y": 0.769043,
+      "z": 0.541504
+     },
+     {
+      "x": 0.0,
+      "y": 0.82666,
+      "z": 0.518066
+     },
+     {
+      "x": 0.0,
+      "y": 0.884277,
+      "z": 0.48877
+     },
+     {
+      "x": 0.54541,
+      "y": 0.769043,
+      "z": 0.451172
+     },
+     {
+      "x": 0.557617,
+      "y": 0.653809,
+      "z": 0.416504
+     },
+     {
+      "x": 0.64209,
+      "y": 0.480957,
+      "z": 0.341309
+     },
+     {
+      "x": 0.669434,
+      "y": 0.299316,
+      "z": 0.0625
+     },
+     {
+      "x": 0.747559,
+      "y": 0.307129,
+      "z": 0.015625
+     }
+    ],
+    "KMeta": [
+     {
+      "x": 0.07373,
+      "y": 7.49669,
+      "z": 8.7
+     },
+     {
+      "x": 0.07373,
+      "y": 7.25828,
+      "z": 8.7
+     },
+     {
+      "x": 0.07373,
+      "y": 5.33775,
+      "z": 8.7
+     },
+     {
+      "x": 0.07373,
+      "y": 5.08609,
+      "z": 8.7
+     },
+     {
+      "x": 0.07373,
+      "y": 4.59603,
+      "z": 8.7
+     },
+     {
+      "x": 0.07373,
+      "y": 3.7351,
+      "z": 8.7
+     },
+     {
+      "x": 0.07373,
+      "y": 2.91391,
+      "z": 8.7
+     },
+     {
+      "x": 0.0625,
+      "y": 11.13281,
+      "z": 6.38
+     },
+     {
+      "x": 0.0625,
+      "y": 4.92188,
+      "z": 5.8
+     },
+     {
+      "x": 0.0625,
+      "y": 2.08594,
+      "z": 5.8
+     },
+     {
+      "x": 0.0625,
+      "y": 2.0625,
+      "z": 5.8
+     },
+     {
+      "x": 0.0625,
+      "y": 2.05469,
+      "z": 5.8
+     },
+     {
+      "x": 0.0625,
+      "y": 1.99219,
+      "z": 5.8
+     },
+     {
+      "x": 0.0625,
+      "y": 1.95312,
+      "z": 5.8
+     },
+     {
+      "x": 0.0625,
+      "y": 1.59375,
+      "z": 5.8
+     },
+     {
+      "x": 0.053711,
+      "y": 14.49091,
+      "z": 6.38
+     },
+     {
+      "x": 0.053711,
+      "y": 13.40909,
+      "z": 6.38
+     },
+     {
+      "x": 0.053711,
+      "y": 11.88182,
+      "z": 6.38
+     },
+     {
+      "x": 0.053711,
+      "y": 10.99091,
+      "z": 6.38
+     },
+     {
+      "x": 0.053711,
+      "y": 10.87273,
+      "z": 6.38
+     },
+     {
+      "x": 0.053711,
+      "y": 10.30909,
+      "z": 6.38
+     },
+     {
+      "x": 0.053711,
+      "y": 10.22727,
+      "z": 6.38
+     },
+     {
+      "x": 0.053711,
+      "y": 10.08182,
+      "z": 6.38
+     },
+     {
+      "x": 0.053711,
+      "y": 9.64545,
+      "z": 6.38
+     },
+     {
+      "x": 0.053711,
+      "y": 9.1,
+      "z": 6.38
+     },
+     {
+      "x": 0.053711,
+      "y": 8.4,
+      "z": 6.38
+     },
+     {
+      "x": 0.053711,
+      "y": 7.75455,
+      "z": 5.22
+     },
+     {
+      "x": 0.053711,
+      "y": 6.35455,
+      "z": 5.22
+     },
+     {
+      "x": 0.0625,
+      "y": 1.0,
+      "z": 2.0
+     },
+     {
+      "x": 0.015625,
+      "y": 1.0,
+      "z": 2.0
+     }
+    ],
+    "LabB": [
+     {
+      "x": 0.0,
+      "y": 8.7,
+      "z": 0.0
+     },
+     {
+      "x": 0.0,
+      "y": -11.5,
+      "z": 7.0
+     },
+     {
+      "x": 0.0,
+      "y": 6.6,
+      "z": -7.5
+     },
+     {
+      "x": 0.0,
+      "y": -8.9,
+      "z": 0.0
+     },
+     {
+      "x": 0.0,
+      "y": -8.9,
+      "z": 0.0
+     },
+     {
+      "x": 0.0,
+      "y": -14.0,
+      "z": 0.0
+     }
+    ],
+    "LabKeys2": [
+     "e_point",
+     "e_trigger"
+    ],
+    "LabKeys7": [
+     "e_color",
+     "e_brush",
+     "e_size",
+     "e_undo",
+     "e_redo",
+     "e_trigger"
+    ],
+    "SlotA": [
+     {
+      "r": 1,
+      "g": 0.55,
+      "b": 0.2,
+      "a": 1.0
+     },
+     {
+      "r": 0.2,
+      "g": 0.7,
+      "b": 1,
+      "a": 1.0
+     },
+     {
+      "r": 0.9,
+      "g": 0.3,
+      "b": 0.8,
+      "a": 1.0
+     },
+     {
+      "r": 0.95,
+      "g": 0.95,
+      "b": 1,
+      "a": 1.0
+     }
+    ],
+    "SlotB": [
+     {
+      "r": 1,
+      "g": 0.2,
+      "b": 0.1,
+      "a": 1.0
+     },
+     {
+      "r": 0.1,
+      "g": 0.95,
+      "b": 0.7,
+      "a": 1.0
+     },
+     {
+      "r": 0.35,
+      "g": 0.2,
+      "b": 0.9,
+      "a": 1.0
+     },
+     {
+      "r": 0.4,
+      "g": 0.5,
+      "b": 0.7,
+      "a": 1.0
+     }
+    ],
+    "OkT": -1.0,
+    "DemoT": -1.0,
+    "LiveSet": -1.0
+   }
+  }
+ ]
+}

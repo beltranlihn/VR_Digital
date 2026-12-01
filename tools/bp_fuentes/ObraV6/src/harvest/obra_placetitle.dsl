@@ -1,0 +1,2 @@
+(fn PlaceTitle ()
+  (Transformation|SetActorLocationAndRotation (Math|Vector|MakeVector (.x (Utilities|Array|Get(acopy) (Variables|Etapas|GetStartLoc) (Variables|Interno|GetStage))) (.y (Utilities|Array|Get(acopy) (Variables|Etapas|GetStartLoc) (Variables|Interno|GetStage))) (.z (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0)))) (Math|Rotator|MakeRotator 0.0 0.0 (Utilities|Array|Get(acopy) (Variables|Etapas|GetStartYaw) (Variables|Interno|GetStage))) false true))

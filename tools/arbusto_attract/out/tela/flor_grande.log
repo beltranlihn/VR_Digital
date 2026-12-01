@@ -1,0 +1,19 @@
+PARAMS {'seed': 7, 'n': 16, 'NR': 18, 'NT': 64, 'r_core': 0.11, 'r_out': 0.3, 'cap0': 55.0, 'cap1': 86.0, 'grow': 2.3, 'frames': 140, 'grow_frames': 105, 'quality': 10, 'bend': 320.0, 'tension': 30.0, 'mass': 0.15, 'self_dist': 0.006, 'coll_q': 3, 'pin_rho': 0.25, 'air': 1.0, 'single': 0, 'wexp': 2.5, 'layers': 2, 'lay_gap': 0.005, 'elong': 0.3}
+frame 10 146.3 s
+frame 20 257.9 s
+frame 30 364.1 s
+frame 40 476.9 s
+frame 50 636.5 s
+frame 60 795.0 s
+frame 70 965.8 s
+frame 80 1144.3 s
+frame 90 1325.7 s
+frame 100 1482.3 s
+frame 110 1634.8 s
+frame 120 1782.7 s
+frame 130 1926.0 s
+frame 140 2118.0 s
+DONE out/tela/flor_grande.npz 36864 verts 2122.6 s
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

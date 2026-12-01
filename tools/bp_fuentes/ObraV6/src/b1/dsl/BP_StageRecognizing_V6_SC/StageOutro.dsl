@@ -1,0 +1,6 @@
+(fn StageOutro ()
+  ;; las herramientas dejan las manos (los Res* para los resultados: Fase B3 / T27)
+  (Variables|Z-Estado|SetPh 5)
+  (CallFunction|SReOutroMech)
+  (CallFunction|SReHandsBack)
+  (Development|PrintString "V6 StageRecognizing: StageOutro" :bPrintToScreen false))

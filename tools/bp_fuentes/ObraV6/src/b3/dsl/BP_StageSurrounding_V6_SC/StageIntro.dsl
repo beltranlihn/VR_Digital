@@ -1,0 +1,7 @@
+;; (T25b) el tutorial de Inner Canvas en el panel (maqueta 7), con la tabla Surr_Tut (SSuTut)
+(fn StageIntro ()
+  (Variables|Z-Estado|SetPh 1)
+  (Variables|Z-Estado|SetPT 0.0)
+  (Variables|Z-Estado|SetStep 0)
+  (CallFunction|SSuPanelUp)
+  (Development|PrintString "V6 StageSurrounding: StageIntro (tutorial)" :bPrintToScreen false))

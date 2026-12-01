@@ -24,10 +24,19 @@ DEMO = "/Game/SoulCharger/Demo/Maps/"
 MAPS = [DEMO + "L_Demo_Menu", DEMO + "L_Demo_Breath", DEMO + "L_Demo_Draw", DEMO + "L_Demo_Heart"]
 MAPA_INICIO = DEMO + "L_Demo_Menu.L_Demo_Menu"
 SECCION = "[/Script/WindowsTargetPlatform.WindowsTargetSettings]"
+# --variante v6 (2026-11-21): el robot de Soul Charger V6 (L_SoulCharger_V6 + sus 6 celdas; BP_MirrorLink_V6_SC + el director
+# seguidor de BP_ObraV6_SC). Se archiva ademas en Packagings/Soul Charger V6 Robot/Windows con Robot.bat y Robot_grabar.bat (4K).
+V6 = "/Game/SoulCharger/ObraV6/"
+MAPS_V6 = [V6 + "L_SoulCharger_V6"] + [V6 + "Maps/V6_" + n for n in ("Hall", "Entering", "Recognizing", "Loving", "Attracting", "Surrounding")]
+MAPA_INICIO_V6 = V6 + "L_SoulCharger_V6.L_SoulCharger_V6"
+PACK_V6 = os.path.join(ROOT, "Packagings", "Soul Charger V6 Robot", "Windows")
+# calidad en PC: MSAA 4x, 150 % de resolucion, texturas enteras (sin streaming de mips) y sin mensajes en pantalla
+CALIDAD = '-ExecCmds="r.MSAACount 4,r.ScreenPercentage 150,r.Streaming.FullyLoadUsedTextures 1,r.Streaming.PoolSize 4000,DisableAllScreenMessages"'
 
-def ini_para(ini0, movil):
-    ini = re.sub(r"^GameDefaultMap=.*$", "GameDefaultMap=" + MAPA_INICIO, ini0, flags=re.M)
-    if not re.search("^GameDefaultMap=" + re.escape(MAPA_INICIO) + "$", ini, flags=re.M):
+
+def ini_para(ini0, movil, inicio=MAPA_INICIO):
+    ini = re.sub(r"^GameDefaultMap=.*$", "GameDefaultMap=" + inicio, ini0, flags=re.M)
+    if not re.search("^GameDefaultMap=" + re.escape(inicio) + "$", ini, flags=re.M):
         sys.exit("DefaultEngine.ini no tiene GameDefaultMap para reescribir: no cocino.")
     if movil:
         if SECCION not in ini:
@@ -36,10 +45,10 @@ def ini_para(ini0, movil):
         ini = ini.replace(SECCION + "\n", SECCION + "\n" + extra, 1)
     return ini
 
-def comando_uat(arch):
+def comando_uat(arch, maps=MAPS):
     return [os.path.join(ENGINE, "Engine", "Build", "BatchFiles", "RunUAT.bat"), "BuildCookRun",
             "-project=" + UPROJECT, "-unrealexe=" + os.path.join(ENGINE, "Engine", "Binaries", "Win64", "UnrealEditor-Cmd.exe"),
-            "-platform=Win64", "-clientconfig=Development", "-cook", "-map=" + "+".join(MAPS),
+            "-platform=Win64", "-clientconfig=Development", "-cook", "-map=" + "+".join(maps),
             "-skipbuildeditor", "-nocompileeditor",
             "-AdditionalCookerOptions=-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocolEngine.ModelContextProtocolSettings]:bAutoStartServer=False",
             "-build", "-stage", "-pak", "-iostore", "-compressed", "-archive", "-archivedirectory=" + arch,
@@ -59,19 +68,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--escritorio", action="store_true", help="renderer de escritorio en vez del movil")
     ap.add_argument("--en-seco", action="store_true")
+    ap.add_argument("--variante", default="demo", choices=["demo", "v6"], help="demo = BDW (por defecto) · v6 = Soul Charger V6")
     a = ap.parse_args()
     movil = not a.escritorio
-    arch = os.path.join(ROOT, "VR_Test", "Saved", "Packaged", "Win64_Robot")
+    v6 = a.variante == "v6"
+    arch = os.path.join(ROOT, "VR_Test", "Saved", "Packaged", "Win64_RobotV6" if v6 else "Win64_Robot")
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import ini_respaldo
     ini0 = ini_respaldo.ini_limpio(INI)
-    ini = ini_para(ini0, movil)
-    cmd = comando_uat(arch)
+    ini = ini_para(ini0, movil, MAPA_INICIO_V6 if v6 else MAPA_INICIO)
+    cmd = comando_uat(arch, MAPS_V6 if v6 else MAPS)
     args = ["-nohmd", "-unattended", "-MirrorRole=2", "-windowed", "-ResX=1920", "-ResY=1080", "-log"] + (["-FeatureLevelES31"] if movil else [])
     # el robot repite la demo: tampoco se cocina con las perillas de prueba encendidas (tools/demo/verificar_perillas.py)
-    sys.path.insert(0, os.path.join(ROOT, "tools", "demo"))
-    import verificar_perillas
-    verificar_perillas.main()
+    if not v6:
+        sys.path.insert(0, os.path.join(ROOT, "tools", "demo"))
+        import verificar_perillas
+        verificar_perillas.main()
     if a.en_seco:
         print("renderer: " + ("movil (ES3.1)" if movil else "escritorio"))
         print("\n".join(difflib.unified_diff(ini0.splitlines(), ini.splitlines(), "DefaultEngine.ini", "(UAT)", lineterm="", n=0)))

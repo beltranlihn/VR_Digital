@@ -1,0 +1,6 @@
+out/e0/pano_135.png | sol az 40 el 18 | pendiente max 2.50 | cielo en la columna central 38 % | R de las pistas al frente (m): 6 10 14 20 37 59 90 174 373 640
+out/e0/pano_45.png | sol az 40 el 18 | pendiente max 3.03 | cielo en la columna central 37 % | R de las pistas al frente (m): 6 11 21 32 61 104 184 263 405 640
+out/e0/pano_-45.png | sol az 40 el 18 | pendiente max 2.27 | cielo en la columna central 37 % | R de las pistas al frente (m): 6 11 15 28 46 97 137 226 430 640
+out/e0/pano_-135.png | sol az 40 el 18 | pendiente max 2.95 | cielo en la columna central 38 % | R de las pistas al frente (m): 6 8 15 30 57 85 151 276 426 640
+out/e0/E0_frente_A_P1.png | sol az 40 el 18 | pendiente max 3.03 | cielo en la columna central 40 % | R de las pistas al frente (m): 6 12 22 36 47 86 171 258 426 640
+ok

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuron Lab</title>
+<style>
+:root {
+  --bg: #07080e; --panel: #0e111b; --panel2: #131726; --line: #1f2436; --line2: #2a3150;
+  --text: #d5dbee; --dim: #8c94b0; --faint: #5d6585; --accent: #a9bdf6; --accent2: #7f8fe0; --r: 10px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font: 13px/1.35 Inter, "Segoe UI", system-ui, -apple-system, sans-serif; overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+#app { display: flex; height: 100%; }
+#view { position: relative; flex: 1; min-width: 0; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+#c:active { cursor: grabbing; }
+#hud { position: absolute; left: 14px; top: 12px; display: flex; gap: 10px; align-items: center; pointer-events: none; }
+.brand { font-weight: 600; letter-spacing: .02em; color: var(--accent); opacity: .9; }
+#hint { color: var(--faint); font-size: 12px; }
+#err { display: none; position: absolute; left: 14px; right: 14px; top: 50px; white-space: pre-wrap; color: #ffb4b4;
+  background: rgba(40,10,14,.85); border: 1px solid #5a2430; border-radius: var(--r); padding: 10px 12px; font: 12px/1.4 ui-monospace, Consolas, monospace; }
+#panel { width: 320px; flex: none; background: var(--panel); border-left: 1px solid var(--line); padding: 14px 14px 30px; overflow-y: auto; }
+h3 { margin: 4px 0 10px; font-size: 12px; font-weight: 600; color: var(--dim); text-transform: none; letter-spacing: .02em; }
+.sec { border-bottom: 1px solid var(--line); padding: 4px 0 14px; margin-bottom: 12px; }
+.seg { display: flex; background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin-bottom: 12px; }
+.seg button { flex: 1; border: 0; background: transparent; padding: 6px 10px; border-radius: 999px; cursor: pointer; color: var(--dim); }
+.seg button.on { background: var(--line2); color: #fff; }
+.row-top { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
+.row-top span { color: var(--dim); } .row-top b { font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--accent2); margin: 6px 0 2px; }
+input[type=range]:disabled { opacity: .45; }
+.chips { display: flex; gap: 5px; margin-top: 6px; }
+.chip { flex: 1; border: 1px solid var(--line); background: transparent; padding: 4px 0; border-radius: 999px; cursor: pointer; color: var(--dim); font-size: 12px; }
+.chip:hover { color: #fff; border-color: var(--line2); }
+.meterbox { margin-top: 12px; }
+.meter { height: 6px; background: #1a1f31; border-radius: 3px; overflow: hidden; margin-top: 5px; }
+.meter i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; }
+.btns { display: flex; gap: 6px; }
+.btn { flex: 1; border: 1px solid var(--line2); background: var(--panel2); padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.btn:hover { border-color: var(--accent2); color: #fff; }
+.btn.on { background: #27305a; border-color: var(--accent2); color: #fff; }
+.stats { display: grid; grid-template-columns: auto auto; gap: 4px 10px; font-size: 12px; color: var(--faint); }
+.stats b { color: var(--text); font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.note { color: var(--faint); font-size: 11.5px; margin: 8px 0 0; }
+.cols { display: flex; gap: 8px; align-items: center; }
+.col { flex: 1; display: flex; align-items: center; gap: 8px; color: var(--dim); background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; cursor: pointer; }
+.col input[type=color] { width: 28px; height: 22px; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.cols .btn { flex: none; }
+@media (max-width: 760px) {
+  #app { flex-direction: column; }
+  #view { flex: 1 1 55%; min-height: 240px; }
+  #panel { width: auto; flex: 1 1 45%; border-left: 0; border-top: 1px solid var(--line); }
+  #hint { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="view">
+    <canvas id="c"></canvas>
+    <div id="hud"><span class="brand">Neuron Lab</span><span id="hint">drag to orbit · wheel to zoom · double click to reset</span></div>
+    <div id="err"></div>
+  </div>
+  <div id="panel">
+    <div class="sec">
+      <h3>Activity</h3>
+      <div class="seg"><button data-mode="random">Random signal</button><button data-mode="manual">Manual</button></div>
+      <div class="row-top"><span>Target</span><b id="actVal">0.35</b></div>
+      <input id="act" type="range" min="0" max="1" step="0.01" value="0.7">
+      <div class="chips">
+        <button class="chip" data-act="0">low</button><button class="chip" data-act="0.25">.25</button>
+        <button class="chip" data-act="0.5">mid</button><button class="chip" data-act="0.75">.75</button><button class="chip" data-act="1">high</button>
+      </div>
+      <div class="meterbox"><div class="row-top"><span>Activity now (smoothed)</span><b id="actNow">0.00</b></div>
+        <div class="meter"><i id="meter"></i></div></div>
+      <div class="row-top"><span>Smoothing</span><b id="smoothVal">1.6 s</b></div>
+      <input id="smooth" type="range" min="0.2" max="6" step="0.1" value="1.6">
+    </div>
+    <div class="sec">
+      <h3>Motion</h3>
+      <div class="row-top"><span>Tempo (curl speed)</span><b id="tempoVal">1.70×</b></div>
+      <input id="tempo" type="range" min="0.3" max="4" step="0.05" value="1.7">
+      <div class="btns" style="margin-top:10px"><button class="btn" id="pause">Pause</button><button class="btn" id="pieces">Show pieces</button></div>
+      <div class="btns" style="margin-top:6px"><button class="btn" id="save">Save image</button></div>
+    </div>
+    <div class="sec">
+      <h3>Environment</h3>
+      <div class="seg"><button data-view="seat">Seat (VR)</button><button data-view="orbit">Orbit the neuron</button></div>
+      <div id="tunBox">
+        <div class="seg"><button data-tun="clearing">Clearing</button><button data-tun="blender">Blender (poses)</button><button data-tun="field">Field (old)</button></div>
+        <p class="note" id="cmsg"></p>
+        <p class="note" id="t2msg"></p>
+        <div id="cBox">
+          <p class="note">Separate masses in depth layers around a clear corridor (meshes from Blender). The mesh stays; the swell travels toward you and the motes flow. The activity only changes speed, the clearing brightness and the fog.</p>
+          <div id="cKnobs"></div>
+          <div class="btns" style="margin-top:10px"><button class="btn on" id="cMotesOn">Motes on</button><button class="btn" id="cReset">Reset clearing</button></div>
+        </div>
+        <div id="bBox">
+          <div class="row-top"><span>Wave toward you</span><b id="bWaveSpeedVal">0.90 m/s</b></div>
+          <input id="bWaveSpeed" type="range" min="0" max="2" step="0.01" value="0.9">
+          <div class="row-top"><span>Wavelength</span><b id="bWaveLenVal">10 m</b></div>
+          <input id="bWaveLen" type="range" min="4" max="40" step="1" value="10">
+          <div class="row-top"><span>Deformation</span><b id="bGainVal">2.20×</b></div>
+          <input id="bGain" type="range" min="0" max="4" step="0.05" value="2.2">
+          <div class="row-top"><span>Morph in place</span><b id="bMorphVal">0.030</b></div>
+          <input id="bMorph" type="range" min="0" max="0.3" step="0.005" value="0.03">
+          <div class="row-top"><span>Fog</span><b id="bFogVal">0.110</b></div>
+          <input id="bFog" type="range" min="0" max="0.3" step="0.001" value="0.11">
+          <div class="row-top"><span>Shadow contrast</span><b id="bGammaVal">2.00</b></div>
+          <input id="bGamma" type="range" min="0.5" max="4" step="0.05" value="2.0">
+          <div class="row-top"><span>Crevice shadow</span><b id="bCavVal">0.75</b></div>
+          <input id="bCav" type="range" min="0" max="1" step="0.01" value="0.75">
+          <div class="row-top"><span>Brightness</span><b id="bBrightVal">1.00</b></div>
+          <input id="bBright" type="range" min="0.3" max="2" step="0.01" value="1.0">
+          <div class="row-top"><span>Light from the core</span><b id="bLaxisVal">0.80</b></div>
+          <input id="bLaxis" type="range" min="0" max="2" step="0.01" value="0.8">
+          <div class="row-top"><span>Side light angle</span><b id="bLazVal">35°</b></div>
+          <input id="bLaz" type="range" min="-180" max="180" step="1" value="35">
+          <div class="cols" style="margin-top:10px">
+            <label class="col"><span>Lit</span><input id="bLitC" type="color"></label>
+            <label class="col"><span>Shade</span><input id="bShdC" type="color"></label>
+            <label class="col"><span>Fog</span><input id="bFogCC" type="color"></label>
+          </div>
+        </div>
+        <div id="fieldBox">
+        <div class="btns" style="margin-bottom:6px"><button class="btn on" id="tunOn">Tunnel on</button><button class="btn on" id="pixN" title="Normals and crevices computed per pixel from the field (exact, costlier). Off = per vertex.">Per-pixel normals</button></div>
+        <div class="row-top"><span>Flow toward you</span><b id="flowVal">0.35 m/s</b></div>
+        <input id="flow" type="range" min="0" max="1.5" step="0.01" value="0.35">
+        <div class="row-top"><span>Radius</span><b id="R0Val">2.40 m</b></div>
+        <input id="R0" type="range" min="1.2" max="4.5" step="0.05" value="2.4">
+        <div class="row-top"><span>Bubble size</span><b id="bubbleVal">1.00</b></div>
+        <input id="bubble" type="range" min="0.3" max="1.6" step="0.01" value="1.0">
+        <div class="row-top"><span>Small bubbles (scale)</span><b id="smallVal">0.50</b></div>
+        <input id="small" type="range" min="0.25" max="1.0" step="0.01" value="0.5">
+        <div class="row-top"><span>Bubbles come in</span><b id="bdepthVal">0.85</b></div>
+        <input id="bdepth" type="range" min="0" max="1.4" step="0.01" value="0.85">
+        <div class="row-top"><span>Smoothness (metaball)</span><b id="tkVal">0.36 m</b></div>
+        <input id="tk" type="range" min="0.05" max="1.0" step="0.01" value="0.36">
+        <div class="row-top"><span>Morphing</span><b id="wobbleVal">0.60</b></div>
+        <input id="wobble" type="range" min="0" max="1.5" step="0.01" value="0.6">
+        <div class="row-top"><span>Free bubbles and drops</span><b id="dropsVal">16</b></div>
+        <input id="drops" type="range" min="0" max="16" step="1" value="16">
+        <div class="row-top"><span>Drops stretch out</span><b id="dropStretchVal">1.00</b></div>
+        <input id="dropStretch" type="range" min="0" max="1.6" step="0.01" value="1.0">
+        <div class="row-top"><span>Light in the joints</span><b id="glowJVal">0.55</b></div>
+        <input id="glowJ" type="range" min="0" max="1.5" step="0.01" value="0.55">
+        <div class="row-top"><span>Light on the rims</span><b id="glowRVal">0.30</b></div>
+        <input id="glowR" type="range" min="0" max="1.5" step="0.01" value="0.3">
+        <div class="row-top"><span>Fog</span><b id="fogDVal">0.050</b></div>
+        <input id="fogD" type="range" min="0" max="0.2" step="0.001" value="0.05">
+        <div class="row-top"><span>Brightness</span><b id="tBrightVal">1.00</b></div>
+        <input id="tBright" type="range" min="0.3" max="1.6" step="0.01" value="1.0">
+        <div class="row-top"><span>Reacts to activity</span><b id="coupleVal">1.00</b></div>
+        <input id="couple" type="range" min="0" max="2" step="0.01" value="1.0">
+        <div class="cols" style="margin-top:10px">
+          <label class="col"><span>Lit</span><input id="tLit" type="color"></label>
+          <label class="col"><span>Shade</span><input id="tShd" type="color"></label>
+          <label class="col"><span>Fog</span><input id="tFog" type="color"></label>
+        </div>
+        <div class="cols" style="margin-top:6px"><label class="col"><span>Joint light</span><input id="tGlow" type="color"></label></div>
+        </div>
+        <p class="note">Seat: drag = turn the head · wheel = field of view. The neuron floats 2.3 m ahead at real scale.</p>
+      </div>
+    </div>
+    <div class="sec">
+      <h3>Shading</h3>
+      <div class="seg"><button data-shade="1">Two colours</button><button data-shade="0">Thickness</button></div>
+      <div class="btns" style="margin-bottom:10px"><button class="btn on" id="smoothArms" title="Average the normal with 4 samples around it: removes the light rings at the arm joints and roots">Smooth normals</button></div>
+      <div id="twoCol">
+        <div class="cols">
+          <label class="col"><span>Lit side</span><input id="cLight" type="color"></label>
+          <label class="col"><span>Shade side</span><input id="cShadow" type="color"></label>
+          <button class="btn" id="resetCol" title="Breath metaball colours">Breath</button>
+        </div>
+        <div class="row-top"><span>Brightness</span><b id="brightVal">1.12</b></div>
+        <input id="bright" type="range" min="0.3" max="2" step="0.01" value="1.12">
+        <div class="row-top"><span>Shade direction (in the material)</span><b id="lightYawVal">-54°</b></div>
+        <input id="lightYaw" type="range" min="-180" max="180" step="1" value="-54">
+        <div class="row-top"><span>Shade height (in the material)</span><b id="lightPitchVal">45°</b></div>
+        <input id="lightPitch" type="range" min="-85" max="85" step="1" value="45">
+        <p class="note">Unlit: there is no light in the scene. The two colours are blended by a fixed direction inside the material, as in Breath's metaball. Zero lighting cost on Quest.</p>
+      </div>
+    </div>
+    <div class="sec">
+      <h3>Contour particles</h3>
+      <div class="btns"><button class="btn on" id="partOn">Particles on</button></div>
+      <div class="row-top"><span>Count</span><b id="partCountVal">2000</b></div>
+      <input id="partCount" type="range" min="0" max="4000" step="50" value="2000">
+      <div class="row-top"><span>Opacity</span><b id="partAmountVal">0.35</b></div>
+      <input id="partAmount" type="range" min="0" max="1" step="0.01" value="0.35">
+      <div class="row-top"><span>Size</span><b id="partSizeVal">0.030</b></div>
+      <input id="partSize" type="range" min="0.004" max="0.06" step="0.001" value="0.03">
+      <div class="row-top"><span>Distance from the skin</span><b id="partDistVal">0.060</b></div>
+      <input id="partDist" type="range" min="0" max="0.25" step="0.005" value="0.06">
+      <div class="row-top"><span>Twinkle</span><b id="partTwinkleVal">0.60</b></div>
+      <input id="partTwinkle" type="range" min="0" max="1" step="0.01" value="0.6">
+    </div>
+    <div class="sec">
+      <h3>Cost (this PC, not the Quest)</h3>
+      <div class="stats">
+        <span>FPS</span><b id="stFps">–</b>
+        <span>GPU, neuron pass</span><b id="stGpu">–</b>
+        <span>GPU, environment pass</span><b id="stGpuT">–</b>
+        <span>Environment vertices</span><b id="stTverts">–</b>
+        <span>CPU, skeleton</span><b id="stCpu">–</b>
+        <span>Vertices</span><b id="stVerts">–</b>
+        <span>Triangles</span><b id="stTris">–</b>
+        <span>Primitives</span><b id="stPrims">–</b>
+      </div>
+      <p class="note">One mesh, one draw. Every vertex slides to the surface in the vertex shader, as it would in the Unreal material.</p>
+    </div>
+    <p class="note">Keys: Space pause · R random · 1–5 activity · P pieces. Double click a slider to reset it.</p>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

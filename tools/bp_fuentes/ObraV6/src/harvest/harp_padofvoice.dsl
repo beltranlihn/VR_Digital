@@ -1,0 +1,5 @@
+(fn PadOfVoice (V)
+  (for _index (range (Utilities|Array|Length (Variables|4-Hang|GetPadNote)))
+    (if (== (Utilities|Array|Get(acopy) (Variables|4-Hang|GetPadNote) _index) V)
+      (return _index)))
+  (return -1))

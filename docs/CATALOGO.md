@@ -6,7 +6,7 @@ Una fila por Blueprint, material maestro, función de material, MPC, Niagara y d
 Las instancias de material (`MI_*`), texturas, mallas y sonidos no van: se entienden por su material o su BP.
 Mapa general: [`MAPA-DEL-PROYECTO.md`](MAPA-DEL-PROYECTO.md) · detalle de cada BP: `.claude/skills/unreal-vr/blueprints/`.
 
-Índice: [SoulCharger/Obra](#soulchargerobra) · [InnerCanvas](#innercanvas) · [SoulCharger/Core](#soulchargercore) · [SoulCharger/Demo](#soulchargerdemo) · [SoulCharger/Hall](#soulchargerhall) · [SoulCharger/Mechanics](#soulchargermechanics) · [SoulCharger/Shared](#soulchargershared) · [XRFramework](#xrframework) · [XRMannequins](#xrmannequins) · [Plugin SC_Base](#plugin-scbase) · [Plugin SC_Breath](#plugin-scbreath) · [Plugin SC_Draw](#plugin-scdraw) · [Plugin SC_Sequencer](#plugin-scsequencer)
+Índice: [SoulCharger/Obra](#soulchargerobra) · [InnerCanvas](#innercanvas) · [SoulCharger/AlmaLab](#soulchargeralmalab) · [SoulCharger/Core](#soulchargercore) · [SoulCharger/Demo](#soulchargerdemo) · [SoulCharger/EntornoLomas](#soulchargerentornolomas) · [SoulCharger/Hall](#soulchargerhall) · [SoulCharger/Mechanics](#soulchargermechanics) · [SoulCharger/ObraV6](#soulchargerobrav6) · [SoulCharger/Shared](#soulchargershared) · [XRFramework](#xrframework) · [XRMannequins](#xrmannequins) · [Plugin SC_Base](#plugin-scbase) · [Plugin SC_Breath](#plugin-scbreath) · [Plugin SC_Draw](#plugin-scdraw) · [Plugin SC_Sequencer](#plugin-scsequencer)
 
 ## SoulCharger/Obra
 
@@ -48,6 +48,15 @@ Mapa general: [`MAPA-DEL-PROYECTO.md`](MAPA-DEL-PROYECTO.md) · detalle de cada 
 | `M_ICPanel_IC` <br><sub>/Game/InnerCanvas/Materials</sub> | material | Inner Canvas | Panel del marco de instrucciones (Frame) del tutorial de Inner Canvas. |
 | `M_ICSpace_IC` <br><sub>/Game/InnerCanvas/Materials</sub> | material | Inner Canvas | Piso y paredes del espacio 3 × 3 de Inner Canvas, con el anillo que marca el centro (Custom HLSL). |
 | `M_ICText_IC` <br><sub>/Game/InnerCanvas/Materials</sub> | material | Inner Canvas | Etiquetas de texto liso del tutorial, leídas del atlas T_ICTexts. |
+
+## SoulCharger/AlmaLab
+
+| Asset | Tipo | Usado por | Qué hace |
+|---|---|---|---|
+| `BP_AlmaLabPanel_SC` <br><sub>/Game/SoulCharger/AlmaLab/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_AlmaLab_SC` <br><sub>/Game/SoulCharger/AlmaLab/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `M_AlmaLabMote_SC` <br><sub>/Game/SoulCharger/AlmaLab/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `M_AlmaLab_SC` <br><sub>/Game/SoulCharger/AlmaLab/Materials</sub> | material | — nadie | ⬜ sin descripción |
 
 ## SoulCharger/Core
 
@@ -99,6 +108,25 @@ Mapa general: [`MAPA-DEL-PROYECTO.md`](MAPA-DEL-PROYECTO.md) · detalle de cada 
 | `M_DemoResPane_SC` <br><sub>/Game/SoulCharger/Demo/Materials</sub> | material | Demo, Inner Canvas | Vidrio translúcido de las ventanas de resultados con contenido emisivo (Card) desde un render target. |
 | `M_DemoTextAA_SC` <br><sub>/Game/SoulCharger/Demo/Materials</sub> | material | Demo, Inner Canvas | Texto de la demo con alpha to coverage (borde suave en Quest); copia de M_TextUnlit. |
 
+## SoulCharger/EntornoLomas
+
+| Asset | Tipo | Usado por | Qué hace |
+|---|---|---|---|
+| `BP_EntornoLomas_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Blueprints</sub> | Blueprint | — nadie | Director del Entorno Lomas: paletas con fundido, AtmP/LandP y tiempo del morphing a MPC_EntornoLomas; banco DbgCut. |
+| `BP_LomaLife_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Blueprints</sub> | Blueprint | — nadie | Copia de BP_ValleyLife_SC con el polvo en MI_LomaDust_SC (colores de la paleta); polvo y polen del Entorno Lomas. |
+| `BP_Loma_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Blueprints</sub> | Blueprint | — nadie | Loma v1 (malla propia + espejo + flecos); en la v2 quedan ocultas: los heroes son bultos del terreno. |
+| `BP_LomasPanel_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Blueprints</sub> | Blueprint | — nadie | Panel de 6 botones del Entorno Lomas (PALETTE 1-4, MORPH, ATMOS) con el laser de BP_SeqRig_SC. |
+| `MPC_EntornoLomas` <br><sub>/Game/SoulCharger/EntornoLomas/Materials</sub> | parámetros de material | — nadie | Bus del Entorno Lomas: paleta, sol, niebla, AtmP/LandP, TimeP y los 10 bultos Lump*A/B/C + LumpG/LumpF (se editan mirando). |
+| `M_LomaArena_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Materials</sub> | material | — nadie | Material de loma v1, arena (sin uso en la v2). |
+| `M_LomaDust_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Materials</sub> | material | — nadie | Polvo de Breath con ColLit/ColDim desde MPC_EntornoLomas (SunGlow, CloudCol). |
+| `M_LomaPasto_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Materials</sub> | material | — nadie | Material de loma v1, pasto (sin uso en la v2). |
+| `M_LomaSaten_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Materials</sub> | material | — nadie | Material de loma v1, saten (sin uso en la v2). |
+| `M_LomaSkyV2_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Materials</sub> | material | — nadie | Cielo v2 del Entorno Lomas: degradado, resplandor, cirros y cordilleras pintadas; sin agua. |
+| `M_LomaSky_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Materials</sub> | material | — nadie | Cielo v1 con agua espejo (sin uso en la v2). |
+| `M_LomaTuft_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Materials</sub> | material | — nadie | Flecos de las lomas v1 (sin uso en la v2). |
+| `M_LomaVeta_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Materials</sub> | material | — nadie | Material de loma v1, vetas (sin uso en la v2). |
+| `M_LomasValle_SC` <br><sub>/Game/SoulCharger/EntornoLomas/Materials</sub> | material | — nadie | Terreno unico del Entorno Lomas: valle de Breath + 10 heroes como bultos del mismo campo, desierto mate con familias y niebla. |
+
 ## SoulCharger/Hall
 
 | Asset | Tipo | Usado por | Qué hace |
@@ -139,10 +167,20 @@ Mapa general: [`MAPA-DEL-PROYECTO.md`](MAPA-DEL-PROYECTO.md) · detalle de cada 
 | `M_DrawSea_SC` <br><sub>/Game/SoulCharger/Mechanics/Draw/Materials</sub> | material | Obra, Demo, Inner Canvas | Mar y cielo del océano de dibujo: unlit opaco de dos caras, oleaje por WPO. |
 | `BP_AttractCall_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Blueprints</sub> | Blueprint | experimentos | Llamada y respuesta con el hang: cada golpe lanza una onda a la ameba lejana, que brilla, se acerca y contesta. |
 | `BP_AttractStreams_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Blueprints</sub> | Blueprint | experimentos | Chorros de partículas desde una ameba lejana con cada nota del hang; apagado (MaxStreams 0), a Beltrán le pareció sucio. |
+| `BP_AttractWorld_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
 | `BP_Harp_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Blueprints</sub> | Blueprint | experimentos | Arpa (o hang, InstrumentType 1) que se toca con las manos, con sinte propio por MetaSounds y hápticos. |
+| `M_AttractAir_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `M_AttractAstro_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `M_AttractCocoon_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `M_AttractDust_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `M_AttractLite_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | — nadie | ⬜ sin descripción |
 | `M_AttractMote_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | experimentos | Partículas de los chorros de Attracting movidas en el material (Custom Primitive Data, sin Niagara). |
+| `M_AttractRidge_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | — nadie | ⬜ sin descripción |
 | `M_AttractRing_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | experimentos | Onda en anillo de la llamada y respuesta; translúcido y sin luz. |
 | `M_AttractShell_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | experimentos | Membrana ámbar de dos caras que se enciende cuando el ojo queda dentro de la ameba. |
+| `M_AttractSkyspace_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `M_AttractSun_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `M_AttractValley_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | — nadie | ⬜ sin descripción |
 | `M_HangRing_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | experimentos | Aro aditivo del hang que vibra con la nota (Rad, W, Int, Vib, Lobes). |
 | `M_HarpSpark_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | experimentos | Chispas del arpa: esferas aditivas sin luz con núcleo brillante del color de la nota. |
 | `M_HarpString_SC` <br><sub>/Game/SoulCharger/Mechanics/Harp/Materials</sub> | material | experimentos | Cuerdas del arpa que brillan y vibran al tocarlas. |
@@ -154,6 +192,7 @@ Mapa general: [`MAPA-DEL-PROYECTO.md`](MAPA-DEL-PROYECTO.md) · detalle de cada 
 | `BP_FluidMedium_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/Blueprints</sub> | Blueprint | Obra, Demo, experimentos | Fluido cerebral de Loving: medio líquido 3D con fondo, células, motas, haces y velos; empuja colores a MPC_Fluid_SC. |
 | `BP_FocusDirector_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/Blueprints</sub> | Blueprint | experimentos | Experimento Test_Focus: 4 amebas que se activan sosteniendo la mirada, sin EEG. |
 | `BP_LovingCell_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/Blueprints</sub> | Blueprint | Obra, experimentos | Célula de Loving: núcleo ameba, grupos de bolas y membranas que crecen con State 0→1; contrato de etapa. |
+| `BP_MindDirector_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
 | `BP_ThoughtsDirector_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/Blueprints</sub> | Blueprint | experimentos | Experimento Test_Thoughts (Loving sin sensor): pensamientos que, al mirarlos, revelan su palabra; en pausa. |
 | `MPC_Fluid_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/Materials</sub> | parámetros de material | Obra, Demo, experimentos | Colores y parámetros globales del fluido cerebral que leen los materiales del fluido y de la célula. |
 | `M_FluidBackground_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/Materials</sub> | material | Obra, Demo, experimentos | Fondo del fluido cerebral: esfera invertida opaca unlit de dos caras con luz desde arriba. |
@@ -170,9 +209,36 @@ Mapa general: [`MAPA-DEL-PROYECTO.md`](MAPA-DEL-PROYECTO.md) · detalle de cada 
 | `M_LovingCentre_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/Materials</sub> | material | Obra, experimentos | Núcleo ameba cerrado de la célula, con normal analítica. |
 | `M_LovingDust_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/Materials</sub> | material | Obra, experimentos | Segunda membrana de partículas de la célula (sprites en el vertex shader). |
 | `M_LovingOuter_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/Materials</sub> | material | Obra, experimentos | Ameba translúcida exterior que encierra toda la célula; sus defaults afectan a todos los niveles. |
+| `M_MindMote_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/Materials</sub> | material | — nadie | ⬜ sin descripción |
 | `M_ThoughtMote_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/Materials</sub> | material | experimentos | Sprite del polvo de Test_Thoughts (unlit translúcido, para Niagara). |
 | `NS_FocusMotes_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/VFX</sub> | Niagara | experimentos | Nube de partículas de carga de Focus y Feed; duplicado de NS_OrbHalo_SC. Copia a propósito de NS_OrbHalo_SC (plugin) para Feed/Focus. |
 | `NS_ThoughtMotes_SC` <br><sub>/Game/SoulCharger/Mechanics/Mind/VFX</sub> | Niagara | experimentos | Polvo de los pensamientos de Test_Thoughts (copia propia de NS_FocusMotes_SC). |
+
+## SoulCharger/ObraV6
+
+| Asset | Tipo | Usado por | Qué hace |
+|---|---|---|---|
+| `BP_InstrPanel_V6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_LovingFocus_V6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_MirrorLink_V6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_ObraV6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_ResultsV6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_SoulV6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_StageAttracting_V6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_StageEntering_V6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_StageHall_V6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_StageLoving_V6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_StageRecognizing_V6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_StageStub_V6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `BP_StageSurrounding_V6_SC` <br><sub>/Game/SoulCharger/ObraV6/Blueprints</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `M_V6InstrFig_SC` <br><sub>/Game/SoulCharger/ObraV6/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `M_V6Mantle_SC` <br><sub>/Game/SoulCharger/ObraV6/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `M_V6Panel_SC` <br><sub>/Game/SoulCharger/ObraV6/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `M_V6TextTop_SC` <br><sub>/Game/SoulCharger/ObraV6/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `M_V6Text_SC` <br><sub>/Game/SoulCharger/ObraV6/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `M_V6TravelDust_SC` <br><sub>/Game/SoulCharger/ObraV6/Materials</sub> | material | — nadie | ⬜ sin descripción |
+| `BP_PartituraV6_SC` <br><sub>/Game/SoulCharger/ObraV6/Partitura</sub> | Blueprint | — nadie | ⬜ sin descripción |
+| `DA_Partitura_V6` <br><sub>/Game/SoulCharger/ObraV6/Partitura</sub> | data asset | — nadie | ⬜ sin descripción |
 
 ## SoulCharger/Shared
 

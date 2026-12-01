@@ -1,0 +1,8 @@
+(fn SketchVanish ()
+  (bind _self self)
+  (Variables|Z-SketchFx|SetFxT (select (|GetbFxBusy) (select (> (Variables|Z-SketchFx|GetFxDir) 0) (- 1.0 (Variables|Z-SketchFx|GetFxT)) (Variables|Z-SketchFx|GetFxT)) 0.0))
+  (Variables|Z-SketchFx|SetFxDir -1)
+  (|SetbFxBusy true)
+  (CallFunction|SketchFxApply _self)
+  (Audio|PlaySound2D (Variables|04AUDIO|GetHideSound) (Variables|04AUDIO|GetSfxVol))
+  (Utilities|Time|SetTimerbyFunctionName _self "SketchFxTick" 0.0139 true))

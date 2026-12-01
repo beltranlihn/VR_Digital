@@ -1,0 +1,5 @@
+(fn PadTickOn (DT)
+  (CallFunction|HangInitIf)
+  (for _index (range (Utilities|Array|Length (Variables|Z-Estado|GetHangPads)))
+    (CallFunction|PadOne _index DT))
+  (CallFunction|OrbTick DT))

@@ -16,6 +16,6 @@ Lo que sirve para hacer la obra pero no es parte del proyecto Unreal. Lo pesado 
 - **Copias de builds:** cada empaquetado deja la suya en `Soul Charger - Escritorio 2026-10/APK` o en `Inner Canvas/` (lo hacen
   `empaquetar_obra.py` y `empaquetar_pantalla.py`).
 - **Limpieza (11-14):** se borraron las intermedias y queda solo la última de cada app.
-- **Versiones entregadas:** van a `Projects/Packagings/<Nombre vX.Y>/`, fuera de esta carpeta.
+- **Versiones entregadas:** van a `Packagings/<Nombre vX.Y>/` (en la raíz del proyecto, ignorada por git).
 - **Copias de Fab sacadas el 2026-11-14:** `DrawingToolkit`, `GDXR` y `Test_3DDraw` (proyectos de dibujo de julio). Quedan en el
   historial de git y en el tag `respaldo-pre-orden-2026-11-14`.

@@ -1,0 +1,166 @@
+{
+ "bps": [
+  {
+   "name": "BP_StageHall_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageHall_V6_SC",
+   "create": false,
+   "vars": [
+    [
+     "TitleS",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LineS",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ]
+   ],
+   "funcs": [],
+   "comps": [],
+   "cdo": {
+    "TitleS": "t_hand",
+    "LineS": "l_hand"
+   }
+  },
+  {
+   "name": "BP_StageEntering_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageEntering_V6_SC",
+   "create": false,
+   "vars": [
+    [
+     "TitleS",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LineS",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ]
+   ],
+   "funcs": [],
+   "comps": [],
+   "cdo": {
+    "TitleS": "t_entering",
+    "LineS": "l_belly"
+   }
+  },
+  {
+   "name": "BP_StageRecognizing_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageRecognizing_V6_SC",
+   "create": false,
+   "vars": [
+    [
+     "TitleS",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LineS",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ]
+   ],
+   "funcs": [],
+   "comps": [],
+   "cdo": {
+    "TitleS": "t_recognizing",
+    "LineS": "l_heart"
+   }
+  },
+  {
+   "name": "BP_StageLoving_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageLoving_V6_SC",
+   "create": false,
+   "vars": [
+    [
+     "TitleS",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LineS",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ]
+   ],
+   "funcs": [],
+   "comps": [],
+   "cdo": {
+    "TitleS": "t_loving",
+    "LineS": "l_look"
+   }
+  },
+  {
+   "name": "BP_StageAttracting_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageAttracting_V6_SC",
+   "create": false,
+   "vars": [
+    [
+     "TitleS",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LineS",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ]
+   ],
+   "funcs": [],
+   "comps": [],
+   "cdo": {
+    "TitleS": "t_attracting",
+    "LineS": "l_strike"
+   }
+  },
+  {
+   "name": "BP_StageSurrounding_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageSurrounding_V6_SC",
+   "create": false,
+   "vars": [
+    [
+     "TitleS",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LineS",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ]
+   ],
+   "funcs": [],
+   "comps": [],
+   "cdo": {
+    "TitleS": "t_surrounding",
+    "LineS": "l_draw"
+   }
+  }
+ ]
+}

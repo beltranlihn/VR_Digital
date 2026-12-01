@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attract Web</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:system-ui,Segoe UI,sans-serif;color:#E0E0E0}
+  canvas{width:100vw;height:100vh;display:block;cursor:crosshair}
+  #panel{position:fixed;top:10px;right:10px;width:250px;background:rgba(17,17,17,.82);border:1px solid #262626;border-radius:8px;padding:10px 12px;font-size:12px}
+  #panel h1{font-size:13px;margin:0 0 8px;font-weight:600;color:#E0E0E0}
+  .row{display:flex;align-items:center;justify-content:space-between;margin:6px 0;gap:8px}
+  .row label{flex:1;color:#B8B8B8}
+  .row input[type=range]{flex:1.3;accent-color:#4FC3E8}
+  .row span{width:34px;text-align:right;color:#E0E0E0;font-variant-numeric:tabular-nums}
+  select,button{background:#1B1B1B;color:#E0E0E0;border:1px solid #262626;border-radius:4px;padding:3px 6px;font-size:12px}
+  button{cursor:pointer}
+  #help{position:fixed;left:12px;bottom:10px;font-size:12px;color:#B8B8B8;background:rgba(17,17,17,.6);padding:6px 9px;border-radius:6px}
+  #stats{margin-top:8px;color:#B8B8B8}
+  #err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:16px;color:#E5B567;background:#111;padding:40px;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+  <h1>Attract Web</h1>
+  <div class="row"><label>Palette</label><select id="pal"><option value="0">Cream &amp; terracotta</option><option value="1">Sandstone</option><option value="2">Lilac clay</option><option value="3">Powder blue</option></select></div>
+  <div class="row"><label>Structure</label><select id="form"><option value="1">Strands</option><option value="0">Membranes</option></select></div>
+  <div class="row"><label>Mesh detail</label><select id="res"><option value="0.2">Low</option><option value="0.15" selected>Medium</option><option value="0.12">High</option></select></div>
+  <div class="row"><label>Fog</label><input id="fog" type="range" min="0" max="1" step="0.01" value="0.35"><span></span></div>
+  <div class="row"><label>Morph</label><input id="morph" type="range" min="0" max="1" step="0.01" value="0.4"><span></span></div>
+  <div class="row"><label>Cell size</label><input id="cell" type="range" min="1.5" max="5" step="0.05" value="3.0"><span></span></div>
+  <div class="row"><label>Thickness</label><input id="thick" type="range" min="0.3" max="1.5" step="0.01" value="0.9"><span></span></div>
+  <div class="row"><label>Grain</label><input id="grain" type="range" min="0" max="1" step="0.01" value="0.5"><span></span></div>
+  <div class="row"><label>Shadow depth</label><input id="shadow" type="range" min="0" max="1" step="0.01" value="0.75"><span></span></div>
+  <div class="row"><label>Growth size</label><input id="size" type="range" min="0.5" max="2" step="0.01" value="1"><span></span></div>
+  <div class="row"><label>Notes to envelop</label><input id="close" type="range" min="4" max="24" step="1" value="12"><span></span></div>
+  <div class="row"><label>Beam speed</label><input id="speed" type="range" min="1" max="10" step="0.1" value="4"><span></span></div>
+  <div class="row"><label>Glow</label><input id="glow" type="range" min="0" max="1.5" step="0.01" value="0.5"><span></span></div>
+  <div class="row"><label>Loop length</label><input id="loop" type="range" min="4" max="16" step="0.5" value="8"><span></span></div>
+  <div class="row"><label>Render scale</label><input id="scale" type="range" min="0.35" max="1" step="0.05" value="0.6"><span></span></div>
+  <div class="row"><button id="demo">Demo: off</button><button id="reset">Reset</button></div>
+  <div id="stats"></div>
+</div>
+<div id="help">Click = send a note there (higher on screen = higher note) · keys 1-8 = note, the world picks where (always in front) · drag = look · D = demo · R = reset</div>
+<div id="err"></div>
+<script type="module" src="./red.js"></script>
+</body>
+</html>

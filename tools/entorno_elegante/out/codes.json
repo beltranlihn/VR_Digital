@@ -1,0 +1,733 @@
+{
+ "ElegWPO": {
+  "code": "// ElegWPO (Entorno Elegante; fuente tools/entorno_elegante/hlsl, preludio de build_codes.py)\nfloat MorphAmt = PMov.x;\nfloat MorphSpeed = PMov.y;\nfloat TimeOfs = PMov.z;\nfloat ReliefScale = PMov.w;\nfloat AerialDist = PSalida.x;\nfloat Exposure = PSalida.y;\nfloat DitherAmt = PSalida.z;\nfloat PerfMode = PSalida.w;\nfloat SwellFull = PSwell2.x;\nfloat TimeFreeze = PSwell2.y;\nfloat pm = floor(PerfMode + 0.5);\nif (pm == 1.0 || pm == 3.0) { return float3(0.0, 0.0, 0.0); }\nfloat Tt = View.GameTime * (1.0 - TimeFreeze) + TimeOfs;\nfloat a = 6.2831853 * frac(MorphSpeed * Tt / 47.0 + DzPh.y);\nfloat b = 6.2831853 * frac(MorphSpeed * Tt / 71.0 - 1.7 * DzPh.y + 0.31);\nfloat m = MorphAmt * MvTone.x * (0.65 * sin(a) + 0.35 * sin(b));\nreturn float3(0.0, 0.0, DzPh.x * (ReliefScale * (1.0 + m) - 1.0));",
+  "outputType": "CMOT_Float3",
+  "inputs": [
+   [
+    "DzPh",
+    "v:TC1"
+   ],
+   [
+    "MvTone",
+    "v:TC2"
+   ],
+   [
+    "PMov",
+    "p:PMov"
+   ],
+   [
+    "PSalida",
+    "p:PSalida"
+   ],
+   [
+    "PSwell2",
+    "p:PSwell2"
+   ]
+  ],
+  "slots": 27
+ },
+ "ElegVS": {
+  "code": "// ElegVS (Entorno Elegante; fuente tools/entorno_elegante/hlsl, preludio de build_codes.py)\nfloat MorphAmt = PMov.x;\nfloat MorphSpeed = PMov.y;\nfloat TimeOfs = PMov.z;\nfloat ReliefScale = PMov.w;\nfloat SwellSlope = PSwell.x;\nfloat SwellScale = PSwell.y;\nfloat SwellSpeed = PSwell.z;\nfloat SwellNear = PSwell.w;\nfloat SwellFull = PSwell2.x;\nfloat TimeFreeze = PSwell2.y;\nfloat AerialDist = PSalida.x;\nfloat Exposure = PSalida.y;\nfloat DitherAmt = PSalida.z;\nfloat PerfMode = PSalida.w;\nfloat pm = floor(PerfMode + 0.5);\nif (pm == 1.0 || pm == 3.0) { return float4(1.0, 0.0, 0.0, MvTone.y); }\nfloat Tt = View.GameTime * (1.0 - TimeFreeze) + TimeOfs;\nfloat a = 6.2831853 * frac(MorphSpeed * Tt / 47.0 + DzPh.y);\nfloat b = 6.2831853 * frac(MorphSpeed * Tt / 71.0 - 1.7 * DzPh.y + 0.31);\nfloat m = MorphAmt * MvTone.x * (0.65 * sin(a) + 0.35 * sin(b));\nfloat kN = ReliefScale * (1.0 + m);\nfloat r = sqrt(LP.x * LP.x + LP.y * LP.y);\nfloat tv = saturate((r - SwellNear) / max(SwellFull - SwellNear, 1.0));\nfloat Av = SwellSlope * tv * tv * tv * (tv * (6.0 * tv - 15.0) + 10.0);\nfloat iq = 1.0 / max(SwellScale, 0.05);\nfloat c0 = cos(6.2831853 * frac(( 0.93969262 * LP.x + 0.34202014 * LP.y) * iq / 3800.0 + 0.00 - frac(SwellSpeed * Tt / 42.0)));\nfloat c1 = cos(6.2831853 * frac((-0.99619470 * LP.x + 0.08715574 * LP.y) * iq / 6100.0 + 0.37 - frac(SwellSpeed * Tt / 31.0)));\nfloat c2 = cos(6.2831853 * frac((-0.25881905 * LP.x - 0.96592583 * LP.y) * iq / 9700.0 + 0.73 - frac(SwellSpeed * Tt / 53.0)));\nfloat sx = Av * (0.50 * c0 * 0.93969262 - 0.30 * c1 * 0.99619470 - 0.20 * c2 * 0.25881905);\nfloat sy = Av * (0.50 * c0 * 0.34202014 + 0.30 * c1 * 0.08715574 - 0.20 * c2 * 0.96592583);\nreturn float4(kN, sx, sy, MvTone.y);",
+  "outputType": "CMOT_Float4",
+  "inputs": [
+   [
+    "LP",
+    "v:LocalPos"
+   ],
+   [
+    "DzPh",
+    "v:TC1"
+   ],
+   [
+    "MvTone",
+    "v:TC2"
+   ],
+   [
+    "PMov",
+    "p:PMov"
+   ],
+   [
+    "PSwell",
+    "p:PSwell"
+   ],
+   [
+    "PSwell2",
+    "p:PSwell2"
+   ],
+   [
+    "PSalida",
+    "p:PSalida"
+   ]
+  ],
+  "slots": 69
+ },
+ "ElegPS": {
+  "code": "// ElegPS (Entorno Elegante; fuente tools/entorno_elegante/hlsl, preludio de build_codes.py)\nfloat Wrap = PLuz.x;\nfloat TermSoft = PLuz.y;\nfloat ShadowAmt = PLuz.z;\nfloat OccAmt = PLuz.w;\nfloat TuckAmt = PSombra.x;\nfloat DeepAmt = PSombra.y;\nfloat RimAmt = PSombra.z;\nfloat CreaseAmt = PSombra.w;\nfloat Sheen = PBrillo.x;\nfloat SheenW = PBrillo.y;\nfloat SheenBack = PBrillo.z;\nfloat ToneAmt = PBrillo.w;\nfloat GrainTile = PGrano.x;\nfloat GrainAmt = PGrano.y;\nfloat GrainFar = PGrano.z;\nfloat GrainMidRatio = PGrano.w;\nfloat GrainMidAmt = PGrano2.x;\nfloat StrataN = PGrano2.y;\nfloat StrataAmt = PGrano2.z;\nfloat AerialAmt = PGrano2.w;\nfloat AerialDist = PSalida.x;\nfloat Exposure = PSalida.y;\nfloat DitherAmt = PSalida.z;\nfloat PerfMode = PSalida.w;\nfloat DepthAmt = PCapas.x;\nfloat DepthStart = PCapas.y;\nfloat DepthEnd = PCapas.z;\nfloat DepthLift = PCapas.w;\nfloat RippleAmt = PRipple.x;\nfloat RippleFar = PRipple.y;\nfloat RipWx = PRipple.z;\nfloat RipWy = PRipple.w;\nfloat ContactAmt = PContacto.x;\nfloat LayerSep = PContacto.y;\nfloat pm = floor(PerfMode + 0.5);\nfloat3 p3 = frac(float3(Parameters.SvPosition.xyx) * 0.1031);\np3 += dot(p3, p3.yzx + 33.33);\nfloat dith = DitherAmt * (frac((p3.x + p3.y) * p3.z) - 0.5) / 255.0;\nif (pm >= 2.0) { return ColLit * Exposure + dith; }\nfloat3 N = normalize(float3(Nw.xy * VI0.x - Nw.z * VI0.yz, Nw.z));\nfloat2 guv = LPS.xy / max(GrainTile, 1.0);\nfloat g = GrainAmt * saturate(1.0 - Dist / max(GrainFar, 1.0)) * (Texture2DSample(GT, GTSampler, guv).r - 0.5);\ng += GrainMidAmt * (Texture2DSample(GT, GTSampler, guv * GrainMidRatio + 0.37).g - 0.5);\nfloat sxx = LPS.z * StrataN;\nfloat fw = max(abs(ddx(sxx)) + abs(ddy(sxx)), 1e-5);\nfloat emb = 0.0;\n[branch]\nif (StrataAmt * LPS.w > 0.002)\n{\n  float px = (frac(sxx) - 0.5) / fw;\n  emb = StrataAmt * LPS.w * saturate(0.2 / fw - 1.0) * clamp(px, -1.0, 1.0) * saturate(2.5 - abs(px));\n}\nfloat rip = 0.0;\n[branch]\nif (RippleAmt > 0.0005)\n{\n  float2 RipW = float2(RipWx, RipWy);\n  float u = dot(LPS.xy, RipW);\n  u += 3.0 * sin(dot(LPS.xy, float2(-RipW.y, RipW.x)) * 0.05 + u * 0.014);\n  rip = RippleAmt * saturate(1.8 - 6.5 * fwidth(u)) * saturate(1.0 - Dist / RippleFar) * sin(6.2831853 * u);\n}\nfloat d = saturate((dot(N, LightDir) + Wrap) / (1.0 + Wrap));\nd = lerp(d, d * d * (3.0 - 2.0 * d), TermSoft);\nfloat amb = lerp(1.0, VC.g, OccAmt) * lerp(1.0, VC.b, TuckAmt);\nfloat k = d * lerp(1.0, VC.r, ShadowAmt) + ToneAmt * VI0.w + emb;\nk = saturate(k + g * (0.4 + 0.6 * k) + rip);\nfloat3 col = lerp(lerp(ColShadow, ColMid, k), lerp(ColMid, ColLit, k), k);\ncol = lerp(col, ColDeep, saturate(DeepAmt * (1.0 - amb) * (1.0 - 0.6 * k)));\ncol *= 1.0 - ContactAmt * exp2(-dot(LPS.xy, LPS.xy) * 2.5e-5) * float3(0.75, 0.9, 1.15);\nfloat ln = VC.a * 2.0 - 1.0;\nfloat lw = 0.5 / max(fwidth(VC.a), 1e-4);\nfloat laa = saturate((lw - 0.8) / 1.6);\ncol = lerp(col, ColRim, saturate(RimAmt * ln * laa));\ncol = lerp(col, ColDeep, saturate(-CreaseAmt * ln * laa));\nfloat3 V = normalize(CamV);\nfloat xs = saturate(dot(N, V)) / max(SheenW, 0.05);\nfloat x2 = xs * xs;\nfloat fwd = saturate(0.5 - 0.5 * dot(V, LightDir));\ncol = lerp(col, ColSheen, saturate(Sheen * exp(-x2 * x2) * lerp(SheenBack, 1.0, fwd) * VC.g));\nfloat fz = frac(LPS.z);\nfloat dl = saturate((LPS.z + LayerSep * (saturate(fz * 3.0 - 1.0) - fz) - DepthStart) / max(DepthEnd - DepthStart, 0.1));\ndl = dl * dl * (3.0 - 2.0 * dl) * DepthAmt;\nfloat3 far = lerp(ColLit, SkyHorizon, DepthLift);\ncol = lerp(col, lerp(far, col, 0.35), dl);\n[branch]\nif (AerialAmt > 0.001)\n{\n  col = lerp(col, SkyHorizon, AerialAmt * (1.0 - exp(-Dist / max(AerialDist, 1.0))));\n}\nreturn col * Exposure + dith;",
+  "outputType": "CMOT_Float3",
+  "inputs": [
+   [
+    "VC",
+    "v:VC"
+   ],
+   [
+    "Nw",
+    "v:NormalWS"
+   ],
+   [
+    "VI0",
+    "v:VI0"
+   ],
+   [
+    "LPS",
+    "v:VI1"
+   ],
+   [
+    "CamV",
+    "v:CamV"
+   ],
+   [
+    "Dist",
+    "v:Dist"
+   ],
+   [
+    "LightDir",
+    "c:LightDir"
+   ],
+   [
+    "ColLit",
+    "c:ColLit"
+   ],
+   [
+    "ColMid",
+    "c:ColMid"
+   ],
+   [
+    "ColShadow",
+    "c:ColShadow"
+   ],
+   [
+    "ColDeep",
+    "c:ColDeep"
+   ],
+   [
+    "ColRim",
+    "c:ColRim"
+   ],
+   [
+    "ColSheen",
+    "c:ColSheen"
+   ],
+   [
+    "SkyHorizon",
+    "c:SkyHorizon"
+   ],
+   [
+    "PLuz",
+    "p:PLuz"
+   ],
+   [
+    "PSombra",
+    "p:PSombra"
+   ],
+   [
+    "PBrillo",
+    "p:PBrillo"
+   ],
+   [
+    "PGrano",
+    "p:PGrano"
+   ],
+   [
+    "PGrano2",
+    "p:PGrano2"
+   ],
+   [
+    "PSalida",
+    "p:PSalida"
+   ],
+   [
+    "PCapas",
+    "p:PCapas"
+   ],
+   [
+    "PRipple",
+    "p:PRipple"
+   ],
+   [
+    "PContacto",
+    "p:PContacto"
+   ],
+   [
+    "GT",
+    "t:GT"
+   ]
+  ],
+  "slots": 163
+ },
+ "ElegWPO5": {
+  "code": "// ElegWPO5 (Entorno Elegante; fuente tools/entorno_elegante/hlsl, preludio de build_codes.py)\nfloat MorphAmt = PMov.x;\nfloat MorphSpeed = PMov.y;\nfloat TimeOfs = PMov.z;\nfloat ReliefScale = PMov.w;\nfloat AerialDist = PSalida.x;\nfloat Exposure = PSalida.y;\nfloat DitherAmt = PSalida.z;\nfloat PerfMode = PSalida.w;\nfloat SwellFull = PSwell2.x;\nfloat TimeFreeze = PSwell2.y;\nfloat PoseBlendSpeed = PPose.x;\nfloat PoseMix = PPose.y;\nfloat TravelAmt = PPose.z;\nfloat TravelSpeed = PPose.w;\nfloat pm = floor(PerfMode + 0.5);\nif (pm == 1.0 || pm == 3.0) { return float3(0.0, 0.0, 0.0); }\nfloat Tt = View.GameTime * (1.0 - TimeFreeze) + TimeOfs;\nfloat rr = max(sqrt(LP.x * LP.x + LP.y * LP.y), 1.0);\nfloat cz = LP.x / rr, sz = LP.y / rr;\nfloat Str = STR.x;\nfloat tp = Tt * PoseBlendSpeed;\nfloat cz2 = cz * cz - sz * sz, sz2 = 2.0 * cz * sz;\nfloat3 bA = 6.2831853 * frac(tp / float3(337.0, 421.0, 529.0));\nfloat3 bB = -6.2831853 * frac(tp / float3(251.0, 383.0, 467.0));\nfloat3 cbA = cos(bA), sbA = sin(bA), cbB = cos(bB), sbB = sin(bB);\nfloat3 spat = 0.30 * (cz * cbA + sz * sbA) + 0.18 * (cz2 * cbB + sz2 * sbB);\nfloat3 dsp = 0.30 * (-sz * cbA + cz * sbA) + 0.36 * (-sz2 * cbB + cz2 * sbB);\nfloat3 ph = 6.2831853 * frac(tp / float3(113.0, 157.0, 203.0) + spat + float3(0.0, 0.37, 0.71));\nfloat3 qw = 1.35 + cos(ph);\nfloat3 ew = qw * qw;\nfloat3 dew = -2.0 * qw * sin(ph) * 6.2831853 * dsp;\nfloat Ew = ew.x + ew.y + ew.z;\nfloat3 w = ew / Ew;\nfloat3 dw = (dew - w * (dew.x + dew.y + dew.z)) / Ew;\nif (PoseMix > -0.5)\n{\n  float pmx = floor(PoseMix + 0.5);\n  w = float3(pmx < 0.5 ? 1.0 : 0.0, abs(pmx - 1.0) < 0.5 ? 1.0 : 0.0, pmx > 1.5 ? 1.0 : 0.0);\n  dw = float3(0.0, 0.0, 0.0);\n}\nfloat c2 = cz * cz - sz * sz, s2 = 2.0 * cz * sz;\nfloat c4 = c2 * c2 - s2 * s2, s4 = 2.0 * s2 * c2;\nfloat al = 6.2831853 * frac(TravelSpeed * Tt / 53.0) + 1.3 * Str;\nfloat ca = cos(al), sa = sin(al);\nfloat tw = s4 * ca - c4 * sa;          // sin(4 th - al)\nfloat tc = c4 * ca + s4 * sa;          // cos(4 th - al)\nfloat tv = saturate((rr - 700.0) / 600.0);\nfloat tA = clamp(TravelAmt, 0.0, 0.25) * tv * tv * (3.0 - 2.0 * tv);   // E5b: la onda llega a la primera linea (13 m); quieto hasta 7 m\n\nfloat4 pB = Texture2DSampleLevel(TP, TPSampler, TXY, 0.0);\nfloat4 pC = Texture2DSampleLevel(TP, TPSampler, TXY + float2(0.5, 0.0), 0.0);\nfloat dr = w.y * pB.x + w.z * pC.x;\nfloat dz = w.y * pB.y + w.z * pC.y;\nfloat a = 6.2831853 * frac(MorphSpeed * Tt / 47.0 + DzPh.y);\nfloat b = 6.2831853 * frac(MorphSpeed * Tt / 71.0 - 1.7 * DzPh.y + 0.31);\nfloat m = MorphAmt * MvTone.x * (0.65 * sin(a) + 0.35 * sin(b));\nfloat dzb = DzPh.x * (ReliefScale * (1.0 + m) - 1.0);\nfloat dzt = tA * DzPh.x * tw;\nreturn float3(cz * dr, sz * dr, dz + dzb + dzt);",
+  "outputType": "CMOT_Float3",
+  "inputs": [
+   [
+    "LP",
+    "v:LocalPos"
+   ],
+   [
+    "DzPh",
+    "v:TC1"
+   ],
+   [
+    "MvTone",
+    "v:TC2"
+   ],
+   [
+    "STR",
+    "v:TC0"
+   ],
+   [
+    "TXY",
+    "v:TC6"
+   ],
+   [
+    "TP",
+    "t:TP"
+   ],
+   [
+    "PMov",
+    "p:PMov"
+   ],
+   [
+    "PSalida",
+    "p:PSalida"
+   ],
+   [
+    "PSwell2",
+    "p:PSwell2"
+   ],
+   [
+    "PPose",
+    "p:PPose"
+   ]
+  ],
+  "slots": 94
+ },
+ "ElegPoseL": {
+  "code": "// ElegPoseL (Entorno Elegante; fuente tools/entorno_elegante/hlsl, preludio de build_codes.py)\nfloat MorphAmt = PMov.x;\nfloat MorphSpeed = PMov.y;\nfloat TimeOfs = PMov.z;\nfloat ReliefScale = PMov.w;\nfloat SwellFull = PSwell2.x;\nfloat TimeFreeze = PSwell2.y;\nfloat PoseBlendSpeed = PPose.x;\nfloat PoseMix = PPose.y;\nfloat TravelAmt = PPose.z;\nfloat TravelSpeed = PPose.w;\nfloat Tt = View.GameTime * (1.0 - TimeFreeze) + TimeOfs;\nfloat rr = max(sqrt(LP.x * LP.x + LP.y * LP.y), 1.0);\nfloat cz = LP.x / rr, sz = LP.y / rr;\nfloat Str = STR.x;\nfloat tp = Tt * PoseBlendSpeed;\nfloat cz2 = cz * cz - sz * sz, sz2 = 2.0 * cz * sz;\nfloat3 bA = 6.2831853 * frac(tp / float3(337.0, 421.0, 529.0));\nfloat3 bB = -6.2831853 * frac(tp / float3(251.0, 383.0, 467.0));\nfloat3 cbA = cos(bA), sbA = sin(bA), cbB = cos(bB), sbB = sin(bB);\nfloat3 spat = 0.30 * (cz * cbA + sz * sbA) + 0.18 * (cz2 * cbB + sz2 * sbB);\nfloat3 dsp = 0.30 * (-sz * cbA + cz * sbA) + 0.36 * (-sz2 * cbB + cz2 * sbB);\nfloat3 ph = 6.2831853 * frac(tp / float3(113.0, 157.0, 203.0) + spat + float3(0.0, 0.37, 0.71));\nfloat3 qw = 1.35 + cos(ph);\nfloat3 ew = qw * qw;\nfloat3 dew = -2.0 * qw * sin(ph) * 6.2831853 * dsp;\nfloat Ew = ew.x + ew.y + ew.z;\nfloat3 w = ew / Ew;\nfloat3 dw = (dew - w * (dew.x + dew.y + dew.z)) / Ew;\nif (PoseMix > -0.5)\n{\n  float pmx = floor(PoseMix + 0.5);\n  w = float3(pmx < 0.5 ? 1.0 : 0.0, abs(pmx - 1.0) < 0.5 ? 1.0 : 0.0, pmx > 1.5 ? 1.0 : 0.0);\n  dw = float3(0.0, 0.0, 0.0);\n}\nfloat c2 = cz * cz - sz * sz, s2 = 2.0 * cz * sz;\nfloat c4 = c2 * c2 - s2 * s2, s4 = 2.0 * s2 * c2;\nfloat al = 6.2831853 * frac(TravelSpeed * Tt / 53.0) + 1.3 * Str;\nfloat ca = cos(al), sa = sin(al);\nfloat tw = s4 * ca - c4 * sa;          // sin(4 th - al)\nfloat tc = c4 * ca + s4 * sa;          // cos(4 th - al)\nfloat tv = saturate((rr - 700.0) / 600.0);\nfloat tA = clamp(TravelAmt, 0.0, 0.25) * tv * tv * (3.0 - 2.0 * tv);   // E5b: la onda llega a la primera linea (13 m); quieto hasta 7 m\n\nfloat4 LB = Texture2DSampleLevel(TL, TLSampler, TXY, 0.0);\nfloat4 LC = Texture2DSampleLevel(TL, TLSampler, TXY + float2(0.5, 0.0), 0.0);\nreturn w.x * LA + w.y * LB + w.z * LC;",
+  "outputType": "CMOT_Float4",
+  "inputs": [
+   [
+    "LP",
+    "v:LocalPos"
+   ],
+   [
+    "MvTone",
+    "v:TC2"
+   ],
+   [
+    "STR",
+    "v:TC0"
+   ],
+   [
+    "TXY",
+    "v:TC6"
+   ],
+   [
+    "LA",
+    "v:VC"
+   ],
+   [
+    "TL",
+    "t:TL"
+   ],
+   [
+    "PMov",
+    "p:PMov"
+   ],
+   [
+    "PSwell2",
+    "p:PSwell2"
+   ],
+   [
+    "PPose",
+    "p:PPose"
+   ]
+  ],
+  "slots": 53
+ },
+ "ElegPoseN": {
+  "code": "// ElegPoseN (Entorno Elegante; fuente tools/entorno_elegante/hlsl, preludio de build_codes.py)\nfloat MorphAmt = PMov.x;\nfloat MorphSpeed = PMov.y;\nfloat TimeOfs = PMov.z;\nfloat ReliefScale = PMov.w;\nfloat SwellFull = PSwell2.x;\nfloat TimeFreeze = PSwell2.y;\nfloat PoseBlendSpeed = PPose.x;\nfloat PoseMix = PPose.y;\nfloat TravelAmt = PPose.z;\nfloat TravelSpeed = PPose.w;\nfloat Tt = View.GameTime * (1.0 - TimeFreeze) + TimeOfs;\nfloat rr = max(sqrt(LP.x * LP.x + LP.y * LP.y), 1.0);\nfloat cz = LP.x / rr, sz = LP.y / rr;\nfloat Str = STR.x;\nfloat tp = Tt * PoseBlendSpeed;\nfloat cz2 = cz * cz - sz * sz, sz2 = 2.0 * cz * sz;\nfloat3 bA = 6.2831853 * frac(tp / float3(337.0, 421.0, 529.0));\nfloat3 bB = -6.2831853 * frac(tp / float3(251.0, 383.0, 467.0));\nfloat3 cbA = cos(bA), sbA = sin(bA), cbB = cos(bB), sbB = sin(bB);\nfloat3 spat = 0.30 * (cz * cbA + sz * sbA) + 0.18 * (cz2 * cbB + sz2 * sbB);\nfloat3 dsp = 0.30 * (-sz * cbA + cz * sbA) + 0.36 * (-sz2 * cbB + cz2 * sbB);\nfloat3 ph = 6.2831853 * frac(tp / float3(113.0, 157.0, 203.0) + spat + float3(0.0, 0.37, 0.71));\nfloat3 qw = 1.35 + cos(ph);\nfloat3 ew = qw * qw;\nfloat3 dew = -2.0 * qw * sin(ph) * 6.2831853 * dsp;\nfloat Ew = ew.x + ew.y + ew.z;\nfloat3 w = ew / Ew;\nfloat3 dw = (dew - w * (dew.x + dew.y + dew.z)) / Ew;\nif (PoseMix > -0.5)\n{\n  float pmx = floor(PoseMix + 0.5);\n  w = float3(pmx < 0.5 ? 1.0 : 0.0, abs(pmx - 1.0) < 0.5 ? 1.0 : 0.0, pmx > 1.5 ? 1.0 : 0.0);\n  dw = float3(0.0, 0.0, 0.0);\n}\nfloat c2 = cz * cz - sz * sz, s2 = 2.0 * cz * sz;\nfloat c4 = c2 * c2 - s2 * s2, s4 = 2.0 * s2 * c2;\nfloat al = 6.2831853 * frac(TravelSpeed * Tt / 53.0) + 1.3 * Str;\nfloat ca = cos(al), sa = sin(al);\nfloat tw = s4 * ca - c4 * sa;          // sin(4 th - al)\nfloat tc = c4 * ca + s4 * sa;          // cos(4 th - al)\nfloat tv = saturate((rr - 700.0) / 600.0);\nfloat tA = clamp(TravelAmt, 0.0, 0.25) * tv * tv * (3.0 - 2.0 * tv);   // E5b: la onda llega a la primera linea (13 m); quieto hasta 7 m\n\nfloat4 pB = Texture2DSampleLevel(TP, TPSampler, TXY, 0.0);\nfloat4 pC = Texture2DSampleLevel(TP, TPSampler, TXY + float2(0.5, 0.0), 0.0);\nfloat3 nA = float3(NA, sqrt(saturate(1.0 - dot(NA, NA))));\nfloat3 nB = float3(pB.zw, sqrt(saturate(1.0 - dot(pB.zw, pB.zw))));\nfloat3 nC = float3(pC.zw, sqrt(saturate(1.0 - dot(pC.zw, pC.zw))));\nfloat3 N = normalize(w.x * nA + w.y * nB + w.z * nC);\nfloat gt = tA * DzPh.x * 4.0 * tc / rr;\nN.xy = N.xy * (1.0 + tA * tw) - gt * float2(-sz, cz) * N.z;\nreturn float4(N, 0.0);",
+  "outputType": "CMOT_Float4",
+  "inputs": [
+   [
+    "LP",
+    "v:LocalPos"
+   ],
+   [
+    "DzPh",
+    "v:TC1"
+   ],
+   [
+    "MvTone",
+    "v:TC2"
+   ],
+   [
+    "STR",
+    "v:TC0"
+   ],
+   [
+    "TXY",
+    "v:TC6"
+   ],
+   [
+    "NA",
+    "v:TC5"
+   ],
+   [
+    "TP",
+    "t:TP"
+   ],
+   [
+    "PMov",
+    "p:PMov"
+   ],
+   [
+    "PSwell2",
+    "p:PSwell2"
+   ],
+   [
+    "PPose",
+    "p:PPose"
+   ]
+  ],
+  "slots": 96
+ },
+ "ElegPoseVS": {
+  "code": "// ElegPoseVS (Entorno Elegante; fuente tools/entorno_elegante/hlsl, preludio de build_codes.py)\nfloat MorphAmt = PMov.x;\nfloat MorphSpeed = PMov.y;\nfloat TimeOfs = PMov.z;\nfloat ReliefScale = PMov.w;\nfloat SwellFull = PSwell2.x;\nfloat TimeFreeze = PSwell2.y;\nfloat PoseBlendSpeed = PPose.x;\nfloat PoseMix = PPose.y;\nfloat TravelAmt = PPose.z;\nfloat TravelSpeed = PPose.w;\nfloat Tt = View.GameTime * (1.0 - TimeFreeze) + TimeOfs;\nfloat rr = max(sqrt(LP.x * LP.x + LP.y * LP.y), 1.0);\nfloat cz = LP.x / rr, sz = LP.y / rr;\nfloat Str = STR.x;\nfloat tp = Tt * PoseBlendSpeed;\nfloat cz2 = cz * cz - sz * sz, sz2 = 2.0 * cz * sz;\nfloat3 bA = 6.2831853 * frac(tp / float3(337.0, 421.0, 529.0));\nfloat3 bB = -6.2831853 * frac(tp / float3(251.0, 383.0, 467.0));\nfloat3 cbA = cos(bA), sbA = sin(bA), cbB = cos(bB), sbB = sin(bB);\nfloat3 spat = 0.30 * (cz * cbA + sz * sbA) + 0.18 * (cz2 * cbB + sz2 * sbB);\nfloat3 dsp = 0.30 * (-sz * cbA + cz * sbA) + 0.36 * (-sz2 * cbB + cz2 * sbB);\nfloat3 ph = 6.2831853 * frac(tp / float3(113.0, 157.0, 203.0) + spat + float3(0.0, 0.37, 0.71));\nfloat3 qw = 1.35 + cos(ph);\nfloat3 ew = qw * qw;\nfloat3 dew = -2.0 * qw * sin(ph) * 6.2831853 * dsp;\nfloat Ew = ew.x + ew.y + ew.z;\nfloat3 w = ew / Ew;\nfloat3 dw = (dew - w * (dew.x + dew.y + dew.z)) / Ew;\nif (PoseMix > -0.5)\n{\n  float pmx = floor(PoseMix + 0.5);\n  w = float3(pmx < 0.5 ? 1.0 : 0.0, abs(pmx - 1.0) < 0.5 ? 1.0 : 0.0, pmx > 1.5 ? 1.0 : 0.0);\n  dw = float3(0.0, 0.0, 0.0);\n}\nfloat c2 = cz * cz - sz * sz, s2 = 2.0 * cz * sz;\nfloat c4 = c2 * c2 - s2 * s2, s4 = 2.0 * s2 * c2;\nfloat al = 6.2831853 * frac(TravelSpeed * Tt / 53.0) + 1.3 * Str;\nfloat ca = cos(al), sa = sin(al);\nfloat tw = s4 * ca - c4 * sa;          // sin(4 th - al)\nfloat tc = c4 * ca + s4 * sa;          // cos(4 th - al)\nfloat tv = saturate((rr - 700.0) / 600.0);\nfloat tA = clamp(TravelAmt, 0.0, 0.25) * tv * tv * (3.0 - 2.0 * tv);   // E5b: la onda llega a la primera linea (13 m); quieto hasta 7 m\n\nfloat4 pB = Texture2DSampleLevel(TP, TPSampler, TXY, 0.0);\nfloat4 pC = Texture2DSampleLevel(TP, TPSampler, TXY + float2(0.5, 0.0), 0.0);\nfloat4 LB = Texture2DSampleLevel(TL, TLSampler, TXY, 0.0);\nfloat4 LC = Texture2DSampleLevel(TL, TLSampler, TXY + float2(0.5, 0.0), 0.0);\nfloat3 nA = float3(NA, sqrt(saturate(1.0 - dot(NA, NA))));\nfloat3 nB = float3(pB.zw, sqrt(saturate(1.0 - dot(pB.zw, pB.zw))));\nfloat3 nC = float3(pC.zw, sqrt(saturate(1.0 - dot(pC.zw, pC.zw))));\nfloat3 N = normalize(w.x * nA + w.y * nB + w.z * nC);\nfloat2 g = -N.xy / max(N.z, 0.05);\nfloat gr = g.x * cz + g.y * sz;\nfloat gtg = -g.x * sz + g.y * cz;\ngtg += (dw.y * (pB.y - gr * pB.x) + dw.z * (pC.y - gr * pC.x)) / rr;\ngr *= (1.0 + tA * tw);\ngtg = gtg * (1.0 + tA * tw) + tA * DzPh.x * 4.0 * tc / rr;\nN = normalize(float3(-(gr * cz - gtg * sz), -(gr * sz + gtg * cz), 1.0));\nNOut = float4(N, 0.0);\nreturn w.x * LA + w.y * LB + w.z * LC;",
+  "outputType": "CMOT_Float4",
+  "inputs": [
+   [
+    "LP",
+    "v:LocalPos"
+   ],
+   [
+    "DzPh",
+    "v:TC1"
+   ],
+   [
+    "MvTone",
+    "v:TC2"
+   ],
+   [
+    "STR",
+    "v:TC0"
+   ],
+   [
+    "TXY",
+    "v:TC6"
+   ],
+   [
+    "LA",
+    "v:VC"
+   ],
+   [
+    "NA",
+    "v:TC5"
+   ],
+   [
+    "TP",
+    "t:TP"
+   ],
+   [
+    "TL",
+    "t:TL"
+   ],
+   [
+    "PMov",
+    "p:PMov"
+   ],
+   [
+    "PSwell2",
+    "p:PSwell2"
+   ],
+   [
+    "PPose",
+    "p:PPose"
+   ]
+  ],
+  "slots": 133
+ },
+ "PolvoVS": {
+  "code": "// PolvoVS (Entorno Elegante; fuente tools/entorno_elegante/hlsl, preludio de build_codes.py)\nfloat DustAmtFine = PDust1.x;\nfloat DustAmtMid = PDust1.y;\nfloat DustAmtBokeh = PDust1.z;\nfloat SpindriftAmt = PDust1.w;\nfloat DustSize = PDust2.x;\nfloat WindSpeed = PDust2.y;\nfloat SunGlintAmt = PDust2.z;\nfloat GustRate = PDust2.w;\nfloat WindDirDeg = PDust3.x;\nfloat DustTint = PDust3.y;\nfloat PxPerRad = PDust3.z;\nfloat DustContrast = PDust3.w;\nfloat SwellFull = PSwell2.x;\nfloat TimeFreeze = PSwell2.y;\nfloat MorphAmt = PMov.x;\nfloat MorphSpeed = PMov.y;\nfloat TimeOfs = PMov.z;\nfloat ReliefScale = PMov.w;\nfloat Tt = View.GameTime * (1.0 - PSwell2.y) + PMov.z;\nfloat kc = floor(C3.x + 0.5);\nfloat L = floor(kc / 4.0);\nfloat k = kc - 4.0 * L;\nfloat cx = step(0.5, k) * step(k, 2.5);\nfloat cy = step(1.5, k);\nfloat3 P0 = LP - float3(0.0, (2.0 * cx - 1.0) * 0.2, (2.0 * cy - 1.0) * 0.2);\nfloat sa = C3.y, sb = C4.x, sc = C4.y, sz = C5.x, ph = C5.y;\nfloat2 wd;\nsincos(PDust3.x * 0.0174533, wd.y, wd.x);\nfloat wsp = PDust2.y;\nfloat amt = (L < 0.5) ? PDust1.x : ((L < 1.5) ? PDust1.y : ((L < 2.5) ? PDust1.z : PDust1.w));\nfloat Hb = (L < 0.5) ? 500.0 : ((L < 1.5) ? 2000.0 : 230.0);\nfloat vrel = (L < 0.5) ? 1.0 : ((L < 1.5) ? 1.3 : 0.25);\nfloat n0 = (L < 0.5) ? 100.0 : ((L < 1.5) ? 250.0 : 80.0);\nfloat n1 = (L < 0.5) ? 140.0 : ((L < 1.5) ? 350.0 : 100.0);\nfloat f0 = (L < 0.5) ? 450.0 : ((L < 1.5) ? 1700.0 : 180.0);\nfloat f1 = (L < 0.5) ? 560.0 : ((L < 1.5) ? 2000.0 : 210.0);\nfloat s0 = (L < 0.5) ? (0.1 + 0.2 * sz) : ((L < 1.5) ? (1.0 + 1.0 * sz) : (1.6 + 1.4 * sz));\nfloat3 P;\nfloat al;\nfloat hw, hh;\nfloat3 rt, up;\nfloat lt = 0.0;\nfloat3 Ls = normalize(LightDir);\n[branch]\nif (L < 2.5)\n{\n    float2 q = P0.xy + wd * (wsp * vrel * (0.7 + 0.6 * sb)) * Tt;\n    float2 mq = float2(sin(6.2831853 * (Tt / (23.0 + 17.0 * sa) + ph)), sin(6.2831853 * (Tt / (31.0 + 13.0 * sb) + sc)));\n    q += mq * (6.0 + 0.02 * Hb);\n    q = q - 2.0 * Hb * floor((q + Hb) / (2.0 * Hb));\n    float zz = P0.z + 15.0 * sin(6.2831853 * (Tt / (29.0 + 17.0 * sc) + sa));\n    P = float3(q, zz);\n    float edge = min(Hb - abs(q.x), Hb - abs(q.y));\n    float3 D = P - CamL;\n    float dist = max(length(D), 1.0);\n    float3 Dn = D / dist;\n    float mu = dot(Dn, Ls);\n    float g = 0.72;\n    float hg = pow((1.0 - g) * (1.0 - g) / max(1.0 + g * g - 2.0 * g * mu, 1.0e-4), 1.5);\n    float lit = 0.6 + 0.3 * PDust2.z * min(hg, 2.5);\n    al = amt * lit * smoothstep(n0, n1, dist) * (1.0 - smoothstep(f0, f1, dist)) * saturate(edge / (0.12 * Hb));\n    al *= (0.6 + 0.4 * sin(6.2831853 * (Tt / (13.0 + 9.0 * sb) + sc)));\n    float sph = s0 * PDust2.x * 0.5;\n    float th = sph / dist;\n    float thmin = ((L < 0.5) ? 2.0 : 3.0) / ((PDust3.z > 1.0) ? PDust3.z : 1400.0);\n    al *= sqrt(saturate(th / thmin));\n    hw = max(th, thmin) * dist;\n    hh = hw;\n    float3 fw = normalize(CamL - P + float3(1.0e-4, 0.0, 0.0));\n    rt = normalize(cross(float3(0.0, 0.0, 1.0), fw) + float3(0.0, 1.0e-4, 0.0));\n    up = cross(fw, rt);\n    lt = saturate(hg * 0.5);\n}\nelse\n{\n    P = P0;\n    al = 0.0;\n    hw = 0.0;\n    hh = 0.0;\n    rt = float3(0.0, 1.0, 0.0);\n    up = float3(0.0, 0.0, 1.0);\n}\nal = min(al, 0.6) * step(0.0005, al);\nfloat2 c = float2(cx, cy) * 2.0 - 1.0;\nfloat3 dst = P + (rt * c.x * hw + up * c.y * hh) * step(0.0005, al);\nDustV = float4(c.x, c.y, al, L + 0.49 * lt);\nfloat3 offs = dst - LP;\nif (!(dot(offs, offs) < 1.0e10)) { offs = float3(0.0, 0.0, 0.0); }\nreturn offs;",
+  "outputType": "CMOT_Float3",
+  "inputs": [
+   [
+    "LP",
+    "v:LocalPos"
+   ],
+   [
+    "C3",
+    "v:TC3"
+   ],
+   [
+    "C4",
+    "v:TC4"
+   ],
+   [
+    "C5",
+    "v:TC5"
+   ],
+   [
+    "CamL",
+    "v:CamL"
+   ],
+   [
+    "LightDir",
+    "c:LightDir"
+   ],
+   [
+    "PDust1",
+    "p:PDust1"
+   ],
+   [
+    "PDust2",
+    "p:PDust2"
+   ],
+   [
+    "PDust3",
+    "p:PDust3"
+   ],
+   [
+    "PSwell2",
+    "p:PSwell2"
+   ],
+   [
+    "PMov",
+    "p:PMov"
+   ]
+  ],
+  "slots": 142
+ },
+ "PolvoPS": {
+  "code": "// PolvoPS (Entorno Elegante; fuente tools/entorno_elegante/hlsl, preludio de build_codes.py)\nfloat WindDirDeg = PDust3.x;\nfloat DustTint = PDust3.y;\nfloat PxPerRad = PDust3.z;\nfloat DustContrast = PDust3.w;\nfloat2 c = DustV.xy;\nfloat Ly = floor(DustV.w + 0.001);\nfloat lit = saturate((DustV.w - Ly) * 2.04);\nfloat r2 = saturate(dot(c, c));\nfloat m = (1.0 - r2) * (1.0 - r2);\nif (Ly > 1.5) { m = (1.0 - r2) * (1.0 - 0.6 * r2); m *= m; }\nfloat a = saturate(m * DustV.z);\nfloat k = smoothstep(0.04, 0.5, lit);\nfloat3 base = lerp(ColSheen, SkyGlow, saturate(0.6 * PDust3.y + 0.4 * k));\nAlpha = a;\nreturn base * (1.0 + PDust3.w * (0.5 + 0.7 * k)) * a;",
+  "outputType": "CMOT_Float3",
+  "inputs": [
+   [
+    "DustV",
+    "v:DV"
+   ],
+   [
+    "ColSheen",
+    "c:ColSheen"
+   ],
+   [
+    "SkyGlow",
+    "c:SkyGlow"
+   ],
+   [
+    "PDust3",
+    "p:PDust3"
+   ]
+  ],
+  "slots": 28
+ },
+ "ElegNrm": {
+  "code": "// ElegNrm (Entorno Elegante; fuente tools/entorno_elegante/hlsl, preludio de build_codes.py)\n\nreturn float3(NUV.x, NUV.y, sqrt(saturate(1.0 - dot(NUV, NUV))));",
+  "outputType": "CMOT_Float3",
+  "inputs": [
+   [
+    "NUV",
+    "v:TC5"
+   ]
+  ],
+  "slots": 7
+ },
+ "ElegSkyPS": {
+  "code": "// ElegSkyPS (Entorno Elegante; fuente tools/entorno_elegante/hlsl, preludio de build_codes.py)\nfloat SkyGradTop = PCielo.x;\nfloat GlowPow = PCielo.y;\nfloat GlowHeight = PCielo.z;\nfloat GlowAmt = PCielo.w;\nfloat Exposure = PSalidaC.x;\nfloat DitherAmt = PSalidaC.y;\nfloat PerfMode = PSalidaC.z;\nfloat3 p3 = frac(float3(Parameters.SvPosition.xyx) * 0.1031);\np3 += dot(p3, p3.yzx + 33.33);\nfloat dith = DitherAmt * (frac((p3.x + p3.y) * p3.z) - 0.5) / 255.0;\nif (floor(PerfMode + 0.5) >= 2.0) { return SkyHorizon * Exposure + dith; }\nfloat3 dv = -normalize(CamV);\nfloat t = saturate(dv.z / max(SkyGradTop, 0.01));\nfloat3 sky = lerp(SkyHorizon, SkyZenith, t * t * (3.0 - 2.0 * t));\nfloat2 hz = dv.xy * rsqrt(max(dot(dv.xy, dv.xy), 1e-8));\nfloat2 gh = GlowDir.xy * rsqrt(max(dot(GlowDir.xy, GlowDir.xy), 1e-8));\nfloat gaz = pow(saturate(0.5 + 0.5 * dot(hz, gh)), max(GlowPow, 0.1));\nfloat ge = saturate(abs(dv.z - GlowDir.z) / max(GlowHeight, 0.001));\nsky = lerp(sky, SkyGlow, saturate(GlowAmt * gaz * (1.0 - ge * ge * (3.0 - 2.0 * ge))));\nreturn sky * Exposure + dith;",
+  "outputType": "CMOT_Float3",
+  "inputs": [
+   [
+    "CamV",
+    "v:CamV"
+   ],
+   [
+    "SkyZenith",
+    "c:SkyZenith"
+   ],
+   [
+    "SkyHorizon",
+    "c:SkyHorizon"
+   ],
+   [
+    "SkyGlow",
+    "c:SkyGlow"
+   ],
+   [
+    "GlowDir",
+    "c:GlowDir"
+   ],
+   [
+    "PCielo",
+    "p:PCielo"
+   ],
+   [
+    "PSalidaC",
+    "p:PSalidaC"
+   ]
+  ],
+  "slots": 52
+ },
+ "_packs": {
+  "PLuz": {
+   "names": [
+    "Wrap",
+    "TermSoft",
+    "ShadowAmt",
+    "OccAmt"
+   ],
+   "values": [
+    0.35,
+    1.0,
+    0.85,
+    0.7
+   ]
+  },
+  "PSombra": {
+   "names": [
+    "TuckAmt",
+    "DeepAmt",
+    "RimAmt",
+    "CreaseAmt"
+   ],
+   "values": [
+    0.85,
+    0.9,
+    0.55,
+    0.0
+   ]
+  },
+  "PBrillo": {
+   "names": [
+    "Sheen",
+    "SheenW",
+    "SheenBack",
+    "ToneAmt"
+   ],
+   "values": [
+    0.1,
+    0.3,
+    0.35,
+    0.04
+   ]
+  },
+  "PGrano": {
+   "names": [
+    "GrainTile",
+    "GrainAmt",
+    "GrainFar",
+    "GrainMidRatio"
+   ],
+   "values": [
+    250.0,
+    0.0,
+    1800.0,
+    0.117
+   ]
+  },
+  "PGrano2": {
+   "names": [
+    "GrainMidAmt",
+    "StrataN",
+    "StrataAmt",
+    "AerialAmt"
+   ],
+   "values": [
+    0.0,
+    3.0,
+    0.0,
+    0.0
+   ]
+  },
+  "PSalida": {
+   "names": [
+    "AerialDist",
+    "Exposure",
+    "DitherAmt",
+    "PerfMode"
+   ],
+   "values": [
+    60000.0,
+    1.0,
+    1.5,
+    0.0
+   ]
+  },
+  "PMov": {
+   "names": [
+    "MorphAmt",
+    "MorphSpeed",
+    "TimeOfs",
+    "ReliefScale"
+   ],
+   "values": [
+    0.0,
+    1.5,
+    0.0,
+    1.0
+   ]
+  },
+  "PSwell": {
+   "names": [
+    "SwellSlope",
+    "SwellScale",
+    "SwellSpeed",
+    "SwellNear"
+   ],
+   "values": [
+    0.0,
+    1.0,
+    1.0,
+    150.0
+   ]
+  },
+  "PSwell2": {
+   "names": [
+    "SwellFull",
+    "TimeFreeze",
+    "Pad2",
+    "Pad3"
+   ],
+   "values": [
+    800.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "PCapas": {
+   "names": [
+    "DepthAmt",
+    "DepthStart",
+    "DepthEnd",
+    "DepthLift"
+   ],
+   "values": [
+    0.55,
+    2.5,
+    8.5,
+    0.45
+   ]
+  },
+  "PPose": {
+   "names": [
+    "PoseBlendSpeed",
+    "PoseMix",
+    "TravelAmt",
+    "TravelSpeed"
+   ],
+   "values": [
+    1.0,
+    -1.0,
+    0.12,
+    1.0
+   ]
+  },
+  "PRipple": {
+   "names": [
+    "RippleAmt",
+    "RippleFar",
+    "RipWx",
+    "RipWy"
+   ],
+   "values": [
+    0.03,
+    4000.0,
+    0.001024,
+    0.000717
+   ]
+  },
+  "PContacto": {
+   "names": [
+    "ContactAmt",
+    "LayerSep",
+    "Pad4",
+    "Pad5"
+   ],
+   "values": [
+    0.06,
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "PDust1": {
+   "names": [
+    "DustAmtFine",
+    "DustAmtMid",
+    "DustAmtBokeh",
+    "SpindriftAmt"
+   ],
+   "values": [
+    0.8,
+    0.4,
+    0.06,
+    0.35
+   ]
+  },
+  "PDust2": {
+   "names": [
+    "DustSize",
+    "WindSpeed",
+    "SunGlintAmt",
+    "GustRate"
+   ],
+   "values": [
+    1.0,
+    40.0,
+    1.0,
+    1.0
+   ]
+  },
+  "PDust3": {
+   "names": [
+    "WindDirDeg",
+    "DustTint",
+    "PxPerRad",
+    "DustContrast"
+   ],
+   "values": [
+    0.0,
+    0.5,
+    0.0,
+    0.6
+   ]
+  },
+  "PCielo": {
+   "names": [
+    "SkyGradTop",
+    "GlowPow",
+    "GlowHeight",
+    "GlowAmt"
+   ],
+   "values": [
+    0.75,
+    3.0,
+    0.5,
+    0.8
+   ]
+  },
+  "PSalidaC": {
+   "names": [
+    "Exposure",
+    "DitherAmt",
+    "PerfMode",
+    "Pad1"
+   ],
+   "values": [
+    1.0,
+    1.5,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

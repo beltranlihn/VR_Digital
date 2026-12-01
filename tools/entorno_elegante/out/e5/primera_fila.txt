@@ -1,0 +1,11 @@
+E5A fila 1: R min 29.8 max 55.2 media 42.7 m | 4 lomas sueltas (G>0,5) en 39% del azimut, pasos en 61% | cima max 5.8 m (5.6 grados)
+   lomas: az -109..-73: R 30-31 m, cima 3.1 m | az -33..-11: R 43-52 m, cima 3.4 m | az 32..76: R 43-53 m, cima 5.8 m | az 126..163: R 44-48 m, cima 3.9 m
+   capas: fila 2 R 40-87 · 3: 61-142 · 4: 108-205 · 5: 203-311 · 6: 282-457 · 8: 595-890 · 10: 1368-1730 · horizonte 3000 m, alto 375-428 m
+E5B fila 1: R min 29.6 max 58.5 media 42.8 m | 3 lomas sueltas (G>0,5) en 33% del azimut, pasos en 67% | cima max 6.2 m (6.4 grados)
+   lomas: az -64..-23: R 40-50 m, cima 6.2 m | az 44..83: R 43-46 m, cima 4.5 m | az 152..-170: R 30-35 m, cima 3.8 m
+   capas: fila 2 R 41-84 · 3: 68-116 · 4: 112-173 · 5: 184-279 · 6: 265-424 · 8: 685-845 · 10: 1478-1635 · horizonte 3000 m, alto 375-428 m
+E5C fila 1: R min 30.3 max 52.9 media 42.6 m | 4 lomas sueltas (G>0,5) en 38% del azimut, pasos en 62% | cima max 3.9 m (4.1 grados)
+   lomas: az -161..-126: R 43-46 m, cima 3.5 m | az -69..-51: R 48-49 m, cima 2.0 m | az -22..23: R 32-43 m, cima 3.9 m | az 90..128: R 37-49 m, cima 2.7 m
+   capas: fila 2 R 48-76 · 3: 80-105 · 4: 124-159 · 5: 200-289 · 6: 321-412 · 8: 696-852 · 10: 1507-1611 · horizonte 3000 m, alto 375-428 m
+A->B fila 1: |dR| media 11.6 max 28.5 m | |dElev| media 2.0 max 4.4 grados | loma<->paso en 25% del azimut
+A->C fila 1: |dR| media 10.0 max 22.2 m | |dElev| media 2.4 max 5.1 grados | loma<->paso en 53% del azimut

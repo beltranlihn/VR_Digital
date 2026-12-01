@@ -257,7 +257,7 @@ pico; el pad de 7:12 pesa 79 MB en wav y 43 MB el asset). Todo se reproduce a vo
   Verificado en `-game`: la pantalla da 0 avisos y el visor 0 errores. Valores iguales que antes: visor = dirección al título;
   pantalla = (FlipX, 0, 0).
 - **Limpieza de huérfanos (11-14):** `BP_ICTutor_IC.MantleSet` (6 nodos) y `BP_ICWallHUD_IC.DrawCells` (6), con el DSL idéntico.
-- **Versión del evento archivada (11-14):** `Projects/Packagings/Inner Canvas v1.0/` (fuera del repo), con `APK PICO/` (02:28 +
+- **Versión del evento archivada (11-14):** `Packagings/Inner Canvas v1.0/` (ignorada por git), con `APK PICO/` (02:28 +
   `visores_ic.json`), `APK Quest/` (variante `innercanvasquest`, 11-13 16:33), `Windows Pantalla/` (build 10:37, la que estaba en el
   escritorio) y un `LEEME.txt`. Ya no hay copia en el escritorio.
 - ⚠ `PH1`/`PH2` no son instance-editable: `set_properties` en la instancia falla; toman el −1 del CDO.

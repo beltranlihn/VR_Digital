@@ -1,0 +1,1 @@
+(fn V7HideOld () (Development|SetHiddeninGame (Class|BPAlmaSC|GetBody (Variables|0-Driver|GetDriver)) true true) (for a (Actor|GetAttachedActors (Variables|0-Driver|GetDriver)) (Rendering|SetActorHiddenInGame :self a :bNewHidden true)))

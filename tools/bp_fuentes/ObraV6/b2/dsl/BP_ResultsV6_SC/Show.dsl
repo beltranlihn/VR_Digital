@@ -1,0 +1,21 @@
+(fn Show ()
+  ;; PLAN T27 Show(): el panel a Dist frente al usuario (con el yaw del pawn, en StopCard) y Drop abajo; el marco y la cinta;
+  ;; el tinte; luz primero (AppearLuz); colision para el laser; las esferas de apuntar en el alma y el dibujo; la franja con
+  ;; la pista. Las ventanas quedan apagadas hasta Light(k).
+  (CallFunction|RVPlace)
+  (Rendering|Material|SetMaterial (Variables|Default|GetBase) 0 (Variables|Default|GetBodyMat))
+  (Rendering|Material|SetMaterial (Variables|Default|GetBase) 1 (Variables|Default|GetRingMat))
+  (Rendering|Material|SetVectorParameterValueonMaterials (Variables|Default|GetSheet) "Color" (Math|Conversions|ToVector(LinearColor) (Variables|C-Apuntar|GetTint)))
+  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetSheet) "Base" 0.16)
+  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetSheet) "Opacity" 0.45)
+  (bind _tSoulHit (Actor|GetAllActorswithTag (Variables|C-Apuntar|GetSoulTag)))
+  (if (> (Utilities|Array|Length _tSoulHit) 0)
+    (Transformation|SetWorldLocation (Variables|Default|GetSoulHit) (Transformation|GetActorLocation (Utilities|Array|Get(acopy) _tSoulHit 0))))
+  (bind _tSketchHit (Actor|GetAllActorswithTag (Variables|C-Apuntar|GetSketchTag)))
+  (if (> (Utilities|Array|Length _tSketchHit) 0)
+    (Transformation|SetWorldLocation (Variables|Default|GetSketchHit) (Transformation|GetActorLocation (Utilities|Array|Get(acopy) _tSketchHit 0))))
+  (Rendering|Material|SetTextureParameterValue (Variables|Z-Estado|GetStripMID) "Card" (Utilities|Array|Get(acopy) (Variables|Default|GetRTs) 12))
+  (Collision|SetActorEnableCollision self true)
+  (Class|BPCAppearLuzSC|Appear (Variables|Default|GetAppearLuz))
+  (Variables|Default|SetShown true)
+  (Development|PrintString "RESULTADOS V6: aparece el panel" :bPrintToScreen false))

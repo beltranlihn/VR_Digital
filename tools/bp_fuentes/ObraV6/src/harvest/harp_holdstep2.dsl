@@ -1,0 +1,11 @@
+(fn HoldStep2 (P0 P1 DT Right)
+  (bind _returnvalue 1)
+  (bind _heldr1 (Variables|Z-Estado|GetHeldR1))
+  (bind _heldl1 (Variables|Z-Estado|GetHeldL1))
+  (bind _returnvalue_1 (select Right _heldr1 _heldl1))
+  (bind _returnvalue_2 (- _returnvalue_1 _returnvalue))
+  (bind _returnvalue_3 (CallFunction|HoldIndex P1))
+  (if (!= _returnvalue_3 _returnvalue_2)
+    (CallFunction|HoldChange2 _returnvalue_2 _returnvalue_3 (/ (Math|Vector|VectorLength (Math|Vector|vector-vector P1 P0)) DT) Right (.z P1))
+    (else
+      (CallFunction|HoldSustain3 _returnvalue_3 Right (.z P1)))))

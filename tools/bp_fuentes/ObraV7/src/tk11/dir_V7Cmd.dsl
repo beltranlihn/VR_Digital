@@ -1,0 +1,6 @@
+(fn V7Cmd ()
+  (Variables|Default|SetV7Cmd true)
+  (bind _ov (Utilities|ParseParamValue (Utilities|GetCommandLine) "ObraShare="))
+  (if (not (Utilities|String|IsEmpty _ov))
+    (Variables|Debug|SetDebugShare (Utilities|String|StringToInteger _ov))
+    (Development|PrintString (Utilities|String|Append "OBRA V7: SHARE elegido = " _ov) :bPrintToScreen false)))

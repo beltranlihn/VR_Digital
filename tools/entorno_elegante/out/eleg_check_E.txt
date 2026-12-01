@@ -1,0 +1,11 @@
+malla: anillos 169 sectores 640 vertices 108161  (0.1 s)
+OK    1. orden de anillos: separación mínima 1.00 cm
+OK    2. silueta: crestas p99 0.025 px (máx 0.035) · faceta del horizonte p99 0.041 px (máx 0.063; corrimiento parejo p99 0.24 px) · giro máx 1.68°
+OK    3. asiento: pendiente 0.00° (r < 1,6 m) y 17.4° (r < 5 m)
+OK    4. pendiente máxima 57.7° (hasta la última cresta); detrás 57.7°
+OK    5. penumbra de Sun en lo VISIBLE (sin el filo de cada cresta): salto entre vecinos p99,5 0.26 (radial) / 0.03 (azimut); máx 0.32 / 0.08 (tope 0,4 = 2,5 celdas)
+OK    6. canales: Line fuera de crestas/grietas ±0.0000 · Dz en los valles 0.00e+00 cm
+OK    7. movimiento (MorphAmt 0,10, MorphSpeed 1): silueta máx 0.164°/s (con 1,5: 0.246°/s)
+OK    8. vértices 108161 (triángulos 215680)
+OK    9. continuidad en azimut (quiebres: pico aislado de la 2a diferencia > 8x su vecindad): Nx 0, Ny 0, Nz 0, Sun 0, Occ 0, Tuck 0, Line 0, Dz 0, Tone 0, H 0
+TODO OK

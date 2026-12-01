@@ -1,0 +1,7 @@
+(fn RVLabelsOff ()
+  (Rendering|SetVisibility (Variables|Default|GetLblEEG) false)
+  (Rendering|SetVisibility (Variables|Default|GetLblPulse) false)
+  (Rendering|SetVisibility (Variables|Default|GetLblBreath) false)
+  (Rendering|SetVisibility (Variables|Default|GetLblCalm) false)
+  (Rendering|SetVisibility (Variables|Default|GetBig) false)
+  (Rendering|SetVisibility (Variables|Default|GetNote) false))

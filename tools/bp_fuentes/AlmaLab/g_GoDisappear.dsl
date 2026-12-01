@@ -1,0 +1,1 @@
+(fn GoDisappear () (if (Variables|Z-Estado|GetPresent) (Variables|Z-Estado|SetTask 2) (Variables|Z-Estado|SetTaskT 0.0) (CallFunction|LabPlaySfx :Snd (Variables|6-Audio|GetSfxOut) :Vol (Variables|6-Audio|GetSfxOutVol))))

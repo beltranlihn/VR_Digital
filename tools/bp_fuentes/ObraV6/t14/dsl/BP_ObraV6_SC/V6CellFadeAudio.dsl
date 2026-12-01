@@ -1,0 +1,5 @@
+(fn V6CellFadeAudio ()
+  ;; al cerrar el velo: funde la musica de la celda (BP_DemoAmb_SC con tag v6_amb, FadeAll como el EndTick de la demo)
+  (for _a (Actor|GetAllActorsOfClasswithTag "/Game/SoulCharger/Demo/Blueprints/BP_DemoAmb_SC.BP_DemoAmb_SC_C" (Variables|A-Autor|GetAmbTag))
+    (Class|BPDemoAmbSC|FadeAll _a))
+  (Development|PrintString "V6: se funde la musica de la celda" :bPrintToScreen false))

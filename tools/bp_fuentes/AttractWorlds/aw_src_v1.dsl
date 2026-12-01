@@ -1,0 +1,319 @@
+;; BP_AttractWorld_SC (2026-11-16) - fuente de los grafos. (G X) (S X v) (AR X i) (WR X i v): ver gen_aw_dsl.py.
+;; Las TRES versiones de Attracting (revision con Fable, 11-16): un mundo que se construye tocando. El director ESCUCHA al
+;; instrumento (BP_Harp_SC, sin tocar sus grafos: LastPluck/Energy/Light), carga cada nota (Charge, saturante, + Flash), la
+;; muestra con un resorte (Shown), guarda cada nota en un bucle de LoopLen s cuantizado a 1/Quant y el mundo la devuelve con
+;; una segunda BP_Harp_SC oculta y sin Tick (Voice, gotcha 635) EchoLives vueltas. Bordon de 3 capas con el progreso. Final sin
+;; boton: Progress 1 (o StageTime) -> el instrumento se va y el mundo toca solo tu melodia EndHold s -> bStageDone.
+;;   Mode 0 CORDILLERA: cada cuerda levanta la cumbre de su azimut (3 planos de montanas, M_AttractRidge_SC).
+;;   Mode 1 EL SOL: cada pad sostenido llena una banda de un sol que crece (M_AttractSun_SC).
+;;   Mode 2 LA ESPIRAL: cada golpe deja una perla en una helice que gira y vuelve a tocarla.
+;; Ojo: una rama que termina en Utilities|IsValid NO vuelve al flujo (gotcha 645): los IsValid van al final de su funcion.
+
+;;@ EventGraph
+(event EventBeginPlay
+  (CallFunction|AwBoot))
+(event EventTick (DeltaSeconds)
+  (CallFunction|AwStep :Dt (Math|Float|Min(Float) DeltaSeconds 0.05)))
+
+;;@ AwBoot
+;; Estado por voz y por nota guardada; los componentes del modo; la voz del eco sin Tick (tickea despues del director y se
+;; apaga en cada cuadro en AwSense).
+(fn AwBoot ()
+  (for i (range (G Voices))
+    (Utilities|Array|Add (G Seen) 0.0)
+    (Utilities|Array|Add (G Charge) 0.0)
+    (Utilities|Array|Add (G Shown) 0.0)
+    (Utilities|Array|Add (G ShownV) 0.0)
+    (Utilities|Array|Add (G Flash) 0.0))
+  (for e (range (G MaxEvents))
+    (Utilities|Array|Add (G EvV) 0)
+    (Utilities|Array|Add (G EvLives) 0)
+    (Utilities|Array|Add (G EvPh) 0.0)
+    (Utilities|Array|Add (G EvBorn) -99.0)
+    (Utilities|Array|Add (G EvVel) 0.0)
+    (Utilities|Array|Add (G EvLast) -99.0))
+  (S EvNext 0)
+  (S EvCount 0)
+  (S Phase 0)
+  (S Clock 0.0)
+  (S LoopP 0.0)
+  (S NextDebug 3.0)
+  (CallFunction|AwBootComps)
+  (Utilities|IsValid (G Voice)
+    (:"Is Valid"
+      (Actor|Tick|AddTickPrerequisiteActor :self (G Voice) :PrerequisiteActor self)
+      (Actor|Tick|SetActorTickEnabled :self (G Voice) :bEnabled false))))
+
+;;@ AwBootComps
+;; Cordillera: 3 capas (LayerR0/Rpk/R1 x,y,z = capa 0,1,2; altura LayerH, niebla LayerFog, corrimiento LayerShift) de la malla
+;; polar de Heart en el piso, bajo los ojos. El sol: una esfera opaca de SunScale. La espiral: MaxEvents perlas ocultas
+;; (M_MindMote_SC en ambar) y el eje. Al final, con el arpa: el azimut de la primera y la ultima cuerda (Az0, Az1).
+(fn AwBootComps ()
+  (bind fl (Math|Vector|MakeVector :X (.x (G EyePos)) :Y (.y (G EyePos)) :Z (- (.z (G EyePos)) 120.0)))
+  (if (== (G Mode) 0)
+    (for L (range 3)
+      (bind c (AddComponent|Common|AddStaticMeshComponent :bManualAttachment false :RelativeTransform (Math|Transform|MakeTransform :Location (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 0.0))))
+      (Transformation|SetMobility c "Movable")
+      (Transformation|SetAbsolute c true true true)
+      (Components|StaticMesh|SetStaticMesh c (G RidgeMesh))
+      (Rendering|Material|SetMaterial c 0 (G RidgeMat))
+      (Collision|SetCollisionEnabled c "NoCollision")
+      (Rendering|SetCastShadow c false)
+      (Transformation|SetWorldLocation c fl)
+      (bind rpk (select (== L 0) (.x (G LayerRpk)) (select (== L 1) (.y (G LayerRpk)) (.z (G LayerRpk)))))
+      (Rendering|Material|SetScalarParameterValueonMaterials c "R0" (select (== L 0) (.x (G LayerR0)) (select (== L 1) (.y (G LayerR0)) (.z (G LayerR0)))))
+      (Rendering|Material|SetScalarParameterValueonMaterials c "Rpk" rpk)
+      (Rendering|Material|SetScalarParameterValueonMaterials c "R1" (select (== L 0) (.x (G LayerR1)) (select (== L 1) (.y (G LayerR1)) (.z (G LayerR1)))))
+      (Rendering|Material|SetScalarParameterValueonMaterials c "Hmax" (* (* rpk (Math|Trig|Tan(Degrees) (G PeakDeg))) (select (== L 0) (.x (G LayerH)) (select (== L 1) (.y (G LayerH)) (.z (G LayerH))))))
+      (Rendering|Material|SetScalarParameterValueonMaterials c "FogMax" (select (== L 0) (.x (G LayerFog)) (select (== L 1) (.y (G LayerFog)) (.z (G LayerFog)))))
+      (Rendering|Material|SetScalarParameterValueonMaterials c "AzShift" (select (== L 0) (.x (G LayerShift)) (select (== L 1) (.y (G LayerShift)) (.z (G LayerShift)))))
+      (Rendering|Material|SetScalarParameterValueonMaterials c "AzSpan" (G AzSpan))
+      (Rendering|Material|SetScalarParameterValueonMaterials c "PeakW" (G PeakW))
+      (Rendering|Material|SetScalarParameterValueonMaterials c "Nv" (Math|Conversions|ToFloat(Integer) (G Voices)))
+      (Utilities|Array|Add (G RidgeComps) c))
+    (elif (== (G Mode) 1)
+      (bind s (AddComponent|Common|AddStaticMeshComponent :bManualAttachment false :RelativeTransform (Math|Transform|MakeTransform :Location (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 0.0))))
+      (Transformation|SetMobility s "Movable")
+      (Transformation|SetAbsolute s true true true)
+      (Components|StaticMesh|SetStaticMesh s (G SunMesh))
+      (Rendering|Material|SetMaterial s 0 (G SunMat))
+      (Collision|SetCollisionEnabled s "NoCollision")
+      (Rendering|SetCastShadow s false)
+      (Transformation|SetWorldLocation s (G EyePos))
+      (Transformation|SetWorldScale3D s (* (Math|Vector|MakeVector :X 1.0 :Y 1.0 :Z 1.0) (G SunScale)))
+      (Rendering|Material|SetScalarParameterValueonMaterials s "SunElev" (G SunElev))
+      (S SunComp s)
+      (else
+        (for e (range (G MaxEvents))
+          (bind p (AddComponent|Common|AddStaticMeshComponent :bManualAttachment false :RelativeTransform (Math|Transform|MakeTransform :Location (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 0.0))))
+          (Transformation|SetMobility p "Movable")
+          (Transformation|SetAbsolute p true true true)
+          (Components|StaticMesh|SetStaticMesh p (G PearlMesh))
+          (Rendering|Material|SetMaterial p 0 (G PearlMat))
+          (Collision|SetCollisionEnabled p "NoCollision")
+          (Rendering|SetCastShadow p false)
+          (bind sd (Math|Float|Fraction (* 0.618034 (Math|Conversions|ToFloat(Integer) e))))
+          (Rendering|Material|SetScalarParameterValueonMaterials p "Seed" sd)
+          (Rendering|Material|SetScalarParameterValueonMaterials p "Wob" 0.25)
+          (Rendering|Material|SetVectorParameterValueonMaterials p "Body" (Math|Conversions|ToVector(LinearColor) (Math|Color|Lerp(LinearColor) (G PearlCol) (G PearlColB) sd)))
+          (Rendering|Material|SetVectorParameterValueonMaterials p "Rim" (Math|Conversions|ToVector(LinearColor) (G PearlRim)))
+          (Rendering|Material|SetVectorParameterValueonMaterials p "Glow" (Math|Conversions|ToVector(LinearColor) (G PearlGlow)))
+          (Rendering|SetVisibility p false false)
+          (Utilities|Array|Add (G EvComp) p))
+        (bind a (AddComponent|Common|AddStaticMeshComponent :bManualAttachment false :RelativeTransform (Math|Transform|MakeTransform :Location (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 0.0))))
+        (Transformation|SetMobility a "Movable")
+        (Transformation|SetAbsolute a true true true)
+        (Components|StaticMesh|SetStaticMesh a (G AxisMesh))
+        (Rendering|Material|SetMaterial a 0 (G PearlMat))
+        (Collision|SetCollisionEnabled a "NoCollision")
+        (Rendering|SetCastShadow a false)
+        (Rendering|Material|SetVectorParameterValueonMaterials a "Body" (Math|Conversions|ToVector(LinearColor) (G PearlGlow)))
+        (Rendering|Material|SetVectorParameterValueonMaterials a "Rim" (Math|Conversions|ToVector(LinearColor) (G PearlCol)))
+        (Rendering|Material|SetScalarParameterValueonMaterials a "Wob" 0.0)
+        (Rendering|Material|SetScalarParameterValueonMaterials a "Lit" 0.3)
+        (S AxisComp a))))
+  (Utilities|IsValid (G Harp)
+    (:"Is Valid"
+      (bind st (Class|BPHarpSC|GetStrings (G Harp)))
+      (bind p0 (Transformation|GetWorldLocation (Utilities|Array|Get(acopy) st 0)))
+      (bind p1 (Transformation|GetWorldLocation (Utilities|Array|Get(acopy) st (- (G Voices) 1))))
+      (bind a0 (* (G AzGain) (Math|Trig|Atan2(Degrees) (- (.y p0) (.y (G EyePos))) (- (.x p0) (.x (G EyePos))))))
+      (bind a1 (* (G AzGain) (Math|Trig|Atan2(Degrees) (- (.y p1) (.y (G EyePos))) (- (.x p1) (.x (G EyePos))))))
+      (S Az0 (select (G FlipAz) a1 a0))
+      (S Az1 (select (G FlipAz) a0 a1))
+      (for L (range (Utilities|Array|Length (G RidgeComps)))
+        (Rendering|Material|SetScalarParameterValueonMaterials (AR RidgeComps L) "Az0" (G Az0))
+        (Rendering|Material|SetScalarParameterValueonMaterials (AR RidgeComps L) "Az1" (G Az1))))))
+
+;;@ AwStep
+;; Un cuadro: fases -> escuchar el instrumento -> notas de prueba -> eco -> carga -> el mundo del modo -> bordon.
+(fn AwStep (Dt)
+  (S Clock (+ (G Clock) Dt))
+  (S PhaseT (+ (G PhaseT) Dt))
+  (CallFunction|AwPhase)
+  (CallFunction|AwDebug)
+  (CallFunction|AwEcho :Dt Dt)
+  (CallFunction|AwShow :Dt Dt)
+  (if (== (G Mode) 0)
+    (CallFunction|AwRidge)
+    (elif (== (G Mode) 1)
+      (CallFunction|AwSun)
+      (else
+        (CallFunction|AwSpiral))))
+  (CallFunction|AwDrone)
+  (CallFunction|AwSense))
+
+;;@ AwPhase
+;; 0 espera StartDelay -> 1 se toca (nace el bordon) -> Progress 1 o StageTime: 2 la coda (el instrumento se va; el mundo
+;; repite todo) -> EndHold: 3 bStageDone.
+(fn AwPhase ()
+  (if (and (== (G Phase) 0) (>= (G Clock) (G StartDelay)))
+    (S Phase 1)
+    (S PhaseT 0.0)
+    (Utilities|Array|Add (G Drones) (Audio|SpawnSound2D :Sound (G DroneA) :VolumeMultiplier (G DroneVol) :PitchMultiplier 1.0 :bAutoDestroy false))
+    (elif (and (== (G Phase) 1) (or (>= (G PhaseT) (G StageTime)) (>= (G Progress) 1.0)))
+      (S Phase 2)
+      (S PhaseT 0.0)
+      (Rendering|SetActorHiddenInGame :self (G Harp) :bNewHidden true)
+      (elif (and (== (G Phase) 2) (>= (G PhaseT) (G EndHold)))
+        (S Phase 3)
+        (S StageDone true)))))
+
+;;@ AwSense
+;; Una nota nueva por voz (LastPluck del instrumento > Seen) -> AwNote con su fuerza (Energy). Al final apaga el Tick de la voz.
+(fn AwSense ()
+  (for i (range (G Voices))
+    (bind lp (Utilities|Array|Get(acopy) (Class|BPHarpSC|GetLastPluck (G Harp)) i))
+    (if (> lp (+ (AR Seen i) 0.0001))
+      (WR Seen i lp)
+      (CallFunction|AwNote :I i :Vel (Math|Float|Max(Float) (Utilities|Array|Get(acopy) (Class|BPHarpSC|GetEnergy (G Harp)) i) 0.35))))
+  (Utilities|IsValid (G Voice)
+    (:"Is Valid"
+      (Actor|Tick|SetActorTickEnabled :self (G Voice) :bEnabled false))))
+
+;;@ AwNote
+;; La nota I con fuerza Vel: carga saturante (Gain), destello; si todavia se toca, se guarda en el bucle (fase cuantizada).
+(fn AwNote (I Vel)
+  (bind v (Math|Float|Clamp(Float) Vel :Min 0.25 :Max 1.0))
+  (bind c (AR Charge I))
+  (WR Charge I (+ c (* (* (G Gain) v) (- 1.0 c))))
+  (WR Flash I (Math|Float|Max(Float) (AR Flash I) v))
+  (if (< (G Phase) 2)
+    (bind e (G EvNext))
+    (WR EvV e I)
+    (WR EvPh e (Math|Float|Fraction (/ (Math|Conversions|ToFloat(Integer) (Math|Float|Round (* (Math|Float|Fraction (/ (G Clock) (G LoopLen))) (G Quant)))) (G Quant))))
+    (WR EvBorn e (G Clock))
+    (WR EvLives e (G EchoLives))
+    (WR EvVel e v)
+    (WR EvLast e (G Clock))
+    (S EvNext (select (>= (+ (G EvNext) 1) (G MaxEvents)) 0 (+ (G EvNext) 1)))
+    (S EvCount (Math|Integer|Min(Integer) (+ (G EvCount) 1) (G MaxEvents)))))
+
+;;@ AwEcho
+;; El bucle: cuando la fase del bucle cruza la de una nota guardada (con vidas, o en la coda), el mundo la toca (AwHit).
+(fn AwEcho (Dt)
+  (bind p (Math|Float|Fraction (/ (G Clock) (G LoopLen))))
+  (bind pp (G LoopP))
+  (for e (range (G EvCount))
+    (bind ph (AR EvPh e))
+    (if (and (and (> (AR EvBorn e) -1.0) (> (- (G Clock) (AR EvBorn e)) (* 0.5 (G LoopLen)))) (or (> (AR EvLives e) 0) (== (G Phase) 2)))
+      (if (select (<= pp p) (and (> ph pp) (<= ph p)) (or (> ph pp) (<= ph p)))
+        (CallFunction|AwHit :E e))))
+  (S LoopP p))
+
+;;@ AwHit
+;; El mundo toca la nota guardada E con la voz oculta (mas suave), destella su voz y le quita una vida.
+(fn AwHit (E)
+  (bind v (AR EvV E))
+  (Class|BPHarpSC|Pluck :self (G Voice) :I v :Speed (* (G EchoSpeed) (+ 0.4 (* 0.6 (AR EvVel E)))) :Right false)
+  (WR Flash v (Math|Float|Max(Float) (AR Flash v) (* (G EchoFlash) (AR EvVel E))))
+  (WR EvLast E (G Clock))
+  (if (< (G Phase) 2)
+    (WR EvLives E (- (AR EvLives E) 1))))
+
+;;@ AwShow
+;; Por voz: sostener (El sol: Light del instrumento) carga con HoldGain; Drift lleva despacio hacia un piso autoral; Shown sigue
+;; a Charge con un resorte criticamente amortiguado (SpringW); Flash decae en FlashDecay s. Progress = suma / (voces x FillFrac).
+(fn AwShow (Dt)
+  (S Tmp 0.0)
+  (bind w (G SpringW))
+  (for i (range (G Voices))
+    (bind c (AR Charge i))
+    (bind hl (select (== (G Mode) 1) (Utilities|Array|Get(acopy) (Class|BPHarpSC|GetLight (G Harp)) i) 0.0))
+    (bind tg (* (G FloorCharge) (+ 0.6 (* 0.8 (Math|Float|Fraction (* 0.618034 (Math|Conversions|ToFloat(Integer) i)))))))
+    (WR Charge i (Math|Float|Clamp(Float) (+ (+ c (* (* (* (G HoldGain) Dt) (Math|Float|Clamp(Float) hl)) (- 1.0 c))) (* (* Dt (G Drift)) (Math|Float|Max(Float) (- tg c) 0.0)))))
+    (WR ShownV i (+ (AR ShownV i) (* Dt (- (* (* w w) (- (AR Charge i) (AR Shown i))) (* (* 2.0 w) (AR ShownV i))))))
+    (WR Shown i (Math|Float|Clamp(Float) (+ (AR Shown i) (* Dt (AR ShownV i))) :Min 0.0 :Max 1.2))
+    (WR Flash i (* (AR Flash i) (Math|Float|Clamp(Float) (- 1.0 (/ Dt (Math|Float|Max(Float) (G FlashDecay) 0.05))))))
+    (S Tmp (+ (G Tmp) (AR Shown i))))
+  (S Progress (Math|Float|Clamp(Float) (/ (G Tmp) (* (Math|Conversions|ToFloat(Integer) (G Voices)) (Math|Float|Max(Float) (G FillFrac) 0.05))))))
+
+;;@ AwVal
+;; Lo que se muestra de la voz I (0 fuera de rango). En la Cordillera las octavas suman Sympathy (voz +- SymStep).
+(fn AwVal (I)
+  (bind n (G Voices))
+  (bind j (Math|Integer|Min(Integer) I (- n 1)))
+  (bind lo (Math|Integer|Max(Integer) (- j (G SymStep)) 0))
+  (bind hi (Math|Integer|Min(Integer) (+ j (G SymStep)) (- n 1)))
+  (bind sy (* (G Sympathy) (+ (* (AR Shown lo) (select (>= (- j (G SymStep)) 0) 1.0 0.0)) (* (AR Shown hi) (select (< (+ j (G SymStep)) n) 1.0 0.0)))))
+  (return (select (< I n) (+ (AR Shown j) (select (== (G Mode) 0) sy 0.0)) 0.0)))
+
+;;@ AwFl
+(fn AwFl (I)
+  (bind n (G Voices))
+  (return (select (< I n) (AR Flash (Math|Integer|Min(Integer) I (- n 1))) 0.0)))
+
+;;@ AwPush
+;; Empaqueta las 20 voces en Ch0..Ch4 (carga mostrada) y Fl0..Fl4 (destello) y el progreso, al material del componente C.
+(fn AwPush (C)
+  (Rendering|Material|SetColorParameterValueonMaterials C "Ch0" (Math|Color|MakeColor (CallFunction|AwVal :I 0) (CallFunction|AwVal :I 1) (CallFunction|AwVal :I 2) (CallFunction|AwVal :I 3)))
+  (Rendering|Material|SetColorParameterValueonMaterials C "Ch1" (Math|Color|MakeColor (CallFunction|AwVal :I 4) (CallFunction|AwVal :I 5) (CallFunction|AwVal :I 6) (CallFunction|AwVal :I 7)))
+  (Rendering|Material|SetColorParameterValueonMaterials C "Ch2" (Math|Color|MakeColor (CallFunction|AwVal :I 8) (CallFunction|AwVal :I 9) (CallFunction|AwVal :I 10) (CallFunction|AwVal :I 11)))
+  (Rendering|Material|SetColorParameterValueonMaterials C "Ch3" (Math|Color|MakeColor (CallFunction|AwVal :I 12) (CallFunction|AwVal :I 13) (CallFunction|AwVal :I 14) (CallFunction|AwVal :I 15)))
+  (Rendering|Material|SetColorParameterValueonMaterials C "Ch4" (Math|Color|MakeColor (CallFunction|AwVal :I 16) (CallFunction|AwVal :I 17) (CallFunction|AwVal :I 18) (CallFunction|AwVal :I 19)))
+  (Rendering|Material|SetColorParameterValueonMaterials C "Fl0" (Math|Color|MakeColor (CallFunction|AwFl :I 0) (CallFunction|AwFl :I 1) (CallFunction|AwFl :I 2) (CallFunction|AwFl :I 3)))
+  (Rendering|Material|SetColorParameterValueonMaterials C "Fl1" (Math|Color|MakeColor (CallFunction|AwFl :I 4) (CallFunction|AwFl :I 5) (CallFunction|AwFl :I 6) (CallFunction|AwFl :I 7)))
+  (Rendering|Material|SetColorParameterValueonMaterials C "Fl2" (Math|Color|MakeColor (CallFunction|AwFl :I 8) (CallFunction|AwFl :I 9) (CallFunction|AwFl :I 10) (CallFunction|AwFl :I 11)))
+  (Rendering|Material|SetColorParameterValueonMaterials C "Fl3" (Math|Color|MakeColor (CallFunction|AwFl :I 12) (CallFunction|AwFl :I 13) (CallFunction|AwFl :I 14) (CallFunction|AwFl :I 15)))
+  (Rendering|Material|SetColorParameterValueonMaterials C "Fl4" (Math|Color|MakeColor (CallFunction|AwFl :I 16) (CallFunction|AwFl :I 17) (CallFunction|AwFl :I 18) (CallFunction|AwFl :I 19)))
+  (Rendering|Material|SetScalarParameterValueonMaterials C "Prog" (G Progress)))
+
+;;@ AwRidge
+(fn AwRidge ()
+  (for L (range (Utilities|Array|Length (G RidgeComps)))
+    (CallFunction|AwPush :C (AR RidgeComps L))))
+
+;;@ AwSun
+;; El sol: las bandas (AwPush), su radio de SunMinDeg a SunMaxDeg con el progreso (ease-out) y, en la coda, el campo ambar.
+(fn AwSun ()
+  (bind s (G SunComp))
+  (CallFunction|AwPush :C s)
+  (bind pr (G Progress))
+  (Rendering|Material|SetScalarParameterValueonMaterials s "SunR" (Math|Float|Lerp (G SunMinDeg) (G SunMaxDeg) (* pr (- 2.0 pr))))
+  (Rendering|Material|SetScalarParameterValueonMaterials s "FieldAll" (select (>= (G Phase) 2) (* 0.85 (CallFunction|AwSS :A 0.0 :B (* 0.7 (G EndHold)) :X (G PhaseT))) 0.0)))
+
+;;@ AwSpiral
+;; La espiral: cada nota guardada es una perla en el angulo de su fase (gira con el bucle; la linea de lectura mira al usuario),
+;; sube RisePerLoop por vuelta, nace volando desde el instrumento (0,6 s), late cuando suena (EvLast) y brilla con su voz.
+;; El eje crece con la etapa.
+(fn AwSpiral ()
+  (bind cc (+ (G EyePos) (G SpiralOff)))
+  (bind p (Math|Float|Fraction (/ (G Clock) (G LoopLen))))
+  (bind hp (Transformation|GetActorLocation :self (G Harp)))
+  (for e (range (G EvCount))
+    (bind cm (AR EvComp e))
+    (bind ag (- (G Clock) (AR EvBorn e)))
+    (bind an (+ 3.1415927 (* 6.2831853 (- (AR EvPh e) p))))
+    (bind tp (+ cc (Math|Vector|MakeVector :X (* (G SpiralR) (Math|Trig|Cos(Radians) an)) :Y (* (G SpiralR) (Math|Trig|Sin(Radians) an)) :Z (+ (G SpiralZ0) (* (G RisePerLoop) (/ ag (G LoopLen)))))))
+    (bind fy (Math|Float|Clamp(Float) (/ ag 0.6)))
+    (bind fe (* (* fy fy) (- 3.0 (* 2.0 fy))))
+    (bind pu (Math|Float|Max(Float) (- 1.0 (* 2.5 (- (G Clock) (AR EvLast e)))) 0.0))
+    (Transformation|SetWorldLocation cm (+ (Math|Vector|Lerp(Vector) hp tp fe) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (* 25.0 (Math|Trig|Sin(Radians) (* 3.1415927 fy))))))
+    (Transformation|SetWorldScale3D cm (* (Math|Vector|MakeVector :X 1.0 :Y 1.0 :Z 1.0) (* (G PearlSize) (* (+ 0.55 (* 0.6 (AR EvVel e))) (+ 1.0 (* 0.45 pu))))))
+    (Rendering|Material|SetScalarParameterValueonMaterials cm "Lit" (+ 0.12 (* 0.9 pu)))
+    (Rendering|SetVisibility cm true false))
+  (bind h (+ 40.0 (* (G RisePerLoop) (/ (Math|Float|Max(Float) (G PhaseT) 0.0) (G LoopLen)))))
+  (Transformation|SetWorldLocation (G AxisComp) (+ cc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (+ (- (G SpiralZ0) 20.0) (* 0.5 h)))))
+  (Transformation|SetWorldScale3D (G AxisComp) (Math|Vector|MakeVector :X 0.012 :Y 0.012 :Z (/ h 100.0))))
+
+;;@ AwDrone
+;; El bordon: la capa A nace con la etapa (AwPhase); B entra con Progress 0,35 y C con 0,7. Cada loop trae su propio fundido de
+;; entrada (los .wav), asi no hace falta tocar el volumen de un AudioComponent (SetVolumeMultiplier se resuelve a otra clase).
+(fn AwDrone ()
+  (bind n (Utilities|Array|Length (G Drones)))
+  (if (and (== n 1) (>= (G Progress) 0.35))
+    (Utilities|Array|Add (G Drones) (Audio|SpawnSound2D :Sound (G DroneB) :VolumeMultiplier (G DroneVol) :PitchMultiplier 1.0 :bAutoDestroy false))
+    (elif (and (== n 2) (>= (G Progress) 0.7))
+      (Utilities|Array|Add (G Drones) (Audio|SpawnSound2D :Sound (G DroneC) :VolumeMultiplier (G DroneVol) :PitchMultiplier 1.0 :bAutoDestroy false)))))
+
+;;@ AwDebug
+;; Prueba sin visor (bDebugNotes): una nota al azar del instrumento cada DebugEvery s (+-50 %) mientras se toca.
+(fn AwDebug ()
+  (if (and (and (G DebugNotes) (== (G Phase) 1)) (>= (G Clock) (G NextDebug)))
+    (Class|BPHarpSC|Pluck :self (G Harp) :I (Math|Random|RandomIntegerinRange :Min 0 :Max (- (G Voices) 1)) :Speed (* (G DebugSpeed) (Math|Random|RandomFloatinRange :Min 0.4 :Max 1.0)) :Right true)
+    (S NextDebug (+ (G Clock) (* (G DebugEvery) (Math|Random|RandomFloatinRange :Min 0.5 :Max 1.5))))))
+
+;;@ AwSS
+(fn AwSS (A B X)
+  (bind t (Math|Float|Clamp(Float) (/ (- X A) (select (== B A) 0.001 (- B A)))))
+  (return (* (* t t) (- 3.0 (* 2.0 t)))))

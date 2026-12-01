@@ -1,0 +1,11 @@
+(fn V6F05 ()
+  ;; 5 Instrucciones: StageIntro; Alma al costado. Sale con bInstrReady del guion (tope Instr_Tope[K]).
+  (if (not (Variables|Z-Estado|GetFA))
+    (Variables|Z-Estado|SetFA true)
+    (Variables|Z-Estado|SetVerb 1)
+    (CallFunction|V6StageCall)
+    (CallFunction|V6AlmaAside))
+  (CallFunction|V6StageRead)
+  (if (or (Variables|Z-Estado|GetReady) (>= (Variables|Z-Estado|GetPT) (Utilities|Array|Get(acopy) (Variables|C-Partitura|GetInstrTope) (Variables|Z-Estado|GetK))))
+    (Variables|Z-Estado|SetFaseNext 6)
+    (CallFunction|V6GoFase)))

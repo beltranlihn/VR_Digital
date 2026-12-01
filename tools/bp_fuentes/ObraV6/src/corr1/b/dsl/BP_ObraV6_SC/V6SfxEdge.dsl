@@ -1,0 +1,7 @@
+(fn V6SfxEdge ()
+  (if (== (Variables|Z-Estado|GetFase) 2)
+    (Audio|PlaySound2D :Sound (Variables|A-Autor|GetSfxVeilClose) :VolumeMultiplier (Variables|A-Autor|GetSfxVol)))
+  (if (== (Variables|Z-Estado|GetFase) 3)
+    (Variables|Z-Estado|SetSfxTitle false))
+  (if (== (Variables|Z-Estado|GetFase) 4)
+    (Audio|PlaySound2D :Sound (Variables|A-Autor|GetSfxVeilOpen) :VolumeMultiplier (Variables|A-Autor|GetSfxVol))))

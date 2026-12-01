@@ -1,0 +1,1860 @@
+{
+ "bps": [
+  {
+   "name": "BP_StageStub_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageStub_V6_SC",
+   "create": true,
+   "vars": [
+    [
+     "StubWait",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "bRightUse",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bAutoSim",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bInstrReady",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bStageDone",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Step",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Clock",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "StagePrepare",
+     [
+      [
+       "bRight",
+       "bool",
+       true
+      ],
+      [
+       "bAuto",
+       "bool",
+       true
+      ]
+     ]
+    ],
+    [
+     "StageIntro",
+     []
+    ],
+    [
+     "StageBegin",
+     []
+    ],
+    [
+     "StageRequestEnd",
+     []
+    ],
+    [
+     "StageOutro",
+     []
+    ],
+    [
+     "StubTick",
+     [
+      [
+       "Dt",
+       "float",
+       true
+      ]
+     ]
+    ]
+   ],
+   "comps": [],
+   "cdo": {
+    "StubWait": 3.0
+   }
+  },
+  {
+   "name": "BP_ObraV6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_ObraV6_SC",
+   "create": true,
+   "vars": [
+    [
+     "VoWelcome",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "VoClose",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "VoInvite",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "VeilTop",
+     "LinearColor",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "VeilHor",
+     "LinearColor",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "StageColor",
+     "LinearColor",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "CavParam",
+     "name",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "RenderPct",
+     "float",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "CellPath",
+     "string",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "CellName",
+     "string",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "CellProbe",
+     "name",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "TitleMIs",
+     "obj:/Script/Engine.MaterialInterface",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "TpIn",
+     "name",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "TpSide",
+     "name",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "TpCharge",
+     "name",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "StartTag",
+     "name",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "AlmaTagA",
+     "name",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "AlmaTagB",
+     "name",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "AmbTag",
+     "name",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "IntroTag",
+     "name",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LeadTag",
+     "name",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LevelName",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "EyeRef",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "TitleDist",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "AlmaSclRate",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "AlmaVeloFrac",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LogoStagger",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "PrewarmMats",
+     "obj:/Script/Engine.MaterialInterface",
+     "A-Autor",
+     true,
+     true
+    ],
+    [
+     "PrewarmMesh",
+     "obj:/Script/Engine.StaticMesh",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "PrewarmFrames",
+     "int",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "PrewarmDist",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "HandMeshR",
+     "obj:/Script/Engine.SkeletalMesh",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "HandMeshL",
+     "obj:/Script/Engine.SkeletalMesh",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "HandMat",
+     "obj:/Script/Engine.MaterialInterface",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "HandScale",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "HandCurlRate",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "VoiceVol",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "SfxVol",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Partitura",
+     "obj:/Game/SoulCharger/ObraV6/Partitura/BP_PartituraV6_SC.BP_PartituraV6_SC_C",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "DebugStage",
+     "int",
+     "B-Debug",
+     true,
+     false
+    ],
+    [
+     "Speed",
+     "float",
+     "B-Debug",
+     true,
+     false
+    ],
+    [
+     "bAuto",
+     "bool",
+     "B-Debug",
+     true,
+     false
+    ],
+    [
+     "bUseStub",
+     "bool",
+     "B-Debug",
+     true,
+     false
+    ],
+    [
+     "bSmoke",
+     "bool",
+     "B-Debug",
+     true,
+     false
+    ],
+    [
+     "TituloRevelaIni",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "TituloRevelaFin",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "BajadaRevelaIni",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "BajadaRevelaFin",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "LogosRevelaIni",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "LogosRevelaFin",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "TituloSaleIni",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "TituloSaleFin",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "TituloFin",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "HallVeloAbreIni",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "HallVeloAbreFin",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "HallIntroA",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "TransVeloCierra",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "TransTituloRevelaA",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "TransTituloDur",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "TransVeloMinimo",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "TransVeloAbre",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "TransCargaTope",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "AlmaEntraTrasVelo",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "AlmaVozRetardo",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "InstrSolapeVoz",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "CierreAlmaA",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "CierreVozRetardo",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "InvitaRetardo",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "InvitaVeloAntesFinVoz",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "InstrTope",
+     "float",
+     "C-Partitura",
+     false,
+     true
+    ],
+    [
+     "EtapaTope",
+     "float",
+     "C-Partitura",
+     false,
+     true
+    ],
+    [
+     "CorteEspera",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "CargaSaleAntesFinVoz",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "CargaAviso",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "CargaVuelo",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "CargaDur",
+     "float",
+     "C-Partitura",
+     false,
+     true
+    ],
+    [
+     "CargaAsienta",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "CargaVuelta",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "CargaNido",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "FinalGiro",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "FinalNegroRampa",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "FinalAnilloSuelta",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "FinalPausa",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "FinalViaje",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "ResPanelA",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "ResAlmaA",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "ResExplorar",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "ResCortafuegos",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "ResTope",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "CreditosDur",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "FinEspera",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "FundidoDur",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "Fase",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "FaseNext",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "K",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Verb",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "CurIdx",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "NextIdx",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "LoadN",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "CellWait",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Chosen",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "PrewarmF",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "PctIdx",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "TitleSt",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "PT",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "T",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "DtS",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "VoEndT",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "ReqAt",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "AlmaScl",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "StartYaw",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bFA",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bFB",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bFC",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bFD",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSaid",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bLoaded",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bCellVis",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bRight",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bReq",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bDone",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bReady",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bAlmaTalk",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bAlmaTalked",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bAlmaGone",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bPrewarmed",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bHudDone",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSoulBusy",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bEnded",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "StartLoc",
+     "Vector",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "UnloadTag",
+     "name",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "PrewarmC",
+     "obj:/Script/Engine.StaticMeshComponent",
+     "Z-Estado",
+     false,
+     true
+    ],
+    [
+     "CurLS",
+     "obj:/Script/Engine.LevelStreamingDynamic",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "KeepLS",
+     "obj:/Script/Engine.LevelStreamingDynamic",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "ChargeTP",
+     "obj:/Script/Engine.Actor",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Alma",
+     "obj:/Game/SoulCharger/Core/Alma/BP_Alma_SC.BP_Alma_SC_C",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Soul",
+     "obj:/Game/SoulCharger/ObraV6/Blueprints/BP_SoulV6_SC.BP_SoulV6_SC_C",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Hall",
+     "obj:/Game/SoulCharger/Hall/Blueprints/BP_HallDirector_SC.BP_HallDirector_SC_C",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Hud",
+     "obj:/Game/SoulCharger/Shared/HUD/Blueprints/BP_SoulHUD3D_SC.BP_SoulHUD3D_SC_C",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Stub",
+     "obj:/Game/SoulCharger/ObraV6/Blueprints/BP_StageStub_V6_SC.BP_StageStub_V6_SC_C",
+     "Z-Estado",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "V6Boot",
+     []
+    ],
+    [
+     "V6CmdLine",
+     []
+    ],
+    [
+     "V6LoadPartitura",
+     []
+    ],
+    [
+     "V6FindRefs",
+     []
+    ],
+    [
+     "V6HudHide",
+     []
+    ],
+    [
+     "V6HandsApply",
+     []
+    ],
+    [
+     "V6PrewarmStart",
+     []
+    ],
+    [
+     "V6PrewarmTick",
+     []
+    ],
+    [
+     "V6Run",
+     [
+      [
+       "Dt",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "V6GoFase",
+     []
+    ],
+    [
+     "V6Mark",
+     []
+    ],
+    [
+     "V6CellLoad",
+     []
+    ],
+    [
+     "V6CellUnload",
+     []
+    ],
+    [
+     "V6UnloadKeep",
+     []
+    ],
+    [
+     "V6CellTick",
+     []
+    ],
+    [
+     "V6CellReady",
+     []
+    ],
+    [
+     "V6CellFadeAudio",
+     []
+    ],
+    [
+     "V6RenderPct",
+     []
+    ],
+    [
+     "V6VeilTick",
+     []
+    ],
+    [
+     "V6TitleTick",
+     []
+    ],
+    [
+     "V6PawnTo",
+     []
+    ],
+    [
+     "V6Recenter",
+     []
+    ],
+    [
+     "V6AlmaTick",
+     [
+      [
+       "Dt",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "V6AlmaTalkCalc",
+     []
+    ],
+    [
+     "V6AlmaPlace",
+     [
+      [
+       "Src",
+       "name",
+       true
+      ],
+      [
+       "Dst",
+       "name",
+       true
+      ]
+     ]
+    ],
+    [
+     "V6AlmaIn",
+     []
+    ],
+    [
+     "V6AlmaAside",
+     []
+    ],
+    [
+     "V6AlmaBack",
+     []
+    ],
+    [
+     "V6AlmaOut",
+     []
+    ],
+    [
+     "V6Say",
+     [
+      [
+       "Clip",
+       "obj:/Script/Engine.SoundBase",
+       true
+      ]
+     ]
+    ],
+    [
+     "V6SayAlma",
+     [
+      [
+       "Clip",
+       "obj:/Script/Engine.SoundBase",
+       true
+      ]
+     ]
+    ],
+    [
+     "V6StageCall",
+     []
+    ],
+    [
+     "V6StageRead",
+     []
+    ],
+    [
+     "V6StubCall",
+     []
+    ],
+    [
+     "V6StubRead",
+     []
+    ],
+    [
+     "V6Call0",
+     []
+    ],
+    [
+     "V6Call1",
+     []
+    ],
+    [
+     "V6Call2",
+     []
+    ],
+    [
+     "V6Call3",
+     []
+    ],
+    [
+     "V6Call4",
+     []
+    ],
+    [
+     "V6Read0",
+     []
+    ],
+    [
+     "V6Read1",
+     []
+    ],
+    [
+     "V6Read2",
+     []
+    ],
+    [
+     "V6Read3",
+     []
+    ],
+    [
+     "V6Read4",
+     []
+    ],
+    [
+     "V6HallPrep",
+     []
+    ],
+    [
+     "V6HallIntro",
+     []
+    ],
+    [
+     "V6FlowHall",
+     []
+    ],
+    [
+     "V6HudBirth",
+     []
+    ],
+    [
+     "V6IntroTitle",
+     []
+    ],
+    [
+     "V6HandsTick",
+     [
+      [
+       "Dt",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "V6Charge",
+     []
+    ],
+    [
+     "V6SoulBusyCalc",
+     []
+    ],
+    [
+     "V6DebugJump",
+     []
+    ],
+    [
+     "V6FinalCharge",
+     []
+    ],
+    [
+     "V6Depart",
+     []
+    ],
+    [
+     "V6HallReturn",
+     []
+    ],
+    [
+     "V6HallExit",
+     []
+    ],
+    [
+     "V6HallFlags",
+     []
+    ],
+    [
+     "V6F00",
+     []
+    ],
+    [
+     "V6F01",
+     []
+    ],
+    [
+     "V6F02",
+     []
+    ],
+    [
+     "V6F03",
+     []
+    ],
+    [
+     "V6F04",
+     []
+    ],
+    [
+     "V6F05",
+     []
+    ],
+    [
+     "V6F06",
+     []
+    ],
+    [
+     "V6F07",
+     []
+    ],
+    [
+     "V6F08",
+     []
+    ],
+    [
+     "V6F09",
+     []
+    ],
+    [
+     "V6F10",
+     []
+    ],
+    [
+     "V6F11",
+     []
+    ],
+    [
+     "V6F12",
+     []
+    ],
+    [
+     "V6F13",
+     []
+    ],
+    [
+     "V6F14",
+     []
+    ],
+    [
+     "V6F15",
+     []
+    ],
+    [
+     "V6F16",
+     []
+    ],
+    [
+     "V6F17",
+     []
+    ],
+    [
+     "V6F18",
+     []
+    ]
+   ],
+   "comps": [
+    {
+     "name": "Veil",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "mat": "/Game/SoulCharger/Obra/Materials/M_TourVeil_SC.M_TourVeil_SC",
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "coll": false,
+     "hidden": false,
+     "sort": 32600
+    },
+    {
+     "name": "Title",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mat": "/Game/SoulCharger/Obra/Titles/MI_TourTitle_ENTERING.MI_TourTitle_ENTERING",
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      4,
+      1,
+      1
+     ],
+     "coll": false,
+     "hidden": true,
+     "sort": 32700
+    }
+   ],
+   "cdo": {
+    "VoWelcome": [
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_10.V6_10"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_20.V6_20"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_30.V6_30"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_40.V6_40"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_50.V6_50"
+     }
+    ],
+    "VoClose": [
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_17.V6_17"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_25.V6_25"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_38.V6_38"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_46.V6_46"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_60.V6_60"
+     }
+    ],
+    "VoInvite": [
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_18.V6_18"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_26.V6_26"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_39.V6_39"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_47.V6_47"
+     }
+    ],
+    "VeilTop": [
+     {
+      "r": 0.55,
+      "g": 0.64,
+      "b": 0.82,
+      "a": 1.0
+     },
+     {
+      "r": 0.4,
+      "g": 0.3,
+      "b": 0.31,
+      "a": 1.0
+     },
+     {
+      "r": 0.0369,
+      "g": 0.0273,
+      "b": 0.0482,
+      "a": 1.0
+     },
+     {
+      "r": 0.863,
+      "g": 0.745,
+      "b": 0.631,
+      "a": 1.0
+     },
+     {
+      "r": 0.0027,
+      "g": 0.0033,
+      "b": 0.008,
+      "a": 1.0
+     },
+     {
+      "r": 0.0,
+      "g": 0.0,
+      "b": 0.0,
+      "a": 1.0
+     }
+    ],
+    "VeilHor": [
+     {
+      "r": 0.66,
+      "g": 0.73,
+      "b": 0.88,
+      "a": 1.0
+     },
+     {
+      "r": 0.95,
+      "g": 0.85,
+      "b": 0.83,
+      "a": 1.0
+     },
+     {
+      "r": 0.0176,
+      "g": 0.013,
+      "b": 0.0232,
+      "a": 1.0
+     },
+     {
+      "r": 0.973,
+      "g": 0.815,
+      "b": 0.565,
+      "a": 1.0
+     },
+     {
+      "r": 0.0137,
+      "g": 0.0194,
+      "b": 0.0395,
+      "a": 1.0
+     },
+     {
+      "r": 0.0,
+      "g": 0.0,
+      "b": 0.0,
+      "a": 1.0
+     }
+    ],
+    "StageColor": [
+     {
+      "r": 0.1095,
+      "g": 0.2122,
+      "b": 0.7454,
+      "a": 1.0
+     },
+     {
+      "r": 0.7454,
+      "g": 0.0931,
+      "b": 0.147,
+      "a": 1.0
+     },
+     {
+      "r": 0.3231,
+      "g": 0.1559,
+      "b": 0.7913,
+      "a": 1.0
+     },
+     {
+      "r": 0.807,
+      "g": 0.3515,
+      "b": 0.0762,
+      "a": 1.0
+     },
+     {
+      "r": 0.0782,
+      "g": 0.5395,
+      "b": 0.2747,
+      "a": 1.0
+     }
+    ],
+    "CavParam": [
+     "Charge_Entering",
+     "Charge_Recognizing",
+     "Charge_Loving",
+     "Charge_Attracting",
+     "Charge_Surrounding"
+    ],
+    "RenderPct": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     115.0,
+     100.0
+    ],
+    "CellPath": [
+     "/Game/SoulCharger/ObraV6/Maps/V6_Hall",
+     "/Game/SoulCharger/ObraV6/Maps/V6_Entering",
+     "/Game/SoulCharger/ObraV6/Maps/V6_Recognizing",
+     "/Game/SoulCharger/ObraV6/Maps/V6_Loving",
+     "/Game/SoulCharger/ObraV6/Maps/V6_Attracting",
+     "/Game/SoulCharger/ObraV6/Maps/V6_Surrounding"
+    ],
+    "CellName": [
+     "V6_Hall",
+     "V6_Entering",
+     "V6_Recognizing",
+     "V6_Loving",
+     "V6_Attracting",
+     "V6_Surrounding"
+    ],
+    "CellProbe": [
+     "hall_tiles",
+     "v6_start",
+     "v6_start",
+     "v6_start",
+     "v6_start",
+     "v6_start"
+    ],
+    "TitleMIs": [
+     {
+      "refPath": "/Game/SoulCharger/Obra/Titles/MI_TourTitle_ENTERING.MI_TourTitle_ENTERING"
+     },
+     {
+      "refPath": "/Game/SoulCharger/Obra/Titles/MI_TourTitle_RECOGNIZING.MI_TourTitle_RECOGNIZING"
+     },
+     {
+      "refPath": "/Game/SoulCharger/Obra/Titles/MI_TourTitle_LOVING.MI_TourTitle_LOVING"
+     },
+     {
+      "refPath": "/Game/SoulCharger/Obra/Titles/MI_TourTitle_ATTRACTING.MI_TourTitle_ATTRACTING"
+     },
+     {
+      "refPath": "/Game/SoulCharger/Obra/Titles/MI_TourTitle_SURROUNDING.MI_TourTitle_SURROUNDING"
+     }
+    ],
+    "TpIn": [
+     "sc0_alma_in",
+     "sc1_alma_in",
+     "sc2_alma_in",
+     "sc3_alma_in",
+     "sc4_alma_in"
+    ],
+    "TpSide": [
+     "sc0_alma_side",
+     "sc1_alma_side",
+     "sc2_alma_side",
+     "sc3_alma_side",
+     "sc4_alma_side"
+    ],
+    "TpCharge": [
+     "sc0_charge",
+     "sc1_charge",
+     "sc2_charge",
+     "sc3_charge",
+     "sc4_charge"
+    ],
+    "StartTag": "v6_start",
+    "AlmaTagA": "ObraAlmaA",
+    "AlmaTagB": "ObraAlmaB",
+    "AmbTag": "v6_amb",
+    "IntroTag": "hall_intro_title",
+    "LeadTag": "V6LeadTP",
+    "LevelName": "L_SoulCharger_V6",
+    "EyeRef": 120.0,
+    "TitleDist": 300.0,
+    "AlmaSclRate": 1.5,
+    "AlmaVeloFrac": 0.6,
+    "LogoStagger": 0.3,
+    "PrewarmMats": [
+     {
+      "refPath": "/Game/SoulCharger/Shared/HUD/Materials/M_ChargeHalo_SC.M_ChargeHalo_SC"
+     },
+     {
+      "refPath": "/Game/SoulCharger/Shared/HUD/Materials/M_ChargeHaloTint_SC.M_ChargeHaloTint_SC"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Materials/M_V6Panel_SC.M_V6Panel_SC"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Materials/M_V6Text_SC.M_V6Text_SC"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Materials/M_V6Mantle_SC.M_V6Mantle_SC"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Materials/M_V6InstrFig_SC.M_V6InstrFig_SC"
+     },
+     {
+      "refPath": "/Game/SoulCharger/ObraV6/Materials/M_V6TravelDust_SC.M_V6TravelDust_SC"
+     }
+    ],
+    "PrewarmMesh": {
+     "refPath": "/Engine/BasicShapes/Plane.Plane"
+    },
+    "PrewarmFrames": 2,
+    "PrewarmDist": 30.0,
+    "HandMeshR": {
+     "refPath": "/Game/InnerCanvas/Hands/SKM_ICMano8_R.SKM_ICMano8_R"
+    },
+    "HandMeshL": {
+     "refPath": "/Game/InnerCanvas/Hands/SKM_ICMano8_L.SKM_ICMano8_L"
+    },
+    "HandMat": {
+     "refPath": "/Game/SoulCharger/Core/Pawn/Materials/MI_Hand_SC.MI_Hand_SC"
+    },
+    "HandScale": 0.9,
+    "HandCurlRate": 16.0,
+    "VoiceVol": 1.0,
+    "SfxVol": 0.6,
+    "Partitura": {
+     "refPath": "/Game/SoulCharger/ObraV6/Partitura/DA_Partitura_V6.DA_Partitura_V6"
+    },
+    "DebugStage": -1,
+    "Speed": 1.0,
+    "bAuto": false,
+    "bUseStub": false,
+    "bSmoke": false,
+    "Fase": 0,
+    "K": -1,
+    "bRight": true,
+    "Chosen": -1,
+    "AlmaScl": 1.0,
+    "UnloadTag": "None",
+    "CurIdx": 0,
+    "PctIdx": 0,
+    "TituloRevelaIni": 3.0,
+    "TituloRevelaFin": 6.5,
+    "BajadaRevelaIni": 5.0,
+    "BajadaRevelaFin": 7.5,
+    "LogosRevelaIni": 6.0,
+    "LogosRevelaFin": 8.0,
+    "TituloSaleIni": 10.0,
+    "TituloSaleFin": 12.5,
+    "TituloFin": 13.0,
+    "HallVeloAbreIni": 3.5,
+    "HallVeloAbreFin": 5.5,
+    "HallIntroA": 3.0,
+    "TransVeloCierra": 2.5,
+    "TransTituloRevelaA": 0.6,
+    "TransTituloDur": 1.2,
+    "TransVeloMinimo": 3.0,
+    "TransVeloAbre": 2.5,
+    "TransCargaTope": 8.0,
+    "AlmaEntraTrasVelo": 1.0,
+    "AlmaVozRetardo": 1.0,
+    "InstrSolapeVoz": 1.5,
+    "CierreAlmaA": 0.2,
+    "CierreVozRetardo": 0.8,
+    "InvitaRetardo": 0.3,
+    "InvitaVeloAntesFinVoz": 1.2,
+    "InstrTope": [
+     45.0,
+     40.0,
+     30.0,
+     22.0,
+     45.0
+    ],
+    "EtapaTope": [
+     110.0,
+     105.0,
+     90.0,
+     95.0,
+     135.0
+    ],
+    "CorteEspera": 45.0,
+    "CargaSaleAntesFinVoz": 1.0,
+    "CargaAviso": 0.35,
+    "CargaVuelo": 1.2,
+    "CargaDur": [
+     3.5,
+     3.5,
+     3.5,
+     3.5,
+     4.0
+    ],
+    "CargaAsienta": 0.6,
+    "CargaVuelta": 1.2,
+    "CargaNido": 0.3,
+    "FinalGiro": 3.0,
+    "FinalNegroRampa": 3.0,
+    "FinalAnilloSuelta": 1.2,
+    "FinalPausa": 0.8,
+    "FinalViaje": 9.0,
+    "ResPanelA": 0.6,
+    "ResAlmaA": 1.2,
+    "ResExplorar": 18.0,
+    "ResCortafuegos": 25.0,
+    "ResTope": 120.0,
+    "CreditosDur": 45.0,
+    "FinEspera": 20.0,
+    "FundidoDur": 3.5
+   }
+  }
+ ]
+}

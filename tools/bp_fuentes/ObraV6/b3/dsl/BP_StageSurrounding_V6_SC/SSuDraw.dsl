@@ -1,0 +1,33 @@
+;; GUION §9 S6-S10: el reloj del dibujo arranca con el primer trazo (tinta > 0); V6_55h a Surr_AyudaA sin trazo; V6_56 a
+;; Surr_Poema1A y V6_57 a Surr_Poema2A, sin hablarle encima a un trazo (espera hasta PoemWaitMax a que suelte el gatillo);
+;; V6_58 Surr_AvisoAntes antes de Etapa_Tope[4]; a Etapa_Tope[4] desde el primer trazo, el guion pide el cierre (el director
+;; pide igual a Etapa_Tope[4] desde StageBegin: gana el primero).
+(fn SSuDraw ()
+  (Utilities|IsValid (Variables|Z-Estado|GetTB)
+    (:"Is Valid"
+      (bind ink (Class|BPTBDirectorNC|GetInkUsed (Variables|Z-Estado|GetTB)))
+      (bind drw (Class|BPCTBToolNC|GetDrawing (Class|BPTBDirectorNC|GetTBTool (Variables|Z-Estado|GetTB))))
+      (if (and (< (Variables|Z-Estado|GetDrawT0) 0.0) (> ink 0.0))
+        (Variables|Z-Estado|SetDrawT0 (Variables|Z-Estado|GetT)))
+      (if (and (not (Variables|Z-Estado|GetHelped)) (and (< (Variables|Z-Estado|GetDrawT0) 0.0) (and (>= (Variables|Z-Estado|GetT) (+ (Variables|Z-Estado|GetBeginT) (Variables|C-Partitura|GetSurrAyudaA))) (>= (Variables|Z-Estado|GetT) (Variables|Z-Estado|GetVoEndT)))))
+        (Variables|Z-Estado|SetHelped true)
+        (CallFunction|SSuSay :Clip (Variables|A-Autor|GetVo55h)))
+      (if (>= (Variables|Z-Estado|GetDrawT0) 0.0)
+        (bind t (- (Variables|Z-Estado|GetT) (Variables|Z-Estado|GetDrawT0)))
+        (if (and (not (Variables|Z-Estado|GetSaid56)) (>= t (Variables|C-Partitura|GetSurrPoema1A)))
+          (if (< (Variables|Z-Estado|GetPoem1Ask) 0.0)
+            (Variables|Z-Estado|SetPoem1Ask (Variables|Z-Estado|GetT)))
+          (if (and (>= (Variables|Z-Estado|GetT) (Variables|Z-Estado|GetVoEndT)) (or (not drw) (>= (Variables|Z-Estado|GetT) (+ (Variables|Z-Estado|GetPoem1Ask) (Variables|A-Autor|GetPoemWaitMax)))))
+            (Variables|Z-Estado|SetSaid56 true)
+            (CallFunction|SSuSay :Clip (Variables|A-Autor|GetVo56))))
+        (if (and (not (Variables|Z-Estado|GetSaid57)) (>= t (Variables|C-Partitura|GetSurrPoema2A)))
+          (if (< (Variables|Z-Estado|GetPoem2Ask) 0.0)
+            (Variables|Z-Estado|SetPoem2Ask (Variables|Z-Estado|GetT)))
+          (if (and (>= (Variables|Z-Estado|GetT) (Variables|Z-Estado|GetVoEndT)) (or (not drw) (>= (Variables|Z-Estado|GetT) (+ (Variables|Z-Estado|GetPoem2Ask) (Variables|A-Autor|GetPoemWaitMax)))))
+            (Variables|Z-Estado|SetSaid57 true)
+            (CallFunction|SSuSay :Clip (Variables|A-Autor|GetVo57))))
+        (if (and (not (Variables|Z-Estado|GetSaid58)) (and (>= (Variables|Z-Estado|GetT) (Variables|Z-Estado|GetVoEndT)) (>= t (- (Utilities|Array|Get(acopy) (Variables|C-Partitura|GetEtapaTope) 4) (Variables|C-Partitura|GetSurrAvisoAntes)))))
+          (Variables|Z-Estado|SetSaid58 true)
+          (CallFunction|SSuSay :Clip (Variables|A-Autor|GetVo58)))
+        (if (and (not (Variables|Z-Estado|GetEndAsked)) (>= t (Utilities|Array|Get(acopy) (Variables|C-Partitura|GetEtapaTope) 4)))
+          (CallFunction|SSuAskEnd))))))

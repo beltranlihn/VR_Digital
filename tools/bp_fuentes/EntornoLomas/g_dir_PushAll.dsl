@@ -1,0 +1,1 @@
+(fn PushAll () (for i (range (Utilities|Array|Length (Variables|Z-Estado|GetVals))) (CallFunction|PushOne :Idx i)))

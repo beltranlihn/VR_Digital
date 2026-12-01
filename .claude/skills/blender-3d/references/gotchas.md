@@ -85,3 +85,45 @@
 
 <!-- Agregar acá cada trampa nueva con fecha, síntoma y arreglo. -->
 - 🔴 **Booleano EXACTO con `material_mode = 'TRANSFER'`: las caras del cortador pueden quedar TODAS en el slot 0** (2026-10-28, `gen_hang.py`: 9 bolsillos sobre una cúpula). El conteo por slot lo delata (`[n, 0, 0]`). Arreglo robusto: clasificar cada cara después del corte por geometría en el marco del cortador. Y en headless, **las rutas de `render.filepath` van absolutas**: con una relativa el render dijo OK y los PNG no aparecieron donde se esperaban.
+- 🔴 **`mesh.materials.clear()` BORRA el material de cada cara** (2026-11-22, exportador del sensor): después de vaciar la lista de slots, todas las caras quedan en el slot 0 aunque se vuelvan a agregar los mismos materiales. Una máscara horneada con materiales de emisión por slot salió vacía.
+  - Arreglo: reemplazar **slot por slot** (`me.materials[i] = m`) y restaurar igual. Lo hace `QuestExport/quest_export.emission_override`.
+  - Control: un histograma de `material_index` antes y después.
+- 🔴 **Para Unreal, un relieve que se deforma va como MORPH TARGET, no con huesos** (2026-11-22, armado de la paleta): Unreal no recalcula las normales al deformar con huesos (solo las gira con el hueso). Si el relieve lo movieran huesos, el plato liso se sombrearía con la forma final. Con *shape keys* las normales acompañan.
+  - Las piezas rígidas sí van con huesos (sus normales giran bien).
+  - El normal map horneado también delata el relieve antes de tiempo: en el material, `normal = lerp((0,0,1), N, aparece)`.
+- 💡 **El FBX con "All Actions" SÍ guarda las curvas de shape keys en cada toma si las shape keys tienen DRIVERS hacia propiedades animadas del rig** (2026-11-22). El exportador hornea los valores de las shape keys en cada cuadro de cada acción del rig. Receta: propiedad `rig["m_x"]` clavada en la acción + driver `SINGLE_PROP` en `key_block.value` (con `slider_min/max` abiertos para el rebote).
+  - Verificado reimportando: Blender crea una acción `Key|…|<toma>` por toma. En Unreal, las curvas de morph van dentro de cada AnimSequence.
+- ⚠ **Un objeto de exportación creado mientras existe el alto con el mismo nombre sale con ".001"**, y el FBX lo lleva al nombre del asset (`SM_…_SC_001`). Renombrar los altos (`HIGH_…`, objeto y malla) ANTES de crear los de exportación, y revisar los nombres en el `.blend` exportado.
+- 💡 **Hornear alta → baja de un objeto de varias piezas: EXPLOTARLAS** (alta y baja trasladadas igual, lejos entre sí) antes de unir la baja y hornear un solo atlas. Si no, los rayos de una pieza pegan en la vecina: las caras de corte coinciden y las teclas quedan a 1,3 mm de su encastre. Después se devuelve cada pieza por su `PID`.
+- ⚠ **Las líneas pintadas "a una fracción de la altura del canto" alcanzan la cara de abajo donde el canto es bajo** (paleta v8): la cara inferior plana quedó pintada de Gap y nadie la vio, porque ninguna vista mostraba el objeto desde abajo. Siempre hay que renderizar también una vista **desde abajo** antes de entregar.
+
+- 🔴 **Hendiduras por cortes exactos (`bisect_plane` a varias distancias) + desplazamiento: las ASTILLAS** (2026-11-22, mando v2). Los cortes que pasan rasantes dejan triángulos casi sin área con normales erráticas, y la hendidura sale "en esquirlas". Además, **el Solidify sobre esa malla explota en picos**; con `use_even_offset` llegaban a metros.
+  - Arreglo:
+    - desplazar con las normales de la superficie lisa **guardadas ANTES de cortar**, interpoladas (KD-tree, 3 vecinos);
+    - `dist=2e-6` en el bisect, más `dissolve_degenerate`;
+    - la cáscara con espesor, **a mano** con esas mismas normales.
+  - Tras el bisect, `bm.verts.index_update()` antes de usar `v.index`.
+  - Control: la caja de cada pieza evaluada (en mm) en el reporte. Un pico la agranda a metros.
+- 🔴 **Piezas sólidas para un armado: cortar el cuerpo CERRADO plano por plano y tapar cada corte en su plano; nunca tapar después el borde de una pieza ya separada** (2026-11-22, mando v2). Un borde hecho de tramos de varios planos (o una banda que se afina hasta cero y junta su borde de arriba con el de abajo) no es plano: `holes_fill` lo proyecta con la normal promedio y la tapa asoma por FUERA. En el horneado selected-to-active los rayos pegan en esa tapa y dejan manchas oscuras en caras visibles.
+  - Los altos para hornear van **abiertos** (sin tapas). Las tapas de la baja se pintan a mano después de hornear, rasterizando sus UV.
+  - Para buscar una mancha: probar A/B con y sin normal map y rasterizar las UV de las caras (lo cubierto vs. el fondo del atlas). El umbral "negro puro" no ve un parche gris oscuro.
+- ⚠ **FBX "All Actions" + dos esqueletos con los mismos huesos (R y L)**: el exportador mete en cada FBX TODAS las acciones que encajan. Borrar las de la R antes de exportar la L.
+- 🔴 **Modelar desde la foto de un objeto: MEDIRLA con una grilla de píxeles, no mirarla** (2026-11-22, base del Hall). La perspectiva y la altura de una pieza engañan sobre su posición en planta. El disco del plato parecía "corrido hacia atrás" porque estaba elevado, y eso costó tres versiones y un "no coincide nada con mi foto".
+  - Cómo se hizo: grilla sobre la foto; coordenadas de los extremos de cada forma; las cuentas de proyección dan posición, tamaño e inclinación (un borde 37 px más alto que el otro, con el plato a nivel, es una inclinación).
+  - Después, la **cámara del estudio igual a la de la foto** (elevación, lente, encuadre calzado con la caja del objeto) y una superposición al 50 %. La luz parecida a la de la foto (dirección y negro del ambiente): sin eso los huecos no se leen y la comparación engaña.
+- 🔴 **Hornear la luz de un espacio para la obra (unlit, `r.MobileHDR=False`)** (2026-11-22, Hall v9).
+  - **Las normales:** Cycles pinta las dos caras, así que un render bien NO prueba que estén bien. El horneado y Unreal usan una sola cara: el piso de una revolución salió negro. Hay que fijarlas por pieza antes de hornear.
+  - **Las costuras:** Smart UV + margen EXTEND deja grietas oscuras en escalera en los bordes de las islas. Para superficies de revolución o de malla polar, la UV paramétrica (ángulo × recorrido) con el wrap de la textura no tiene costuras visibles.
+    - Si igual hay islas: margen `ADJACENT_FACES` + dilatar todo lo no horneado (imagen con alfa 0 al empezar y `use_clear=False`) ANTES de suavizar.
+    - En v = 0 y v = 1 dejar un margen chico: la textura repite y mezcla con la fila opuesta.
+  - **El look del render dentro de la textura:** `img.save_render(path, scene=sc)` aplica AgX, el look, la exposición y el dither. Con MobileHDR apagado, Unreal muestra el emisivo tal cual. Se verifica reimportando con materiales solo emisivos y vista "Standard".
+- 🔴 **Tela que crece (encogimiento negativo) en Blender 5.2** (2026-11-23, arbusto de Attracting, `tools/arbusto_attract/blender/`).
+  - **El peso del `vertex_group_shrink` va al revés de lo intuitivo:** el peso 0 recibe `shrink_min` y el peso 1 recibe `shrink_max`. Además, con `shrink_max` por debajo de `shrink_min` no pasa nada. Para que el borde crezca más que el centro: grupo = 1 − crecimiento y animar `shrink_min` de 0 a −N (se puede poner keyframes).
+  - **Una grilla polar con el centro degenerado (muchos vértices en el mismo punto) deja la tela quieta, sin error ni NaN.** Hay que abrir un agujerito en el centro (radio desde 0,06).
+  - Para pliegues grandes y lisos (look Bloom de Windows): láminas grandes, rigidez de flexión 120–320, crecimiento lento (90–105 cuadros). Con pétalos chicos o crecimiento brusco sale papel arrugado.
+  - Se corre en segundo plano sin tocar la sesión abierta: `blender -b --factory-startup --python script.py -- args` y se leen las posiciones de cada cuadro con `evaluated_get(depsgraph).to_mesh()`.
+- 🔴 **Rutas relativas en `-b` (2026-11-23, plataforma de escaneo):** `scene.render.filepath` y `image.save(filepath=...)` con una ruta relativa SIN `//` no se resuelven contra el cwd: Blender las escribió desde la raíz de la unidad (`C:\VR_Test\...`). En los scripts headless, pasar siempre `os.path.abspath(...)`. (Quedan ahí unos renders viejos del hang de 2026-10-28, del mismo error.)
+- 🔴 **`bpy.data.images.new` + `pixels.foreach_set` + `save()` dejó un PNG NEGRO** (imagen generada, Non-Color, 5.2). Para una textura de DATOS (SDF, máscaras), escribir el PNG a mano con `zlib` + `struct` (gris de 8 bits, sin gestión de color): ver `write_png_gray` en `ScanPlat/scripts/export_scanplat.py`.
+- 🔴 **Piezas que se arman moviéndose por separado: NUNCA una malla con triángulos que unan dos piezas.** Al separarse, esos triángulos se estiran (en la web dieron un rombo gigante). Cada pieza, su propia isla, con la costura duplicada y las normales calculadas sobre la superficie entera (así no se nota armada).
+
+- 🔴 **Un Skeletal Mesh en Unreal acepta como máximo 4 canales UV** (Static Mesh, hasta 8). Si un SK lleva datos en UV, hay que contarlos. El Hang2 traía 5 y se corrigió sacando el UV0 planar (2026-11-24).

@@ -1,0 +1,1 @@
+(fn LabPlaySfx (Snd Vol) (Audio|PlaySound2D :Sound Snd :VolumeMultiplier (* Vol (* (Variables|6-Audio|GetSfxVol) (Variables|6-Audio|GetMaster)))) (Variables|Z-Estado|SetSfxIdx (Utilities|Array|FindItem (Variables|8-Datos|GetFeatSounds) Snd)) (Variables|Z-Estado|SetSfxT 0.0) (Variables|Z-Estado|SetSfxGain (* Vol (Variables|6-Audio|GetSfxVol))))

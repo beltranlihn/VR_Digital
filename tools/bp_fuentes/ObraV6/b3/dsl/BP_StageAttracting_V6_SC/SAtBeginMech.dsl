@@ -1,0 +1,11 @@
+;; (T24b) StartDelay 0 (entra el bordon) y V6_42; bAuto: el mundo toca notas solo (bDebugNotes)
+(fn SAtBeginMech ()
+  (Variables|Z-Estado|SetLastNoteT (Variables|Z-Estado|GetT))
+  (Variables|Z-Estado|SetHelpN 0)
+  (CallFunction|SAtSay :Clip (Variables|A-Autor|GetVo42))
+  (Utilities|IsValid (Variables|Z-Estado|GetAW)
+    (:"Is Valid"
+      (Class|BPAttractWorldSC|SetStartDelay :self (Variables|Z-Estado|GetAW) :StartDelay 0.0)
+      (if (Variables|0-Contrato|GetAutoSim)
+        (Variables|Z-Estado|SetWorldPlays true)
+        (Class|BPAttractWorldSC|SetDebugNotes :self (Variables|Z-Estado|GetAW) :bDebugNotes true)))))

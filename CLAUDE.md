@@ -50,8 +50,9 @@ La historia (V1 `Maps/L_Persistent`, V2 `MapsV2`, V3 `MapsV3`, la galería, cali
 | Proyecto | Dónde | Entregado |
 |---|---|---|
 | **Soul Charger · la Obra** | `SoulCharger/Obra` + celdas | — |
-| **Digital Sanctuary · la demo** (ferias; bilingüe; sensor Muse + robot de Windows) | `SoulCharger/Demo/Maps/L_Demo_*` | `Projects/Packagings/Digital Sanctuary V1.0` (BCN Design Week) |
-| **Inner Canvas** (dibujo de pie para varios visores PICO/Quest + pantalla del PC) | `InnerCanvas/Maps/L_InnerCanvas` + `_Wall` | `Projects/Packagings/Inner Canvas v1.0` (evento 2026-11-13) |
+| **Soul Charger V6** (para Cannes; la Obra rehecha, app aparte) | `SoulCharger/ObraV6/` + `docs/obra-v6/` | — (en prueba desde 2026-11-21) |
+| **Digital Sanctuary · la demo** (ferias; bilingüe; sensor Muse + robot de Windows) | `SoulCharger/Demo/Maps/L_Demo_*` | `Packagings/Digital Sanctuary V1.0` (BCN Design Week) |
+| **Inner Canvas** (dibujo de pie para varios visores PICO/Quest + pantalla del PC) | `InnerCanvas/Maps/L_InnerCanvas` + `_Wall` | `Packagings/Inner Canvas v1.0` (evento 2026-11-13) |
 
 🔴 **Dependen entre sí** (Inner Canvas usa 116 assets de `Demo/`; los tres usan los plugins `SC_*`): antes de mover o borrar,
 mirar quién lo usa. **Todos los niveles, carpetas, dependencias y cómo probar cada cosa: [`docs/MAPA-DEL-PROYECTO.md`](docs/MAPA-DEL-PROYECTO.md).**
@@ -131,7 +132,7 @@ Dentro de cada mecánica, del Hall y de la Obra, los assets van **por tipo**: `B
 Reglas completas en [`docs/WORKFLOW-EQUIPO.md`](docs/WORKFLOW-EQUIPO.md). Resumen:
 - **Repo:** `github.com/beltranlihn/VR_DigitalSanctuary`. Rama de trabajo: `core/esqueleto`.
 - **Commitear hitos**, con la prueba de humo en OK. **Save All en Unreal antes de commitear.** Mini-skill: `/commit`.
-- **Versiones entregadas** (APK + build de Windows + LEEME) → `Projects/Packagings/<Nombre vX.Y>/`, fuera del repo. Nunca al
+- **Versiones entregadas** (APK + build de Windows + LEEME) → `Packagings/<Nombre vX.Y>/` (dentro de esta carpeta, ignorada por git). Nunca al
   escritorio ni al repo (los builds son GB; `.gitignore` ya los excluye).
 - **APK:** `python tools/unreal/empaquetar_obra.py [--variante v2]` → `powershell -File tools/unreal/instalar_quest.ps1 [-Variante v2]`. Antes, el checklist de público de la guía §6.
 

@@ -1,0 +1,12 @@
+;; (FOCO) el punto guia: una esfera chica con M_FocusDot_SC (VERIFICAR que el material exista; si no, M_MindMote_SC), oculta
+(fn LfDotBoot ()
+  (bind c (AddComponent|Common|AddStaticMeshComponent :bManualAttachment false :RelativeTransform (Math|Transform|MakeTransform :Location (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 0.0))))
+  (Transformation|SetMobility c "Movable")
+  (Transformation|SetAbsolute c true true true)
+  (Components|StaticMesh|SetStaticMesh c (Variables|F-Foco|GetDotMesh))
+  (Rendering|Material|SetMaterial c 0 (Variables|F-Foco|GetDotMat))
+  (Collision|SetCollisionEnabled c "NoCollision")
+  (Rendering|SetCastShadow c false)
+  (Transformation|SetWorldScale3D c (* (Math|Vector|MakeVector :X 1.0 :Y 1.0 :Z 1.0) (Variables|F-Foco|GetDotSize)))
+  (Rendering|SetVisibility c false false)
+  (Variables|Z-Foco|SetDotComp c))

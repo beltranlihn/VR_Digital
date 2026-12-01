@@ -1,0 +1,6 @@
+(fn AwDrone ()
+  (bind n (Utilities|Array|Length (Variables|Z-Estado|GetDrones)))
+  (if (and (== n 1) (>= (Variables|Z-Estado|GetProgress) 0.35))
+    (Utilities|Array|Add (Variables|Z-Estado|GetDrones) (Audio|SpawnSound2D :Sound (Variables|4-Bordon|GetDroneB) :VolumeMultiplier (Variables|4-Bordon|GetDroneVol) :PitchMultiplier 1.0 :bAutoDestroy false))
+    (elif (and (== n 2) (>= (Variables|Z-Estado|GetProgress) 0.7))
+      (Utilities|Array|Add (Variables|Z-Estado|GetDrones) (Audio|SpawnSound2D :Sound (Variables|4-Bordon|GetDroneC) :VolumeMultiplier (Variables|4-Bordon|GetDroneVol) :PitchMultiplier 1.0 :bAutoDestroy false)))))

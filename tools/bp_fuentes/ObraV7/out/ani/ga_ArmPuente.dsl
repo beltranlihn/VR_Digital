@@ -1,0 +1,1 @@
+(fn ArmPuente () (if (Variables|Default|GetSeguirAparicion) (Utilities|IsValid (Variables|Default|GetLuz) (:"Is Valid" (bind l (Variables|Default|GetLuz)) (bind d (Class|BPCAppearLuzSC|GetDir l)) (CallFunction|ArmQuiero :W (or (and (>= (Class|BPCAppearLuzSC|GetAppearT l) 0.999) (>= d 0.0)) (and (Class|BPCAppearLuzSC|GetPlaying l) (> d 0.0))))) (:"Is Not Valid"))))

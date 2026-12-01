@@ -1,0 +1,8 @@
+(fn StagePrepare (bRight bAuto)
+  (Variables|Z-Estado|SetRightUse bRight)
+  (Variables|Z-Estado|SetAutoSim bAuto)
+  (Variables|Z-Estado|SetInstrReady false)
+  (Variables|Z-Estado|SetStageDone false)
+  (Variables|Z-Estado|SetStep 0)
+  (Variables|Z-Estado|SetClock 0.0)
+  (Development|PrintString "V6 STUB: prepare" :bPrintToScreen false))

@@ -1,0 +1,11 @@
+(fn SAtLoadP ()
+  (Utilities|IsValid (Variables|A-Autor|GetPartitura)
+    (:"Is Valid"
+      (Variables|C-Partitura|SetInstrAyudaA (Class|BPPartituraV6SC|GetInstrAyudaA (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetAttrHangSube (Class|BPPartituraV6SC|GetAttrHangSube (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetAttrPoemaA (Class|BPPartituraV6SC|GetAttrPoemaA (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetAttrPoemaTope (Class|BPPartituraV6SC|GetAttrPoemaTope (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetAttrAyudaInactivo (Class|BPPartituraV6SC|GetAttrAyudaInactivo (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetAttrFraseSola (Class|BPPartituraV6SC|GetAttrFraseSola (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetAttrVoz45A (Class|BPPartituraV6SC|GetAttrVoz45A (Variables|A-Autor|GetPartitura)))
+      (Variables|C-Partitura|SetAttrHangSeVa (Class|BPPartituraV6SC|GetAttrHangSeVa (Variables|A-Autor|GetPartitura))))))

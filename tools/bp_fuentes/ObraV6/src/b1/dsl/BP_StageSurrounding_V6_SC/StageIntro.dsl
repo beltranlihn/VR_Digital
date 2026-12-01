@@ -1,0 +1,8 @@
+(fn StageIntro ()
+  ;; instrucciones: el panel con el titulo y una linea, la voz de instruccion; bInstrReady al terminar la voz (StageTick)
+  (Variables|Z-Estado|SetPh 1)
+  (Variables|Z-Estado|SetPT 0.0)
+  (CallFunction|SSuPanelUp)
+  (CallFunction|SSuSay :Clip (Variables|A-Autor|GetVoInstr))
+  (CallFunction|SSuIntroMech)
+  (Development|PrintString "V6 StageSurrounding: StageIntro" :bPrintToScreen false))

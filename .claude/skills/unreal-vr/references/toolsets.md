@@ -168,6 +168,9 @@ Add StaticMeshComponent primitives to an actor — pass the BP's **CDO** (get_de
 
 ## ObjectTools (`editor_toolset.toolsets.object.ObjectTools`)
 - **list_properties**(instance) / **get_properties**(instance, properties[]) → JSON / **set_properties**(instance, values: JSON-string) / **reset_properties**(instance, properties[]).
+- 🔴 **Transforms por `set_properties` (2026-11-24, TK-71):** el formato es el del MCP: `{"location":{x,y,z},"rotation":{pitch,yaw,roll},"scale":{x,y,z}}`. Con las claves de UE (`Translation`/`Rotation` quat/`Scale3D`) devuelve `true` y deja la IDENTIDAD, sin error. Un array de `Transform` (`Xf`) se escribe así entero en una llamada.
+- 🔴 **`PerInstanceSMData` de un ISM/HISM no se puede escribir:** en texto falla ("could not be set"), y en JSON pone la cantidad pero pierde la traslación. ✅ Patrón: un BP con variables `Mesh`/`Mat`/`Xf` (array de Transform) y Construction Script `AddHierarchicalInstancedStaticMeshComponent` → `SetStaticMesh` → `SetMaterial` → `AddInstances(Xf)`. Ejemplo: `BP_ArbCampo_SC` (`tools/arbusto_attract/unreal/ue_campo.py`).
+- ⚠ **`ParameterId` de `MaterialExpressionCollectionParameter` no se puede escribir ni leer:** basta con `Collection` y después `ParameterName` (UE resuelve el id).
 - **get_class**(instance) / **search_subclasses**(base_class, class_name substring) — discover classes/subclasses.
 
 ## StaticMeshTools (`editor_toolset.toolsets.static_mesh.StaticMeshTools`)

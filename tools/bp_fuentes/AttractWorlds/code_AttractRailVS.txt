@@ -1,0 +1,48 @@
+float S[9] = {Ch0.x, Ch0.y, Ch0.z, Ch0.w, Ch1.x, Ch1.y, Ch1.z, Ch1.w, Ch2.x};
+float Fv[9] = {Fl0.x, Fl0.y, Fl0.z, Fl0.w, Fl1.x, Fl1.y, Fl1.z, Fl1.w, Fl2.x};
+float Z[9] = {Az0.x, Az0.y, Az0.z, Az0.w, Az1.x, Az1.y, Az1.z, Az1.w, Az2.x};
+float U[9] = {Fu0.x, Fu0.y, Fu0.z, Fu0.w, Fu1.x, Fu1.y, Fu1.z, Fu1.w, Fu2.x};
+float EA[9] = {Ea0.x, Ea0.y, Ea0.z, Ea0.w, Ea1.x, Ea1.y, Ea1.z, Ea1.w, Ea2.x};
+float EB[9] = {Eb0.x, Eb0.y, Eb0.z, Eb0.w, Eb1.x, Eb1.y, Eb1.z, Eb1.w, Eb2.x};
+float RV[9] = {Rv0.x, Rv0.y, Rv0.z, Rv0.w, Rv1.x, Rv1.y, Rv1.z, Rv1.w, Rv2.x};
+V3o = float4(0, 0, 0, 0); V5o = float4(1, 0, 0, 0);
+if (DbgCut > 4.5) return float4(0, 0, 0, 0);
+if (Part > 0.5) return float4(0, 0, 0, 0);
+float2 p = LP.xy * 0.01;
+float r = length(p);
+if (r > LatRMax * 1.05) return float4(0, 0, 0, 0);
+float azP = degrees(atan2(p.y, p.x));
+float2 pw = p + LatWarp * r * float2(sin(azP * 0.0349 + 1.3), sin(azP * 0.0524 + 4.1));
+float lr = log(max(length(pw), 0.3) / RailR0);
+float LrBase = log(RailFar / RailR0);
+float rev = 0.0; float3 tint = float3(0, 0, 0); float3 railC = float3(0, 0, 0);
+[unroll] for (int i = 0; i < 9; i++) {
+  float f = i / 8.0;
+  bool live = (RV[i] > 0.002) || (U[i] < RailOut + 6.0 * WakeTau) || (EA[i] < RailBack) || (EB[i] < RailBack);
+  [branch] if (live) {
+  float3 wc = lerp(WellLo, WellHi, f);
+  float t = lr / (LrBase + log(lerp(1.0, 0.45, f)));
+  float on = step(0.0, t) * (1.0 - smoothstep(1.0, 1.15, t));
+  float da = azP - Z[i] - RailMeander * smoothstep(0.05, 0.35, t) * (sin(2.1 * lr + 1.7 * i) + 0.5 * sin(4.3 * lr + 2.9 * i));
+  da -= 360.0 * round(da / 360.0);
+  float x = saturate(U[i] / RailOut); float to = 1.0 - (1.0 - x) * (1.0 - x);
+  float xo = t - to;
+  float ho = ((xo > 0.0) ? exp(-(xo / PulseHead) * (xo / PulseHead)) : exp(xo / PulseTail)) * (1.0 - smoothstep(RailOut, RailOut + 0.3, U[i]));
+  float tp = U[i] - RailOut * (1.0 - sqrt(max(1.0 - min(t, 1.0), 0.0)));
+  float wk = step(0.0, tp) * exp(-tp / WakeTau);
+  float hi = 0.0;
+  [unroll] for (int kk = 0; kk < 2; kk++) {
+    float eta = (kk == 0) ? EA[i] : EB[i];
+    float xi = t - eta / RailBack;
+    hi += ((xi < 0.0) ? exp(-(xi / PulseHead) * (xi / PulseHead)) : exp(-xi / PulseTail)) * step(eta, RailBack) * smoothstep(RailBack, RailBack - 0.3, eta);
+  }
+  float band = exp(-(da / RailBand) * (da / RailBand)) * on;
+  railC += wc * band * (RailLit * PulseGain * (ho + hi) + VeinGain * RV[i]);
+  float w = (RevW0 + RevW1 * RV[i]) * lerp(1.0, 2.2, saturate(t));
+  float ev = exp(-(da / w) * (da / w)) * on * (RV[i] + WakeGain * wk + 0.6 * hi);
+  rev += ev; tint += wc * ev; }
+}
+float nearF = smoothstep(RootR * 0.6, RootR * 1.6, r) * (1.0 - smoothstep(LatRMax * 0.8, LatRMax, r));
+V3o = float4(railC, nearF);
+V5o = float4(pw, lr * LatCells / (6.2831853 * LatStretch), 0.0);
+return float4(tint / max(rev, 0.001), rev);

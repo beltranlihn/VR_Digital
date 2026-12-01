@@ -1,0 +1,20 @@
+(fn V6F07 ()
+  ;; 7 Cierre: StageOutro; Alma al costado a Cierre_AlmaA; VoClose[K] Cierre_VozRetardo despues; a fin de voz menos
+  ;; Carga_SaleAntesFinVoz -> carga (K < 4) o carga final (K = 4, fase 10). Leer los Res* del guion: T27.
+  (if (not (Variables|Z-Estado|GetFA))
+    (Variables|Z-Estado|SetFA true)
+    (Variables|Z-Estado|SetVerb 4)
+    (CallFunction|V6StageCall))
+  (if (and (not (Variables|Z-Estado|GetFB)) (>= (Variables|Z-Estado|GetPT) (Variables|C-Partitura|GetCierreAlmaA)))
+    (Variables|Z-Estado|SetFB true)
+    (CallFunction|V6AlmaBack))
+  (if (and (not (Variables|Z-Estado|GetFC)) (>= (Variables|Z-Estado|GetPT) (+ (Variables|C-Partitura|GetCierreAlmaA) (Variables|C-Partitura|GetCierreVozRetardo))))
+    (Variables|Z-Estado|SetFC true)
+    (CallFunction|V6Say :Clip (Utilities|Array|Get(acopy) (Variables|A-Autor|GetVoClose) (Variables|Z-Estado|GetK))))
+  (if (and (Variables|Z-Estado|GetFC) (>= (Variables|Z-Estado|GetT) (- (Variables|Z-Estado|GetVoEndT) (Variables|C-Partitura|GetCargaSaleAntesFinVoz))))
+    (if (< (Variables|Z-Estado|GetK) 4)
+      (Variables|Z-Estado|SetFaseNext 8)
+    (CallFunction|V6GoFase)
+      (else
+        (Variables|Z-Estado|SetFaseNext 10)
+    (CallFunction|V6GoFase)))))

@@ -1,0 +1,116 @@
+{
+ "nombre": "Beltran_2026-11-23",
+ "guardado": "2026-11-23, Beltrán, en el Scan Lab (Chrome, localStorage scanLab.v2)",
+ "notas": [
+  "Colores LINEALES (lo que toma un Vector Parameter de Unreal). Medidas en cm.",
+  "Después de guardarlo, Beltrán pidió la zona de las manos un poco más oscura que el plano: los defaults del lab ya la traen (sWell). Este archivo queda tal cual estaba en su Chrome."
+ ],
+ "P": {
+  "width": 58,
+  "depth": 34,
+  "cornerN": 2.95,
+  "bend": 1.6,
+  "backFull": 0.2,
+  "height": 4.25,
+  "edgeR": 1.05,
+  "bulge": 0,
+  "jointH": 0.51,
+  "inset": 0.08,
+  "bottomR": 1.45,
+  "lens": 1.95,
+  "tilt": 18.5,
+  "floatAmp": 0.5,
+  "floatPeriod": 6.5,
+  "trayD": 3.6,
+  "trayDepth": 0.3,
+  "lamCrown": 0.12,
+  "hairGap": 0.6,
+  "hairW": 0.022,
+  "ribbonW": 0.07,
+  "trayShade": 0.2,
+  "handScale": 1,
+  "handGap": 23,
+  "handTurn": 8,
+  "handFwd": 1,
+  "wellLook": 1.2,
+  "lineW": 0.03,
+  "handOuter": 0.45,
+  "handOuterStr": 0.55,
+  "lineRest": 0.25,
+  "lineLit": 1,
+  "wakeTime": 0.45,
+  "scanTime": 3.6,
+  "passes": 2,
+  "barW": 1.4,
+  "glowRest": 0.02,
+  "ribbonRest": 0.12,
+  "ribbonOn": 0.9,
+  "ringEvery": 0.9,
+  "ringSpeed": 9,
+  "ringWidth": 0.16,
+  "ringAlpha": 0.55,
+  "ringFade": 0.6,
+  "volume": 0.6,
+  "rough": 0.9,
+  "grain": 0.016,
+  "velvet": 0.25,
+  "lightAz": -40,
+  "lightEl": 42,
+  "wrap": 0.25,
+  "sFace": [
+   0.9047,
+   0.8879,
+   0.855
+  ],
+  "sBand": [
+   0.8632,
+   0.8388,
+   0.7991
+  ],
+  "sJoint": [
+   0.0685,
+   0.063,
+   0.0578
+  ],
+  "sBase": [
+   0.4851,
+   0.5972,
+   0.7913
+  ],
+  "sLam": [
+   0.7991,
+   0.8388,
+   0.9216
+  ],
+  "sWell": [
+   0.7529,
+   0.7991,
+   0.9047
+  ],
+  "sShadow": [
+   0.2542,
+   0.2789,
+   0.3916
+  ],
+  "cLight": [
+   0.4851,
+   0.6105,
+   1
+  ],
+  "cScan": [
+   0.4793,
+   0.6038,
+   1
+  ],
+  "bgTop": [
+   0.0437,
+   0.0545,
+   0.0844
+  ],
+  "bgBot": [
+   0.0262,
+   0.0319,
+   0.0482
+  ]
+ }
+}

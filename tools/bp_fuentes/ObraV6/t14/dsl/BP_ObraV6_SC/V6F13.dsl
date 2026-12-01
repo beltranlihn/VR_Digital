@@ -1,0 +1,5 @@
+(fn V6F13 ()
+  ;; 13 Resultados (STUB de T27): sale a Res_PanelA + Res_AlmaA (T27: al fin de V6_63 con Res_Voz63_Cues)
+  (if (>= (Variables|Z-Estado|GetPT) (+ (Variables|C-Partitura|GetResPanelA) (Variables|C-Partitura|GetResAlmaA)))
+    (Variables|Z-Estado|SetFaseNext 14)
+    (CallFunction|V6GoFase)))

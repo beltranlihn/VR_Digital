@@ -1,0 +1,5 @@
+(fn AwEta (V Slot)
+  (bind n (Variables|2-Notas|GetVoices))
+  (bind j (Math|Integer|Min(Integer) V (- n 1)))
+  (bind t (- (select (== Slot 0) (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPulA) j) (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPulB) j)) (Variables|Z-Estado|GetClock)))
+  (return (select (and (< V n) (> t 0.0)) t 99.0)))

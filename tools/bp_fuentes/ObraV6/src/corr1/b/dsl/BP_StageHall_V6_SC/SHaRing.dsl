@@ -1,0 +1,10 @@
+(fn SHaRing ()
+  (Utilities|IsValid (Variables|Z-Estado|GetHD)
+    (:"Is Valid"
+      (bind m (Class|BPHallDirectorSC|GetMode (Variables|Z-Estado|GetHD)))
+      (bind st (Class|BPHallDirectorSC|GetStep (Variables|Z-Estado|GetHD)))
+      (bind i (Class|BPHallDirectorSC|GetChosenSoul (Variables|Z-Estado|GetHD)))
+      (bind ss (Class|BPHallDirectorSC|GetSouls (Variables|Z-Estado|GetHD)))
+      (if (and (not (Variables|Z-Estado|GetRingDone)) (and (== m 1) (and (>= st (Variables|A-Autor|GetRingFrom)) (and (< st (Variables|A-Autor|GetRingUntil)) (and (>= i 0) (< i (Utilities|Array|Length ss)))))))
+        (CallFunction|SHaRingNear)
+        (CallFunction|SHaRingFire)))))

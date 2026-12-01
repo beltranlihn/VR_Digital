@@ -1,0 +1,10 @@
+(fn V6F08 ()
+  ;; 8 Carga (K < 4): Soul.Charge; sale cuando Soul.bBusy vuelve a false (se lee desde el segundo cuadro).
+  (if (not (Variables|Z-Estado|GetFA))
+    (Variables|Z-Estado|SetFA true)
+    (CallFunction|V6Charge))
+  (CallFunction|V6SoulBusyCalc)
+  (if (and (Variables|Z-Estado|GetFB) (not (Variables|Z-Estado|GetSoulBusy)))
+    (Variables|Z-Estado|SetFaseNext 9)
+    (CallFunction|V6GoFase))
+  (Variables|Z-Estado|SetFB true))

@@ -1,0 +1,6 @@
+(fn AwSun ()
+  (bind s (Variables|Z-Estado|GetSunComp))
+  (CallFunction|AwPush :C s)
+  (bind pr (Variables|Z-Estado|GetProgress))
+  (Rendering|Material|SetScalarParameterValueonMaterials s "SunR" (Math|Float|Lerp (Variables|6-Sol|GetSunMinDeg) (Variables|6-Sol|GetSunMaxDeg) (* pr (- 2.0 pr))))
+  (Rendering|Material|SetScalarParameterValueonMaterials s "FieldAll" (select (>= (Variables|Z-Estado|GetPhase) 2) (* 0.85 (CallFunction|AwSS :A 0.0 :B (* 0.7 (Variables|1-Modo|GetEndHold)) :X (Variables|Z-Estado|GetPhaseT))) 0.0)))

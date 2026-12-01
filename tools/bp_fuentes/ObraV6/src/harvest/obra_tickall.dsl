@@ -1,0 +1,21 @@
+(fn TickAll (Dt)
+  (bind _returnvalue (Game|GetPlayerCameraManager 0))
+  (bind _speed (Variables|Debug|GetSpeed))
+  (bind _returnvalue_1 (* Dt _speed))
+  (CallFunction|AlmaSclTick Dt)
+  (CallFunction|HandsTick Dt)
+  (CallFunction|HallRing Dt)
+  (CallFunction|StageCues)
+  (CallFunction|AmbTick Dt)
+  (Utilities|IsValid _returnvalue
+    (:"Is Valid"
+      (Transformation|SetWorldLocation (Variables|Default|GetVeil) (Camera|GetCameraLocation _returnvalue))
+      (Variables|Interno|SetTourT (+ (Variables|Interno|GetTourT) Dt))
+      (Rendering|Material|SetScalarParameterValueOnMaterials (Variables|Default|GetVeil) "VT" (Variables|Interno|GetTourT))
+      (if (Variables|Interno|GetBooted)
+        (CallFunction|RunObra _returnvalue_1)
+        (CallFunction|FinalRing _returnvalue_1)
+        (CallFunction|FinalFlow)
+        (else
+          (CallFunction|BootTick Dt)
+          (CallFunction|FinalFlow))))))

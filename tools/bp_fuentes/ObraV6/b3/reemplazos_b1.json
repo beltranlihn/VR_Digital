@@ -1,0 +1,26 @@
+{
+ "reemplaza_de_b1": {
+  "BP_StageLoving_V6_SC": [
+   "StageIntro",
+   "SLoTick",
+   "SLoFind",
+   "SLoPrep",
+   "SLoPanelUp",
+   "SLoIntroMech",
+   "SLoBeginMech",
+   "SLoEndMech",
+   "SLoOutroMech",
+   "SLoMech",
+   "SLoRes"
+  ],
+  "BP_StageAttracting_V6_SC": [
+   "SAtTick",
+   "SAtPrep",
+   "SAtIntroMech",
+   "SAtBeginMech",
+   "SAtOutroMech",
+   "SAtMech",
+   "SAtPanelUp"
+  ]
+ }
+}

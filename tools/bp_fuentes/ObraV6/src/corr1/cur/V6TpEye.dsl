@@ -1,0 +1,18 @@
+(fn V6TpEye ()
+  (bind _returnvalue (Game|GetPlayerCameraManager 0))
+  (bind _returnvalue_1 (Camera|GetCameraLocation _returnvalue))
+  (bind _z (.z _returnvalue_1))
+  (bind _returnvalue_2 (Game|GetPlayerPawn 0))
+  (bind _returnvalue_3 (Transformation|GetActorLocation _returnvalue_2))
+  (bind _z_1 (.z _returnvalue_3))
+  (bind _eyeref (Variables|A-Autor|GetEyeRef))
+  (bind _returnvalue_4 (+ _z_1 _eyeref))
+  (bind _returnvalue_5 (- _z _returnvalue_4))
+  (if (not (|GetbTpEyed))
+    (|SetbTpEyed true)
+    (bind _outactors (Actor|GetAllActorsWithTag (Variables|A-Autor|GetSoulRestTag)))
+    (for _array_element _outactors
+      (Transformation|SetActorLocation _array_element (Math|Vector|vector+vector (Transformation|GetActorLocation _array_element) (Math|Vector|MakeVector 0.0 0.0 _returnvalue_5)) false true))
+    (bind _outactors_1 (Actor|GetAllActorsWithTag (Variables|A-Autor|GetSketchTag)))
+    (for _array_element_1 _outactors_1
+      (Transformation|SetActorLocation _array_element_1 (Math|Vector|vector+vector (Transformation|GetActorLocation _array_element_1) (Math|Vector|MakeVector 0.0 0.0 _returnvalue_5)) false true))))

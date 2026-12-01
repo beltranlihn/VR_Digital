@@ -1,0 +1,95 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Amoeba motes reference</title>
+<pre id="o">running…</pre>
+<script type="module">
+// ref_surface.html — the REFERENCE for the Unreal port: runs the lab's own WGSL surface() (web/neurona-lab/shaders.js, the
+// approved vertex shader) as a compute shader over every mesh vertex, for the same cases as dump_ref.mjs, and POSTs the
+// result (p.xyz, n.xyz per vertex) to the local capture server (scratchpad save_server.py, port 8773).
+// Open through the lab server: http://localhost:8771/tools/neurona_mind/ameba_unreal/ref_surface.html
+import { WGSL } from '/web/neurona-lab/shaders.js';
+import * as N from '/web/neurona-lab/neuron.js';
+const CASES = [[0.0, 40.0], [0.35, 57.3], [0.7, 123.9], [1.0, 311.2], [0.5, 1000.0]];
+const log = (s) => { document.getElementById('o').textContent += '\n' + s; };
+const ad = await navigator.gpu.requestAdapter();
+const device = await ad.requestDevice();
+device.addEventListener('uncapturederror', (e) => log('GPU ERROR ' + e.error.message));
+const code = WGSL + `
+@group(1) @binding(0) var<storage, read> inP: array<vec4f>;
+@group(1) @binding(1) var<storage, read_write> outS: array<vec4f>;
+@compute @workgroup_size(64) fn cs(@builtin(global_invocation_id) id: vec3u) {
+  if (id.x * 2u >= arrayLength(&inP)) { return; }
+  let attr = inP[id.x * 2u]; let cs = inP[id.x * 2u + 1u];
+  let t = u.camR.w; let seed = cs.z;
+  var at = attr;
+  let pc = pieces[u32(attr.w)];
+  if (pc.a.x < 0.5) {
+    let w = vec3f(sin(t * 0.23 + seed * 37.0), sin(t * 0.19 + seed * 53.0), sin(t * 0.29 + seed * 71.0));
+    at = vec4f(normalize(attr.xyz + 0.30 * w), attr.w);
+  } else {
+    let an = t * (0.25 * (seed - 0.5)) ;
+    let c = cos(an); let s = sin(an);
+    at = vec4f(clamp(attr.x + 0.06 * sin(t * 0.21 + seed * 29.0), 0.0, 1.0), attr.y * c - attr.z * s, attr.y * s + attr.z * c, attr.w);
+  }
+  let sf = surface(at, false);
+  let V = normalize(u.eye.xyz - (u.model.xyz + sf.p * u.model.w));
+  let edge = 1.0 - abs(dot(sf.n, V));
+  let breathe = 0.6 + 0.4 * sin(t * 0.7 + seed * 41.0);
+  let p = sf.p + sf.n * (u.part.y * breathe);
+  let tw = mix(1.0, 0.5 + 0.5 * sin(t * (0.8 + seed) + seed * 97.0), u.part.z);
+  var a = u.part.x * edge * edge * tw;
+  if (sf.f < -0.015) { a = 0.0; }
+  let sz = u.camU.w * (0.7 + 0.6 * fract(seed * 13.7)) * u.model.w;
+  outS[id.x] = vec4f(u.model.xyz + p * u.model.w + (u.camR.xyz * cs.x + u.camU.xyz * cs.y) * sz, a);
+}`;
+const mod = device.createShaderModule({ code });
+const ci = await mod.getCompilationInfo();
+for (const m of ci.messages) if (m.type === 'error') log('WGSL ' + m.lineNum + ': ' + m.message);
+const pipe = device.createComputePipeline({ layout: 'auto', compute: { module: mod, entryPoint: 'cs' } });
+const mesh = N.buildMesh();
+const nV = mesh.verts.length / 4, NP = 2000, CORN = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+let seedR = 12345; const rr = () => ((seedR = (seedR * 1664525 + 1013904223) >>> 0) / 4294967296);
+const pv = new Float32Array(4000 * 4 * 8);
+for (let i = 0; i < 4000; i++) { const v = Math.floor(rr() * nV), sd = rr();
+  for (let c = 0; c < 4; c++) { const o = (i * 4 + c) * 8; pv.set(mesh.verts.subarray(v * 4, v * 4 + 4), o); pv.set([CORN[c][0], CORN[c][1], sd, 0], o + 4); } }
+const pin = pv.subarray(0, NP * 4 * 8);
+const nv = NP * 4;
+const sb = (n, extra = 0) => device.createBuffer({ size: n, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | extra });
+const ubuf = device.createBuffer({ size: 84 * 4, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+const pB = sb(N.prims.byteLength), oB = sb(N.own.byteLength), qB = sb(N.pieces.byteLength), aB = sb(N.arms.byteLength);
+const inB = sb(pin.byteLength); device.queue.writeBuffer(inB, 0, pin);
+const outB = sb(nv * 16, GPUBufferUsage.COPY_SRC);
+const rd = device.createBuffer({ size: nv * 16, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST });
+const bg0 = device.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [
+  { binding: 0, resource: { buffer: ubuf } }, { binding: 1, resource: { buffer: pB } }, { binding: 2, resource: { buffer: oB } },
+  { binding: 3, resource: { buffer: qB } }, { binding: 4, resource: { buffer: aB } }] });
+const bg1 = device.createBindGroup({ layout: pipe.getBindGroupLayout(1), entries: [
+  { binding: 0, resource: { buffer: inB } }, { binding: 1, resource: { buffer: outB } }] });
+for (let c = 0; c < CASES.length; c++) {
+  const [a, T] = CASES[c];
+  const Rc = N.skeleton(a, T);
+  device.queue.writeBuffer(pB, 0, N.prims); device.queue.writeBuffer(oB, 0, N.own);
+  device.queue.writeBuffer(qB, 0, N.pieces); device.queue.writeBuffer(aB, 0, N.arms);
+  const u = new Float32Array(84);
+  u.set([N.NPRIM, 0.9 * Rc, 0.08, 0.004], 20);   // p0: nPrims, thickD, delta, tol (lab defaults)
+  u.set([0.3, 0, 10, 10], 24);                    // p1: oslack, debug, nTrace, nBis
+  u.set([0, 1, 0, T], 48);                        // camR (right = +Y), clock
+  u.set([0, 0, 1, 0.03], 52);                     // camU (up = +Z), particle size
+  u.set([0.35, 0.06, 0.6, 0.06], 56);             // part: amount, distance, twinkle, seam-fix reach
+  u.set([1, 1.12, 1, 1], 60);                     // shade: two colours, brightness, smooth normals ON, seam fix ON
+  u.set([0.10, 0, 0, 0], 76);                     // p3.x = normal blur radius
+  u.set([2.3, 0, -0.12, 0.14], 80);              // model: the lab's place and scale
+  device.queue.writeBuffer(ubuf, 0, u);
+  const enc = device.createCommandEncoder();
+  const ps = enc.beginComputePass(); ps.setPipeline(pipe); ps.setBindGroup(0, bg0); ps.setBindGroup(1, bg1);
+  ps.dispatchWorkgroups(Math.ceil(nv / 64)); ps.end();
+  enc.copyBufferToBuffer(outB, 0, rd, 0, nv * 16);
+  device.queue.submit([enc.finish()]);
+  await rd.mapAsync(GPUMapMode.READ);
+  const res = new Float32Array(rd.getMappedRange().slice(0)); rd.unmap();
+  const r = await fetch('http://localhost:8773/ref_motes_' + c + '.f32', { method: 'POST', body: res.buffer });
+  log('case ' + c + ' posted ' + r.status);
+}
+log('DONE');
+window.__done = true;
+</script>

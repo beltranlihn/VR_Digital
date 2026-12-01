@@ -1,0 +1,1 @@
+(fn LabTick (Dt) (CallFunction|LabAnchor) (CallFunction|LabAudio :Dt Dt) (CallFunction|LabAnim :Dt Dt) (CallFunction|LabMotion :Dt Dt) (CallFunction|LabPlace) (CallFunction|LabPushStatic) (CallFunction|LabRipples :Dt Dt) (CallFunction|LabRipA) (CallFunction|LabPerf :Dt Dt))

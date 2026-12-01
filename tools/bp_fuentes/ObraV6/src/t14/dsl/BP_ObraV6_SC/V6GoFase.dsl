@@ -1,0 +1,12 @@
+(fn V6GoFase ()
+  ;; = GoFase(n) del plan, sin parametro (un literal a una funcion propia se pierde): quien llama pone FaseNext antes.
+  (Variables|Z-Estado|SetFase (Variables|Z-Estado|GetFaseNext))
+  (Variables|Z-Estado|SetPT 0.0)
+  (Variables|Z-Estado|SetFA false)
+  (Variables|Z-Estado|SetFB false)
+  (Variables|Z-Estado|SetFC false)
+  (Variables|Z-Estado|SetFD false)
+  (Variables|Z-Estado|SetSaid false)
+  (Variables|Z-Estado|SetDone false)
+  (Variables|Z-Estado|SetReady false)
+  (CallFunction|V6Mark))

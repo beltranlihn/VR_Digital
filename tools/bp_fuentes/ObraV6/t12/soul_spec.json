@@ -1,0 +1,1268 @@
+{
+ "bps": [
+  {
+   "name": "BP_SoulV6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_SoulV6_SC",
+   "create": true,
+   "vars": [
+    [
+     "Partitura",
+     "obj:/Game/SoulCharger/ObraV6/Partitura/BP_PartituraV6_SC.BP_PartituraV6_SC_C",
+     "1-Partitura",
+     true,
+     false
+    ],
+    [
+     "BigScale",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "Speed",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "ArcCm",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "BodyBig",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "RestS",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "FollowK",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "FollowMin",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "CamFwd",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "CamUp",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "CamSway",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "TrembleCm",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "LookFresnel",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "LookEdge",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "LookRimSat",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "LookBright",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "HaloSat",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "HaloGlow",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "HaloOpacity",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "EssRate",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "EssLife",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "EssSize",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "EssPush",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "EssNoise",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "EssRadius",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "EssAlpha",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "EssFrom",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "EssLoop",
+     "float",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "bMuteFeel",
+     "bool",
+     "2-Perillas",
+     true,
+     false
+    ],
+    [
+     "SndOut",
+     "obj:/Script/Engine.SoundBase",
+     "3-Sonido",
+     true,
+     false
+    ],
+    [
+     "SndFill",
+     "obj:/Script/Engine.SoundBase",
+     "3-Sonido",
+     true,
+     false
+    ],
+    [
+     "SndSet",
+     "obj:/Script/Engine.SoundBase",
+     "3-Sonido",
+     true,
+     false
+    ],
+    [
+     "SndBack",
+     "obj:/Script/Engine.SoundBase",
+     "3-Sonido",
+     true,
+     false
+    ],
+    [
+     "SndFinal",
+     "obj:/Script/Engine.SoundBase",
+     "3-Sonido",
+     true,
+     false
+    ],
+    [
+     "SndBurst",
+     "obj:/Script/Engine.SoundBase",
+     "3-Sonido",
+     true,
+     false
+    ],
+    [
+     "SndRelease",
+     "obj:/Script/Engine.SoundBase",
+     "3-Sonido",
+     true,
+     false
+    ],
+    [
+     "SndBorn",
+     "obj:/Script/Engine.SoundBase",
+     "3-Sonido",
+     true,
+     false
+    ],
+    [
+     "SndHud",
+     "obj:/Script/Engine.SoundBase",
+     "3-Sonido",
+     true,
+     false
+    ],
+    [
+     "FinalVoice",
+     "obj:/Script/Engine.SoundBase",
+     "3-Sonido",
+     true,
+     false
+    ],
+    [
+     "AutoTest",
+     "int",
+     "4-Prueba",
+     true,
+     false
+    ],
+    [
+     "TestTP",
+     "obj:/Script/Engine.Actor",
+     "4-Prueba",
+     true,
+     false
+    ],
+    [
+     "TestCols",
+     "LinearColor",
+     "4-Prueba",
+     true,
+     true
+    ],
+    [
+     "TestStart",
+     "float",
+     "4-Prueba",
+     true,
+     false
+    ],
+    [
+     "TestGap",
+     "float",
+     "4-Prueba",
+     true,
+     false
+    ],
+    [
+     "Mode",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bBusy",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "K",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "BlinkK",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "TestStep",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Col",
+     "LinearColor",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "TP",
+     "obj:/Script/Engine.Actor",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Tgt",
+     "obj:/Script/Engine.Actor",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "P0",
+     "Transform",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "HudRest",
+     "Transform",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "HudSoulRest",
+     "Vector",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Hud",
+     "obj:/Game/SoulCharger/Shared/HUD/Blueprints/BP_SoulHUD3D_SC.BP_SoulHUD3D_SC_C",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "CavOn",
+     "float",
+     "Z-Estado",
+     false,
+     true
+    ],
+    [
+     "bAway",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bHudLook",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "CoreC",
+     "LinearColor",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "EdgeC",
+     "LinearColor",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "GradA",
+     "LinearColor",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "GradB",
+     "LinearColor",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bLookSet",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bP0Set",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Vel",
+     "Vector",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "CamXf",
+     "Transform",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "OT",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Fill",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "BlinkT",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Spin",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "SpinV",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "RingS",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "HudRatio",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "PopT",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "PopK",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "LastDt",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Clock",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "TestT",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "CurS",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "CurB",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "B0",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Haptic",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "HapticLast",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "HaloAmt",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "EssOn",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "TrailOn",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "SoulBoot",
+     []
+    ],
+    [
+     "Born",
+     [
+      [
+       "Chosen",
+       "obj:/Script/Engine.Actor",
+       true
+      ]
+     ]
+    ],
+    [
+     "SoulLook",
+     [
+      [
+       "Chosen",
+       "obj:/Script/Engine.Actor",
+       true
+      ]
+     ]
+    ],
+    [
+     "Blink",
+     [
+      [
+       "Cav",
+       "int",
+       true
+      ]
+     ]
+    ],
+    [
+     "GoHud",
+     []
+    ],
+    [
+     "Charge",
+     [
+      [
+       "Stage",
+       "int",
+       true
+      ],
+      [
+       "Target",
+       "obj:/Script/Engine.Actor",
+       true
+      ],
+      [
+       "Color",
+       "LinearColor",
+       true
+      ]
+     ]
+    ],
+    [
+     "FinalCharge",
+     [
+      [
+       "Target",
+       "obj:/Script/Engine.Actor",
+       true
+      ]
+     ]
+    ],
+    [
+     "Depart",
+     []
+    ],
+    [
+     "Follow",
+     [
+      [
+       "Target",
+       "obj:/Script/Engine.Actor",
+       true
+      ]
+     ]
+    ],
+    [
+     "RestAt",
+     [
+      [
+       "Target",
+       "obj:/Script/Engine.Actor",
+       true
+      ]
+     ]
+    ],
+    [
+     "ToConst",
+     [
+      [
+       "Target",
+       "obj:/Script/Engine.Actor",
+       true
+      ]
+     ]
+    ],
+    [
+     "KeepTo",
+     [
+      [
+       "Camera",
+       "obj:/Script/Engine.Actor",
+       true
+      ]
+     ]
+    ],
+    [
+     "SoulStep",
+     [
+      [
+       "Dt",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "RingStep",
+     []
+    ],
+    [
+     "FxStep",
+     [
+      [
+       "Dt",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "SoulPush",
+     []
+    ],
+    [
+     "HudXf",
+     [
+      [
+       "ReturnValue",
+       "Transform",
+       false
+      ]
+     ]
+    ],
+    [
+     "BigXf",
+     [
+      [
+       "Target",
+       "obj:/Script/Engine.Actor",
+       true
+      ],
+      [
+       "ReturnValue",
+       "Transform",
+       false
+      ]
+     ]
+    ],
+    [
+     "HudOut",
+     []
+    ],
+    [
+     "HudIn",
+     []
+    ],
+    [
+     "Place",
+     [
+      [
+       "Loc",
+       "Vector",
+       true
+      ],
+      [
+       "Rot",
+       "Rotator",
+       true
+      ],
+      [
+       "S",
+       "float",
+       true
+      ],
+      [
+       "Bd",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "Fly",
+     [
+      [
+       "A",
+       "Transform",
+       true
+      ],
+      [
+       "Bx",
+       "Transform",
+       true
+      ],
+      [
+       "U",
+       "float",
+       true
+      ],
+      [
+       "BA",
+       "float",
+       true
+      ],
+      [
+       "BB",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "Crossed",
+     [
+      [
+       "At",
+       "float",
+       true
+      ],
+      [
+       "ReturnValue",
+       "bool",
+       false
+      ]
+     ]
+    ],
+    [
+     "EaseT",
+     [
+      [
+       "A",
+       "float",
+       true
+      ],
+      [
+       "Dur",
+       "float",
+       true
+      ],
+      [
+       "ReturnValue",
+       "float",
+       false
+      ]
+     ]
+    ],
+    [
+     "Snd",
+     [
+      [
+       "Sound",
+       "obj:/Script/Engine.SoundBase",
+       true
+      ]
+     ]
+    ],
+    [
+     "ChargeStep",
+     []
+    ],
+    [
+     "BackStep",
+     [
+      [
+       "T",
+       "float",
+       true
+      ],
+      [
+       "T3",
+       "float",
+       true
+      ],
+      [
+       "T4",
+       "float",
+       true
+      ],
+      [
+       "T5",
+       "float",
+       true
+      ],
+      [
+       "T6",
+       "float",
+       true
+      ],
+      [
+       "Bp",
+       "Transform",
+       true
+      ],
+      [
+       "Hp",
+       "Transform",
+       true
+      ]
+     ]
+    ],
+    [
+     "FinalStep",
+     [
+      [
+       "T",
+       "float",
+       true
+      ],
+      [
+       "T3",
+       "float",
+       true
+      ],
+      [
+       "F4",
+       "float",
+       true
+      ],
+      [
+       "F5",
+       "float",
+       true
+      ],
+      [
+       "F6",
+       "float",
+       true
+      ],
+      [
+       "F7",
+       "float",
+       true
+      ],
+      [
+       "Bp",
+       "Transform",
+       true
+      ]
+     ]
+    ],
+    [
+     "MoveStep",
+     [
+      [
+       "Dt",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "TestTick",
+     [
+      [
+       "Dt",
+       "float",
+       true
+      ]
+     ]
+    ]
+   ],
+   "comps": [
+    {
+     "name": "BodyN",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/SC_Base/Meshes/SM_AlmaSphere.SM_AlmaSphere",
+     "mats": [
+      "/Game/SoulCharger/Shared/HUD/Materials/MI_ChargeSoul_SC.MI_ChargeSoul_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "hidden": false,
+     "sort": null
+    },
+    {
+     "name": "BodyH",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/SC_Base/Meshes/SM_AlmaSphere.SM_AlmaSphere",
+     "mats": [
+      "/Game/SoulCharger/Shared/HUD/Materials/MI_HUDRingSoul_SC.MI_HUDRingSoul_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "hidden": true,
+     "sort": null
+    },
+    {
+     "name": "RingN",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Game/SoulCharger/Shared/ChargeRing/SM_ChargeRing_SC.SM_ChargeRing_SC",
+     "mats": [
+      "/Game/SoulCharger/Shared/ChargeRing/MI_ChargeRing_Frame_SC.MI_ChargeRing_Frame_SC",
+      "/Game/SoulCharger/Shared/ChargeRing/MI_ChargeRing_Light_SC.MI_ChargeRing_Light_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hidden": false,
+     "sort": null
+    },
+    {
+     "name": "RingH",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Game/SoulCharger/Shared/ChargeRing/SM_ChargeRing_SC.SM_ChargeRing_SC",
+     "mats": [
+      "/Game/SoulCharger/Shared/HUD/Materials/MI_ChargeRing_FrameHUD_SC.MI_ChargeRing_FrameHUD_SC",
+      "/Game/SoulCharger/Shared/HUD/Materials/MI_ChargeRing_LightHUD_SC.MI_ChargeRing_LightHUD_SC"
+     ],
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hidden": true,
+     "sort": null
+    },
+    {
+     "name": "Halo",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/Shared/HUD/Materials/M_ChargeHaloTint_SC.M_ChargeHaloTint_SC"
+     ],
+     "loc": [
+      -15,
+      0,
+      0
+     ],
+     "rot": "(Pitch=-90.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      1.1,
+      1.1,
+      1.1
+     ],
+     "hidden": false,
+     "sort": null
+    },
+    {
+     "name": "PopCore",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/Shared/HUD/Materials/M_ChargeHalo_SC.M_ChargeHalo_SC"
+     ],
+     "loc": [
+      1,
+      0,
+      0
+     ],
+     "rot": "(Pitch=-90.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hidden": false,
+     "sort": 210
+    },
+    {
+     "name": "PopWave",
+     "type": "/Script/Engine.StaticMeshComponent",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mats": [
+      "/Game/SoulCharger/Shared/HUD/Materials/M_ChargeHalo_SC.M_ChargeHalo_SC"
+     ],
+     "loc": [
+      1.2,
+      0,
+      0
+     ],
+     "rot": "(Pitch=-90.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hidden": false,
+     "sort": 211
+    },
+    {
+     "name": "Essence",
+     "type": "/Script/Niagara.NiagaraComponent",
+     "mesh": "/Game/SoulCharger/Mechanics/Mind/VFX/NS_ThoughtMotes_SC.NS_ThoughtMotes_SC",
+     "mats": null,
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hidden": false,
+     "sort": null
+    },
+    {
+     "name": "Trail",
+     "type": "/Script/Niagara.NiagaraComponent",
+     "mesh": "/Game/SoulCharger/Mechanics/Mind/VFX/NS_ThoughtMotes_SC.NS_ThoughtMotes_SC",
+     "mats": null,
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hidden": false,
+     "sort": null
+    }
+   ],
+   "cdo": {
+    "Partitura": "/Game/SoulCharger/ObraV6/Partitura/DA_Partitura_V6.DA_Partitura_V6",
+    "BigScale": 1.0,
+    "Speed": 1.0,
+    "ArcCm": 8.0,
+    "BodyBig": 0.15,
+    "RestS": 1.07,
+    "FollowK": 60.0,
+    "FollowMin": 30.0,
+    "CamFwd": 600.0,
+    "CamUp": 60.0,
+    "CamSway": 40.0,
+    "TrembleCm": 0.3,
+    "LookFresnel": 0.0,
+    "LookEdge": 0.0,
+    "LookRimSat": 0.0,
+    "LookBright": 0.0,
+    "HaloSat": 0.0,
+    "HaloGlow": 0.0,
+    "HaloOpacity": 0.0,
+    "EssRate": 160.0,
+    "EssLife": 0.7,
+    "EssSize": 0.6,
+    "EssPush": 40.0,
+    "EssNoise": 8.0,
+    "EssRadius": 3.0,
+    "EssAlpha": 0.9,
+    "EssFrom": 250.0,
+    "EssLoop": 0.8,
+    "SndOut": "/SC_Base/Audio/SBubbleHoverOut.SBubbleHoverOut",
+    "SndFill": "/SC_Base/Audio/Charge1.Charge1",
+    "SndSet": "/SC_Base/Audio/ProtoSelect.ProtoSelect",
+    "SndBack": "/SC_Base/Audio/SBubbleHoverOn.SBubbleHoverOn",
+    "SndFinal": "/SC_Base/Audio/Charge1.Charge1",
+    "SndBurst": "/SC_Base/Audio/ProtoSelect.ProtoSelect",
+    "SndRelease": "/SC_Base/Audio/SBubbleHoverOut.SBubbleHoverOut",
+    "SndBorn": "/SC_Base/Audio/ProtoSelect.ProtoSelect",
+    "SndHud": "/SC_Base/Audio/SBubbleHoverOn.SBubbleHoverOn",
+    "FinalVoice": "/Game/SoulCharger/ObraV6/Audio/VO/V6_61.V6_61",
+    "AutoTest": 0,
+    "TestStart": 7.0,
+    "TestGap": 2.0,
+    "TestCols": [
+     {
+      "r": 0.1095,
+      "g": 0.2122,
+      "b": 0.7454,
+      "a": 1.0
+     },
+     {
+      "r": 0.7454,
+      "g": 0.0931,
+      "b": 0.147,
+      "a": 1.0
+     },
+     {
+      "r": 0.3231,
+      "g": 0.1559,
+      "b": 0.7913,
+      "a": 1.0
+     },
+     {
+      "r": 0.807,
+      "g": 0.3515,
+      "b": 0.0762,
+      "a": 1.0
+     },
+     {
+      "r": 0.0782,
+      "g": 0.5395,
+      "b": 0.2747,
+      "a": 1.0
+     }
+    ],
+    "BlinkT": -1.0,
+    "PopT": -1.0,
+    "RingS": 1.0,
+    "CurS": 1.0,
+    "CurB": 0.15
+   }
+  }
+ ]
+}

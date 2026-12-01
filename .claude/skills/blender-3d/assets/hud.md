@@ -77,7 +77,8 @@ Estado: 🟡 v4 · 🟢 **en Unreal (2026-09-30, pedido de Beltrán para probar 
 - **`/Game/SoulCharger/Mechanics/HUD/MPC_HUD_SC.CurveR`**: radio en cm **locales** del actor del HUD, **con signo** (v2, Beltrán: "para el otro lado"):
   - |R| < 1 = plano;
   - R > 0 = extremos hacia +Z (el usuario);
-  - R < 0 = extremos hacia −Z, que es lo que eligió Beltrán (el BP escribe −30).
+  - R < 0 = extremos hacia −Z.
+  - 🔴 **Valor vivo (2026-11-22): `HudCurve` = +56** (extremos HACIA el usuario) con `HudScale` 0,44 en `Test_Hall` y la demo (ver `unreal-vr/blueprints/BP_SoulHUD3D_SC.md` y `BP_DemoHudKit_SC.md`). El "−30" de la primera prueba quedó viejo; el HUD nuevo (`contenedor-hud.md`) copia el +56.
   - En el mundo, el radio es `CurveR × HudScale`.
 - WPO `HUDBendVS` (`unreal-vr/scripts/hlsl/HUDBendVS.hlsl`), en `M_SCObjectTrans_SC` y `M_SCGlass_SC`:
   - toma el vértice relativo a `ActorPositionWS` y lo pasa a local;

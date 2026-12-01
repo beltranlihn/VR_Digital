@@ -1,0 +1,1151 @@
+{
+ "bps": [
+  {
+   "name": "BP_StageEntering_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageEntering_V6_SC",
+   "create": false,
+   "vars": [
+    [
+     "EnteringExplora",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "EnteringCiclos",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "EnteringCuentaAntes",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "InstrAyudaA",
+     "float",
+     "C-Partitura",
+     false,
+     true
+    ],
+    [
+     "Line2S",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "DemoId",
+     "int",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Breaths",
+     "int",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "ZoneHold",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "FinIn",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "FinHold",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "FinEx",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "FinEmpty",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "SighIn",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "SighEx",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "VoLead",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LiveBase",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LiveAmp",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo11h",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo12",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo13",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo14",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo15a",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo15b",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo16a",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo16b",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo16c",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo16d",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo16e",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo16f",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo16g",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo16h",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo16i",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Step",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "BreathN",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "LastPh",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "ZoneT",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "BeginT",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Pacer",
+     "obj:/SC_Breath/Blueprints/BP_Pacer_SC.BP_Pacer_SC_C",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "GiveActor",
+     "obj:/Script/Engine.Actor",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bLow",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bHelped",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSetF1",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSetF2",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSaidNat",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSaid14",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSaid15a",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSaid15b",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "SEnLoadP",
+     []
+    ],
+    [
+     "SEnTut",
+     []
+    ],
+    [
+     "SEnBreathCount",
+     []
+    ],
+    [
+     "SEnCue",
+     []
+    ],
+    [
+     "SEnCueSay",
+     []
+    ],
+    [
+     "SEnVoices",
+     []
+    ],
+    [
+     "SEnStepOk",
+     []
+    ]
+   ],
+   "comps": [],
+   "cdo": {
+    "Line2S": "l_breathe",
+    "DemoId": 3,
+    "Breaths": 2,
+    "ZoneHold": 1.5,
+    "FinIn": 5.0,
+    "FinHold": 3.0,
+    "FinEx": 10.0,
+    "FinEmpty": 5.0,
+    "SighIn": 5.0,
+    "SighEx": 6.0,
+    "VoLead": 0.8,
+    "LiveBase": 0.22,
+    "LiveAmp": 0.1,
+    "bGiveOut": true,
+    "Steps": 2,
+    "Vo11h": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_11h.V6_11h"
+    },
+    "Vo12": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_12.V6_12"
+    },
+    "Vo13": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_13.V6_13"
+    },
+    "Vo14": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_14.V6_14"
+    },
+    "Vo15a": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_15a.V6_15a"
+    },
+    "Vo15b": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_15b.V6_15b"
+    },
+    "Vo16a": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_16a.V6_16a"
+    },
+    "Vo16b": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_16b.V6_16b"
+    },
+    "Vo16c": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_16c.V6_16c"
+    },
+    "Vo16d": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_16d.V6_16d"
+    },
+    "Vo16e": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_16e.V6_16e"
+    },
+    "Vo16f": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_16f.V6_16f"
+    },
+    "Vo16g": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_16g.V6_16g"
+    },
+    "Vo16h": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_16h.V6_16h"
+    },
+    "Vo16i": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_16i.V6_16i"
+    },
+    "EnteringExplora": 20.0,
+    "EnteringCiclos": 5.0,
+    "EnteringCuentaAntes": 0.2,
+    "InstrAyudaA": [
+     12.0,
+     12.0,
+     0.0,
+     10.0,
+     12.0
+    ]
+   }
+  },
+  {
+   "name": "BP_StageRecognizing_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageRecognizing_V6_SC",
+   "create": false,
+   "vars": [
+    [
+     "RecogPoema1A",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "RecogPoema2Min",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "InstrAyudaA",
+     "float",
+     "C-Partitura",
+     false,
+     true
+    ],
+    [
+     "DemoId",
+     "int",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "HeartPulses",
+     "int",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "RiseWait",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LiveBase",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LiveAmp",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo21h",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo22",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo23",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo24",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "RiseAt",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "BeginT",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Said23At",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bHelped",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bRisen",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSaid22",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSaid23",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSaid24",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bBeatHi",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Scape",
+     "obj:/Script/Engine.Actor",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "LocalBeats",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "SReLoadP",
+     []
+    ],
+    [
+     "SReVoices",
+     []
+    ],
+    [
+     "SReInstr",
+     []
+    ],
+    [
+     "SReStepOk",
+     []
+    ]
+   ],
+   "comps": [],
+   "cdo": {
+    "DemoId": 4,
+    "HeartPulses": 3,
+    "RiseWait": 2.9,
+    "LiveBase": 0.26,
+    "LiveAmp": 0.12,
+    "bGiveOut": true,
+    "Vo21h": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_21h.V6_21h"
+    },
+    "Vo22": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_22.V6_22"
+    },
+    "Vo23": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_23.V6_23"
+    },
+    "Vo24": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_24.V6_24"
+    },
+    "RecogPoema1A": 40.0,
+    "RecogPoema2Min": 10.0,
+    "InstrAyudaA": [
+     12.0,
+     12.0,
+     0.0,
+     10.0,
+     12.0
+    ]
+   }
+  },
+  {
+   "name": "BP_StageSurrounding_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageSurrounding_V6_SC",
+   "create": false,
+   "vars": [
+    [
+     "SurrTut",
+     "float",
+     "C-Partitura",
+     false,
+     true
+    ],
+    [
+     "SurrAyudaA",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "SurrPoema1A",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "SurrPoema2A",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "SurrAvisoAntes",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "EtapaTope",
+     "float",
+     "C-Partitura",
+     false,
+     true
+    ],
+    [
+     "DemoId",
+     "int",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LineChoose",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LineDraw",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "PoemWaitMax",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo52",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo53",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo54",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo55",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo55h",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo56",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo57",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo58",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo59",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Step",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "DrawT0",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "BeginT",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Poem1Ask",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Poem2Ask",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bHelped",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSaid55",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSaid56",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSaid57",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bSaid58",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bEndAsked",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "SSuLoadP",
+     []
+    ],
+    [
+     "SSuTut",
+     []
+    ],
+    [
+     "SSuDraw",
+     []
+    ],
+    [
+     "SSuAskEnd",
+     []
+    ]
+   ],
+   "comps": [],
+   "cdo": {
+    "DemoId": 7,
+    "LineChoose": "l_choose",
+    "LineDraw": "l_draw",
+    "PoemWaitMax": 4.0,
+    "VoInstr": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_51.V6_51"
+    },
+    "LineS": "l_palette",
+    "Vo52": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_52.V6_52"
+    },
+    "Vo53": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_53.V6_53"
+    },
+    "Vo54": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_54.V6_54"
+    },
+    "Vo55": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_55.V6_55"
+    },
+    "Vo55h": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_55h.V6_55h"
+    },
+    "Vo56": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_56.V6_56"
+    },
+    "Vo57": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_57.V6_57"
+    },
+    "Vo58": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_58.V6_58"
+    },
+    "Vo59": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_59.V6_59"
+    },
+    "SurrTut": [
+     0.8,
+     4.6,
+     9.4,
+     13.6,
+     21.8
+    ],
+    "SurrAyudaA": 12.0,
+    "SurrPoema1A": 35.0,
+    "SurrPoema2A": 80.0,
+    "SurrAvisoAntes": 20.0,
+    "EtapaTope": [
+     110.0,
+     105.0,
+     90.0,
+     95.0,
+     135.0
+    ]
+   }
+  },
+  {
+   "name": "BP_StageHall_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageHall_V6_SC",
+   "create": false,
+   "vars": [
+    [
+     "HallAyudaA",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "TitleHand",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LineHand",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "TitleSoul",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "LineSoul",
+     "string",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo04h",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Vo05h",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "SfxHand",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Demo1",
+     "int",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "Demo2",
+     "int",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "BlinkFrom",
+     "int",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "BlinkAll",
+     "int",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "P1At",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "P2At",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "PulseAt",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "BlinkK",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Rig",
+     "obj:/SC_Sequencer/Blueprints/BP_SeqRig_SC.BP_SeqRig_SC_C",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bP1",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bP2",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bHelp1",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bHelp2",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "SHaLoadP",
+     []
+    ],
+    [
+     "SHaPanel1",
+     []
+    ],
+    [
+     "SHaPanel2",
+     []
+    ],
+    [
+     "SHaPanelOk",
+     []
+    ],
+    [
+     "SHaPulse",
+     []
+    ],
+    [
+     "SHaBlink",
+     []
+    ]
+   ],
+   "comps": [],
+   "cdo": {
+    "TitleHand": "t_hand",
+    "LineHand": "l_hand",
+    "TitleSoul": "t_soul",
+    "LineSoul": "l_soul",
+    "Vo04h": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_04h.V6_04h"
+    },
+    "Vo05h": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_05h.V6_05h"
+    },
+    "SfxHand": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/SFX/SFX_V6_HandChosen.SFX_V6_HandChosen"
+    },
+    "Demo1": 1,
+    "Demo2": 2,
+    "BlinkFrom": 17,
+    "BlinkAll": 22,
+    "HallAyudaA": 10.0
+   }
+  }
+ ]
+}

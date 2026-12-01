@@ -1,0 +1,7 @@
+(fn HallExitEarly ()
+  (bind _returnvalue (Actor|GetActorOfClass "/Game/SoulCharger/Hall/Blueprints/BP_HallDirector_SC.BP_HallDirector_SC_C"))
+  (if (and (Variables|Interno|GetHallCalled) (and (== (Class|FaceTrackingComponentPICO|GetMode _returnvalue) 1) (and (>= (Class|BPHallDirectorSC|GetStep _returnvalue) 28) (>= (.x (Transformation|GetActorLocation (Game|GetPlayerPawn 0))) 760.0))))
+    (if (not (Variables|Interno|GetDoneNow))
+      (CallFunction|HallCutWalk)
+      (Development|PrintString "OBRA: Hall - cruzo la puerta de salida (se corta la caminata del Hall)" false))
+    (Variables|Interno|SetDoneNow true)))

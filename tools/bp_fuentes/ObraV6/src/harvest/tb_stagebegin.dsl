@@ -1,0 +1,6 @@
+(fn StageBegin ()
+  (|SetbStageLock false)
+  (|SetbContractBegan true)
+  (Variables|Z-Contrato|SetContractT0 (Utilities|Time|GetGameTimeInSeconds))
+  (if (|GetbReady)
+    (CallFunction|InstallInput self)))

@@ -1,0 +1,7 @@
+(fn SLoTick (Dt)
+  (Variables|Z-Estado|SetT (+ (Variables|Z-Estado|GetT) Dt))
+  (Variables|Z-Estado|SetPT (+ (Variables|Z-Estado|GetPT) Dt))
+  (if (and (== (Variables|Z-Estado|GetPh) 1) (and (Variables|Z-Estado|GetSaid) (and (not (Variables|0-Contrato|GetInstrReady)) (>= (Variables|Z-Estado|GetT) (Variables|Z-Estado|GetVoEndT)))))
+    (Variables|0-Contrato|SetInstrReady true)
+    (Development|PrintString "V6 StageLoving: bInstrReady (termino la voz de instruccion)" :bPrintToScreen false))
+  (CallFunction|SLoMech))

@@ -1,0 +1,6 @@
+(fn HudBirth ()
+  (bind _returnvalue (Actor|GetActorOfClass "/Game/SoulCharger/Shared/HUD/Blueprints/BP_SoulHUD3D_SC.BP_SoulHUD3D_SC_C"))
+  (bind _asbp_hudart_sc (Utilities|Casting|CastToBP_HUDArt_SC (Class|ChildActorComponent|GetChildActor (Class|BPICHudKitIC|GetArt _returnvalue))))
+  (Class|BPHUDArtSC|HUDAppear _asbp_hudart_sc)
+  (CallFunction|ApplySoulLook)
+  (Development|PrintString "OBRA: nace el HUD" false))

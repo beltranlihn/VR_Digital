@@ -1,0 +1,793 @@
+{
+ "nota": "Paletas del test Entorno Lomas. hex = sRGB de 8 bits; lin = lineal (lo que va al VectorParameter: en el APK no hay tonemapper, el hardware solo codifica sRGB). Fuente: docs/entorno-lomas/PLAN-ENTORNO-LOMAS.md 1.2.",
+ "slots": [
+  "SkyZenith",
+  "SkyMid",
+  "SkyHorizon",
+  "SunGlow",
+  "CloudCol",
+  "FogCol",
+  "WaterBody",
+  "WaterShallow",
+  "SatinShadow",
+  "SatinBase",
+  "SatinHi",
+  "GrassARoot",
+  "GrassATip",
+  "GrassARim",
+  "GrassBRoot",
+  "GrassBTip",
+  "GrassBRim",
+  "VeinBase",
+  "VeinLine",
+  "SandShadow",
+  "SandLit",
+  "Accent"
+ ],
+ "paletas": {
+  "P1_LagunaPizarra": {
+   "ref": "sixnfive_2",
+   "colores": {
+    "SkyZenith": {
+     "hex": "#8FB4E3",
+     "lin": [
+      0.2747,
+      0.4564,
+      0.7682
+     ]
+    },
+    "SkyMid": {
+     "hex": "#B6D0EC",
+     "lin": [
+      0.4678,
+      0.6308,
+      0.8388
+     ]
+    },
+    "SkyHorizon": {
+     "hex": "#F4F1F9",
+     "lin": [
+      0.9047,
+      0.8796,
+      0.9473
+     ]
+    },
+    "SunGlow": {
+     "hex": "#FBE9E4",
+     "lin": [
+      0.9647,
+      0.8148,
+      0.7758
+     ]
+    },
+    "CloudCol": {
+     "hex": "#F7F6FB",
+     "lin": [
+      0.9301,
+      0.9216,
+      0.9647
+     ]
+    },
+    "FogCol": {
+     "hex": "#EEEDF6",
+     "lin": [
+      0.855,
+      0.8469,
+      0.9216
+     ]
+    },
+    "WaterBody": {
+     "hex": "#A9B4C6",
+     "lin": [
+      0.3968,
+      0.4564,
+      0.5647
+     ]
+    },
+    "WaterShallow": {
+     "hex": "#C2B6BC",
+     "lin": [
+      0.5395,
+      0.4678,
+      0.5029
+     ]
+    },
+    "SatinShadow": {
+     "hex": "#36445A",
+     "lin": [
+      0.0369,
+      0.0578,
+      0.1022
+     ]
+    },
+    "SatinBase": {
+     "hex": "#4E5F74",
+     "lin": [
+      0.0762,
+      0.1144,
+      0.1746
+     ]
+    },
+    "SatinHi": {
+     "hex": "#A9B8CC",
+     "lin": [
+      0.3968,
+      0.4793,
+      0.6038
+     ]
+    },
+    "GrassARoot": {
+     "hex": "#A07C66",
+     "lin": [
+      0.3515,
+      0.2016,
+      0.1329
+     ]
+    },
+    "GrassATip": {
+     "hex": "#D6B8A2",
+     "lin": [
+      0.6724,
+      0.4793,
+      0.3613
+     ]
+    },
+    "GrassARim": {
+     "hex": "#F1DDCB",
+     "lin": [
+      0.8796,
+      0.7231,
+      0.5972
+     ]
+    },
+    "GrassBRoot": {
+     "hex": "#50637A",
+     "lin": [
+      0.0802,
+      0.1248,
+      0.1946
+     ]
+    },
+    "GrassBTip": {
+     "hex": "#8FA4BA",
+     "lin": [
+      0.2747,
+      0.3712,
+      0.491
+     ]
+    },
+    "GrassBRim": {
+     "hex": "#C7D6E6",
+     "lin": [
+      0.5711,
+      0.6724,
+      0.7913
+     ]
+    },
+    "VeinBase": {
+     "hex": "#2B3440",
+     "lin": [
+      0.0242,
+      0.0343,
+      0.0513
+     ]
+    },
+    "VeinLine": {
+     "hex": "#4B596B",
+     "lin": [
+      0.0704,
+      0.0999,
+      0.147
+     ]
+    },
+    "SandShadow": {
+     "hex": "#9D9AAC",
+     "lin": [
+      0.3372,
+      0.3231,
+      0.4125
+     ]
+    },
+    "SandLit": {
+     "hex": "#CFC6CC",
+     "lin": [
+      0.624,
+      0.5647,
+      0.6038
+     ]
+    },
+    "Accent": {
+     "hex": "#D9826B",
+     "lin": [
+      0.6939,
+      0.2232,
+      0.147
+     ]
+    }
+   },
+   "escalares": {
+    "SunAz": 75,
+    "SunEl": 18,
+    "GlowAmt": 0.5,
+    "FogDist": 90000,
+    "CloudAmt": 0.25,
+    "MinRefl": 0.45
+   }
+  },
+  "P2_AmanecerDurazno": {
+   "ref": "sixnfive_3",
+   "colores": {
+    "SkyZenith": {
+     "hex": "#8FAEDB",
+     "lin": [
+      0.2747,
+      0.4233,
+      0.7084
+     ]
+    },
+    "SkyMid": {
+     "hex": "#D4C7CB",
+     "lin": [
+      0.6584,
+      0.5711,
+      0.5972
+     ]
+    },
+    "SkyHorizon": {
+     "hex": "#F5DACC",
+     "lin": [
+      0.9131,
+      0.7011,
+      0.6038
+     ]
+    },
+    "SunGlow": {
+     "hex": "#FFE3CF",
+     "lin": [
+      1.0,
+      0.7682,
+      0.624
+     ]
+    },
+    "CloudCol": {
+     "hex": "#F3E4E6",
+     "lin": [
+      0.8963,
+      0.7758,
+      0.7913
+     ]
+    },
+    "FogCol": {
+     "hex": "#F1D9D0",
+     "lin": [
+      0.8796,
+      0.6939,
+      0.6308
+     ]
+    },
+    "WaterBody": {
+     "hex": "#BFC8CC",
+     "lin": [
+      0.521,
+      0.5776,
+      0.6038
+     ]
+    },
+    "WaterShallow": {
+     "hex": "#C9B3AC",
+     "lin": [
+      0.5841,
+      0.4508,
+      0.4125
+     ]
+    },
+    "SatinShadow": {
+     "hex": "#6F4F5E",
+     "lin": [
+      0.159,
+      0.0782,
+      0.1119
+     ]
+    },
+    "SatinBase": {
+     "hex": "#9A6F78",
+     "lin": [
+      0.3231,
+      0.159,
+      0.1878
+     ]
+    },
+    "SatinHi": {
+     "hex": "#EFC9C0",
+     "lin": [
+      0.8632,
+      0.5841,
+      0.5271
+     ]
+    },
+    "GrassARoot": {
+     "hex": "#CF8463",
+     "lin": [
+      0.624,
+      0.2307,
+      0.1248
+     ]
+    },
+    "GrassATip": {
+     "hex": "#F0B596",
+     "lin": [
+      0.8714,
+      0.4621,
+      0.305
+     ]
+    },
+    "GrassARim": {
+     "hex": "#FFD9BF",
+     "lin": [
+      1.0,
+      0.6939,
+      0.521
+     ]
+    },
+    "GrassBRoot": {
+     "hex": "#B9897F",
+     "lin": [
+      0.4851,
+      0.2502,
+      0.2122
+     ]
+    },
+    "GrassBTip": {
+     "hex": "#E3BDB0",
+     "lin": [
+      0.7682,
+      0.5089,
+      0.4342
+     ]
+    },
+    "GrassBRim": {
+     "hex": "#F8E1D8",
+     "lin": [
+      0.9387,
+      0.7529,
+      0.6867
+     ]
+    },
+    "VeinBase": {
+     "hex": "#4A3A44",
+     "lin": [
+      0.0685,
+      0.0423,
+      0.0578
+     ]
+    },
+    "VeinLine": {
+     "hex": "#7A5F68",
+     "lin": [
+      0.1946,
+      0.1144,
+      0.1384
+     ]
+    },
+    "SandShadow": {
+     "hex": "#8B8892",
+     "lin": [
+      0.2582,
+      0.2462,
+      0.2874
+     ]
+    },
+    "SandLit": {
+     "hex": "#C8B4AD",
+     "lin": [
+      0.5776,
+      0.4564,
+      0.4179
+     ]
+    },
+    "Accent": {
+     "hex": "#E2452F",
+     "lin": [
+      0.7605,
+      0.0595,
+      0.0284
+     ]
+    }
+   },
+   "escalares": {
+    "SunAz": 60,
+    "SunEl": 10,
+    "GlowAmt": 0.8,
+    "FogDist": 70000,
+    "CloudAmt": 0.35,
+    "MinRefl": 0.4
+   }
+  },
+  "P3_CarbonYOro": {
+   "ref": "sixnfive_4",
+   "colores": {
+    "SkyZenith": {
+     "hex": "#A9C0D4",
+     "lin": [
+      0.3968,
+      0.5271,
+      0.6584
+     ]
+    },
+    "SkyMid": {
+     "hex": "#D2DBE0",
+     "lin": [
+      0.6445,
+      0.7084,
+      0.7454
+     ]
+    },
+    "SkyHorizon": {
+     "hex": "#EDE9E6",
+     "lin": [
+      0.8469,
+      0.8148,
+      0.7913
+     ]
+    },
+    "SunGlow": {
+     "hex": "#F6EEDF",
+     "lin": [
+      0.9216,
+      0.855,
+      0.7379
+     ]
+    },
+    "CloudCol": {
+     "hex": "#F4F2EE",
+     "lin": [
+      0.9047,
+      0.8879,
+      0.855
+     ]
+    },
+    "FogCol": {
+     "hex": "#E6E4E1",
+     "lin": [
+      0.7913,
+      0.7758,
+      0.7529
+     ]
+    },
+    "WaterBody": {
+     "hex": "#C3CCD2",
+     "lin": [
+      0.5457,
+      0.6038,
+      0.6445
+     ]
+    },
+    "WaterShallow": {
+     "hex": "#BDB6A8",
+     "lin": [
+      0.5089,
+      0.4678,
+      0.3916
+     ]
+    },
+    "SatinShadow": {
+     "hex": "#25292D",
+     "lin": [
+      0.0185,
+      0.0222,
+      0.0262
+     ]
+    },
+    "SatinBase": {
+     "hex": "#3A3F44",
+     "lin": [
+      0.0423,
+      0.0497,
+      0.0578
+     ]
+    },
+    "SatinHi": {
+     "hex": "#9BA3AA",
+     "lin": [
+      0.3278,
+      0.3663,
+      0.402
+     ]
+    },
+    "GrassARoot": {
+     "hex": "#8F7C60",
+     "lin": [
+      0.2747,
+      0.2016,
+      0.117
+     ]
+    },
+    "GrassATip": {
+     "hex": "#D2BA94",
+     "lin": [
+      0.6445,
+      0.491,
+      0.2961
+     ]
+    },
+    "GrassARim": {
+     "hex": "#F0E2C4",
+     "lin": [
+      0.8714,
+      0.7605,
+      0.552
+     ]
+    },
+    "GrassBRoot": {
+     "hex": "#97968F",
+     "lin": [
+      0.3095,
+      0.305,
+      0.2747
+     ]
+    },
+    "GrassBTip": {
+     "hex": "#CFCCC3",
+     "lin": [
+      0.624,
+      0.6038,
+      0.5457
+     ]
+    },
+    "GrassBRim": {
+     "hex": "#F2F0EA",
+     "lin": [
+      0.8879,
+      0.8714,
+      0.8228
+     ]
+    },
+    "VeinBase": {
+     "hex": "#232726",
+     "lin": [
+      0.0168,
+      0.0203,
+      0.0194
+     ]
+    },
+    "VeinLine": {
+     "hex": "#3E4443",
+     "lin": [
+      0.0482,
+      0.0578,
+      0.0561
+     ]
+    },
+    "SandShadow": {
+     "hex": "#A19E98",
+     "lin": [
+      0.3564,
+      0.3419,
+      0.314
+     ]
+    },
+    "SandLit": {
+     "hex": "#D9D3C6",
+     "lin": [
+      0.6939,
+      0.6514,
+      0.5647
+     ]
+    },
+    "Accent": {
+     "hex": "#C9A24B",
+     "lin": [
+      0.5841,
+      0.3613,
+      0.0704
+     ]
+    }
+   },
+   "escalares": {
+    "SunAz": 95,
+    "SunEl": 16,
+    "GlowAmt": 0.35,
+    "FogDist": 120000,
+    "CloudAmt": 0.1,
+    "MinRefl": 0.5
+   }
+  },
+  "P4_HieloAzul": {
+   "ref": "sixnfive_5",
+   "colores": {
+    "SkyZenith": {
+     "hex": "#6A90BE",
+     "lin": [
+      0.1441,
+      0.2789,
+      0.5149
+     ]
+    },
+    "SkyMid": {
+     "hex": "#B1BFD2",
+     "lin": [
+      0.4397,
+      0.521,
+      0.6445
+     ]
+    },
+    "SkyHorizon": {
+     "hex": "#DDDFE3",
+     "lin": [
+      0.7231,
+      0.7379,
+      0.7682
+     ]
+    },
+    "SunGlow": {
+     "hex": "#EEF1F6",
+     "lin": [
+      0.855,
+      0.8796,
+      0.9216
+     ]
+    },
+    "CloudCol": {
+     "hex": "#E9EDF2",
+     "lin": [
+      0.8148,
+      0.8469,
+      0.8879
+     ]
+    },
+    "FogCol": {
+     "hex": "#D5DAE1",
+     "lin": [
+      0.6654,
+      0.7011,
+      0.7529
+     ]
+    },
+    "WaterBody": {
+     "hex": "#8496A6",
+     "lin": [
+      0.2307,
+      0.305,
+      0.3813
+     ]
+    },
+    "WaterShallow": {
+     "hex": "#9FACB8",
+     "lin": [
+      0.3467,
+      0.4125,
+      0.4793
+     ]
+    },
+    "SatinShadow": {
+     "hex": "#43546B",
+     "lin": [
+      0.0561,
+      0.0887,
+      0.147
+     ]
+    },
+    "SatinBase": {
+     "hex": "#5F738C",
+     "lin": [
+      0.1144,
+      0.1714,
+      0.2623
+     ]
+    },
+    "SatinHi": {
+     "hex": "#C6D2E0",
+     "lin": [
+      0.5647,
+      0.6445,
+      0.7454
+     ]
+    },
+    "GrassARoot": {
+     "hex": "#7C8990",
+     "lin": [
+      0.2016,
+      0.2502,
+      0.2789
+     ]
+    },
+    "GrassATip": {
+     "hex": "#BCC7CE",
+     "lin": [
+      0.5029,
+      0.5711,
+      0.6172
+     ]
+    },
+    "GrassARim": {
+     "hex": "#E6EDF2",
+     "lin": [
+      0.7913,
+      0.8469,
+      0.8879
+     ]
+    },
+    "GrassBRoot": {
+     "hex": "#8A9BB0",
+     "lin": [
+      0.2542,
+      0.3278,
+      0.4342
+     ]
+    },
+    "GrassBTip": {
+     "hex": "#C2CEDC",
+     "lin": [
+      0.5395,
+      0.6172,
+      0.7157
+     ]
+    },
+    "GrassBRim": {
+     "hex": "#EAF0F6",
+     "lin": [
+      0.8228,
+      0.8714,
+      0.9216
+     ]
+    },
+    "VeinBase": {
+     "hex": "#5A636C",
+     "lin": [
+      0.1022,
+      0.1248,
+      0.15
+     ]
+    },
+    "VeinLine": {
+     "hex": "#7D8791",
+     "lin": [
+      0.2051,
+      0.2423,
+      0.2831
+     ]
+    },
+    "SandShadow": {
+     "hex": "#98A4B6",
+     "lin": [
+      0.314,
+      0.3712,
+      0.4678
+     ]
+    },
+    "SandLit": {
+     "hex": "#C6CDD8",
+     "lin": [
+      0.5647,
+      0.6105,
+      0.6867
+     ]
+    },
+    "Accent": {
+     "hex": "#2F4A6B",
+     "lin": [
+      0.0284,
+      0.0685,
+      0.147
+     ]
+    }
+   },
+   "escalares": {
+    "SunAz": 110,
+    "SunEl": 22,
+    "GlowAmt": 0.3,
+    "FogDist": 80000,
+    "CloudAmt": 0.45,
+    "MinRefl": 0.55
+   }
+  }
+ },
+ "escalares": [
+  "SunAz (grados, desde +X hacia +Y)",
+  "SunEl (grados)",
+  "GlowAmt",
+  "FogDist (cm)",
+  "CloudAmt",
+  "MinRefl"
+ ]
+}

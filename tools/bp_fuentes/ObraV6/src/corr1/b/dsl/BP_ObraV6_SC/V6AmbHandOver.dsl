@@ -1,0 +1,6 @@
+(fn V6AmbHandOver ()
+  (CallFunction|V6AmbKillOld)
+  (Variables|Z-Estado|SetAmbOldVol (* (Variables|Z-Estado|GetAmbCurVol) (Math|Float|Clamp(Float) (/ (Variables|Z-Estado|GetAmbAge) (Math|Float|Max(Float) (Variables|A-Autor|GetAmbFadeIn) 0.1)))))
+  (Variables|Z-Estado|SetAmbOldAge 0.0)
+  (Variables|Z-Estado|SetAmbOld (Variables|Z-Estado|GetAmbCur))
+  (Variables|Z-Estado|SetAmbCurOn false))

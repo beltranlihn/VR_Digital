@@ -1,0 +1,6 @@
+(fn V6CellTick ()
+  (bind _outactors (Actor|GetAllActorsWithTag (Utilities|Array|Get(acopy) (Variables|A-Autor|GetCellProbe) (Variables|Z-Estado|GetCurIdx))))
+  (if (and (|GetbLoaded) (and (not (|GetbCellVis)) (> (Utilities|Array|Length _outactors) 0)))
+    (|SetbCellVis true)
+    (Development|PrintString (Utilities|String|Append "V6 CELL " (Utilities|Array|Get(acopy) (Variables|A-Autor|GetCellName) (Variables|Z-Estado|GetCurIdx))) false)
+    (CallFunction|V6CellReady)))

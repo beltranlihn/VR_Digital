@@ -1,0 +1,19 @@
+PARAMS {'seed': 3, 'n': 9, 'NR': 18, 'NT': 64, 'r_core': 0.08, 'r_out': 0.18, 'cap0': 52.0, 'cap1': 76.0, 'grow': 2.0, 'frames': 140, 'grow_frames': 105, 'quality': 10, 'bend': 320.0, 'tension': 30.0, 'mass': 0.15, 'self_dist': 0.006, 'coll_q': 3, 'pin_rho': 0.25, 'air': 1.0, 'single': 0, 'wexp': 2.5, 'layers': 2, 'lay_gap': 0.005, 'elong': 0.0}
+frame 10 155.5 s
+frame 20 309.8 s
+frame 30 462.0 s
+frame 40 656.9 s
+frame 50 843.6 s
+frame 60 1037.4 s
+frame 70 1225.4 s
+frame 80 1403.5 s
+frame 90 1561.7 s
+frame 100 1718.3 s
+frame 110 1871.5 s
+frame 120 2050.7 s
+frame 130 2216.0 s
+frame 140 2353.9 s
+DONE out/tela/flor_chica.npz 20736 verts 2355.6 s
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

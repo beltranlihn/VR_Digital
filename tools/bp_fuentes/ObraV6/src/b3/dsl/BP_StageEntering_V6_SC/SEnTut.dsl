@@ -1,0 +1,23 @@
+;; GUION §5 E2-E4. Paso 1: sensor apoyado ZoneHold s (zona del rig) -> ok, segunda linea, V6_12 (ayuda V6_11h a
+;; Instr_AyudaA[0] sin zona). Paso 2: Breaths respiraciones -> ok y bInstrReady (el aro respira con el usuario: SetLive).
+(fn SEnTut ()
+  (Utilities|IsValid (Variables|Z-Estado|GetBRig)
+    (:"Is Valid"
+      (if (== (Variables|Z-Estado|GetStep) 1)
+        (Variables|Z-Estado|SetZoneT (select (or (Class|BPBreathRigSC|GetZone (Variables|Z-Estado|GetBRig)) (Variables|0-Contrato|GetAutoSim)) (+ (Variables|Z-Estado|GetZoneT) (Math|Float|Min(Float) (Utilities|Time|GetWorldDeltaSeconds) 0.05)) 0.0))
+        (if (and (not (Variables|Z-Estado|GetHelped)) (and (== (Variables|Z-Estado|GetZoneT) 0.0) (and (>= (Variables|Z-Estado|GetPT) (Utilities|Array|Get(acopy) (Variables|C-Partitura|GetInstrAyudaA) 0)) (>= (Variables|Z-Estado|GetT) (Variables|Z-Estado|GetVoEndT)))))
+          (Variables|Z-Estado|SetHelped true)
+          (CallFunction|SEnSay :Clip (Variables|A-Autor|GetVo11h)))
+        (if (>= (Variables|Z-Estado|GetZoneT) (Variables|A-Autor|GetZoneHold))
+          (Variables|Z-Estado|SetStep 2)
+          (Variables|Z-Estado|SetBreathN 0)
+          (Variables|Z-Estado|SetLow false)
+          (CallFunction|SEnStepOk)
+          (CallFunction|SEnSay :Clip (Variables|A-Autor|GetVo12))))
+      (if (== (Variables|Z-Estado|GetStep) 2)
+        (CallFunction|SEnBreathCount)
+        (if (>= (Variables|Z-Estado|GetBreathN) (Variables|A-Autor|GetBreaths))
+          (Variables|Z-Estado|SetStep 3)
+          (Variables|0-Contrato|SetInstrReady true)
+          (CallFunction|SEnStepOk)
+          (Development|PrintString "V6 StageEntering: dos respiraciones: bInstrReady" :bPrintToScreen false))))))

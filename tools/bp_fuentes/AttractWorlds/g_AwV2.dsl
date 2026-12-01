@@ -1,0 +1,13 @@
+(fn AwV2 (Dt)
+  (CallFunction|AwRailScan)
+  (CallFunction|AwReveal :Dt Dt)
+  (if (>= (Variables|Z-Estado|GetPhase) 2)
+    (CallFunction|AwCodaStep :Dt Dt)
+    (else
+      (bind pg (Math|Float|Max(Float) (Variables|Z-Estado|GetProgress) (Math|Float|Clamp(Float) (/ (Variables|Z-Estado|GetPhaseT) (Variables|1-Modo|GetStageTime)))))
+      (Variables|Z-Estado|SetTorAmt (* (Variables|C-Cierre|GetTorPlay) pg))
+      (Variables|Z-Estado|SetTorA (+ (Variables|Z-Estado|GetTorA) (* (* Dt (Variables|C-Cierre|GetTorSpeedA)) (* (Variables|C-Cierre|GetSpinPlay) pg))))
+      (Variables|Z-Estado|SetTorB (+ (Variables|Z-Estado|GetTorB) (* (* Dt (Variables|C-Cierre|GetTorSpeedB)) (* (Variables|C-Cierre|GetSpinPlay) pg))))))
+  (CallFunction|AwTramaPush)
+  (if (== (Variables|1-Modo|GetMode) 9)
+    (CallFunction|AwWellPush)))

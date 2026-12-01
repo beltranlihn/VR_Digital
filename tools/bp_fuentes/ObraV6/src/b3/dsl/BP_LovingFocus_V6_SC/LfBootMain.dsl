@@ -1,0 +1,20 @@
+;; La ameba principal (de FdBootMain): lugar, giro, escala, vida propia, 6 colores y deriva sorteada. Nace oculta.
+(fn LfBootMain ()
+  (bind c (Variables|C-Mundo|GetMain))
+  (Utilities|IsValid c
+    (:"Is Valid"
+      (Variables|Z-Estado|SetMainHome (Transformation|GetActorLocation :self c))
+      (Variables|Z-Estado|SetMainRot (Transformation|GetActorRotation :self c))
+      (Variables|Z-Estado|SetMainSc (Transformation|GetActorScale3D :self c))
+      (Variables|Z-Estado|SetBaseLife (Math|Color|MakeColor (Class|BPLovingCellSC|GetNoiseAmount c) (Class|BPLovingCellSC|GetStrandCurl c) (Class|BPLovingCellSC|GetOrganicMotion c) (Class|BPLovingCellSC|GetFloatAmount c)))
+      (Variables|Z-Estado|SetBasePulse (Class|BPLovingCellSC|GetPulseSpeed c))
+      (Variables|Z-Estado|SetWF (Math|Vector|MakeVector :X (Math|Random|RandomFloatinRange :Min 0.6 :Max 1.5) :Y (Math|Random|RandomFloatinRange :Min 0.6 :Max 1.5) :Z (Math|Random|RandomFloatinRange :Min 0.6 :Max 1.5)))
+      (Variables|Z-Estado|SetWP (Math|Vector|MakeVector :X (Math|Random|RandomFloatinRange :Min 0.0 :Max 6.2831853) :Y (Math|Random|RandomFloatinRange :Min 0.0 :Max 6.2831853) :Z (Math|Random|RandomFloatinRange :Min 0.0 :Max 6.2831853)))
+      (Utilities|Array|Add (Variables|Z-Estado|GetOrigCol) (Class|BPLovingCellSC|GetAmoebaColor1 c))
+      (Utilities|Array|Add (Variables|Z-Estado|GetOrigCol) (Class|BPLovingCellSC|GetAmoebaColor2 c))
+      (Utilities|Array|Add (Variables|Z-Estado|GetOrigCol) (Class|BPLovingCellSC|GetMembraneColor c))
+      (Utilities|Array|Add (Variables|Z-Estado|GetOrigCol) (Class|BPLovingCellSC|GetMembraneRim c))
+      (Utilities|Array|Add (Variables|Z-Estado|GetOrigCol) (Class|BPLovingCellSC|GetOuterColor c))
+      (Utilities|Array|Add (Variables|Z-Estado|GetOrigCol) (Class|BPLovingCellSC|GetDustColor c))
+      (Rendering|SetActorHiddenInGame :self c :bNewHidden true)
+      (CallFunction|LfLook :L 0.0))))

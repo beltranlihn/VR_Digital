@@ -1,0 +1,1 @@
+(fn StopVoice () (Variables|Z-Estado|SetVoFadeRate 4.0) (Utilities|IsValid (Variables|Z-Estado|GetVoComp) (:"Is Valid" (Development|PrintString "ALMALAB: la voz se va en fundido" :bPrintToScreen false))))

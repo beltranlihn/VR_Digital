@@ -1,0 +1,21 @@
+(fn HoverAt (Loc bHit)
+  ;; el punto del laser -> el elemento mas cercano dentro de su radio (HoverR): ventanas por su centro LOCAL (HoverLoc,
+  ;; VERIFICAR: medirlos) y el alma y el dibujo por sus esferas. Como ResultsHover de la Obra (punto del laser en el marco).
+  ;; VERIFICAR NODO: Math|Transform|TransformLocation (la Obra usaba InverseTransformLocation).
+  (bind _xf (Transformation|GetActorTransform))
+  (Variables|Z-Estado|SetHBest -1)
+  (Variables|Z-Estado|SetHBestD 100000.0)
+  (for _i (range 4)
+    (bind _d (Math|Vector|Distance(Vector) Loc (Math|Transform|TransformLocation _xf (Utilities|Array|Get(acopy) (Variables|C-Apuntar|GetHoverLoc) _i))))
+    (if (and (< _d (Utilities|Array|Get(acopy) (Variables|C-Apuntar|GetHoverR) _i)) (< _d (Variables|Z-Estado|GetHBestD)))
+      (Variables|Z-Estado|SetHBestD _d)
+      (Variables|Z-Estado|SetHBest _i)))
+  (bind _ds (Math|Vector|Distance(Vector) Loc (Transformation|GetWorldLocation (Variables|Default|GetSoulHit))))
+  (if (and (< _ds (Utilities|Array|Get(acopy) (Variables|C-Apuntar|GetHoverR) 4)) (< _ds (Variables|Z-Estado|GetHBestD)))
+    (Variables|Z-Estado|SetHBestD _ds)
+    (Variables|Z-Estado|SetHBest 4))
+  (bind _dk (Math|Vector|Distance(Vector) Loc (Transformation|GetWorldLocation (Variables|Default|GetSketchHit))))
+  (if (and (< _dk (Utilities|Array|Get(acopy) (Variables|C-Apuntar|GetHoverR) 5)) (< _dk (Variables|Z-Estado|GetHBestD)))
+    (Variables|Z-Estado|SetHBestD _dk)
+    (Variables|Z-Estado|SetHBest 5))
+  (CallFunction|RVHoverSet :Id (select bHit (Variables|Z-Estado|GetHBest) -1)))

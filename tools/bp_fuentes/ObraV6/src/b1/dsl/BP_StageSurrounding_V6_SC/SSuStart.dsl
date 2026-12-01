@@ -1,0 +1,10 @@
+(fn SSuStart ()
+  ;; el dibujo arranca: StageBegin (instala el input si bReady), tinta en cero; bAuto: trazo sintetico (DbgSynth, el de la demo)
+  (Variables|Z-Estado|SetWaitTB false)
+  (Utilities|IsValid (Variables|Z-Estado|GetTB)
+    (:"Is Valid"
+      (Class|BPTBDirectorNC|StageBegin (Variables|Z-Estado|GetTB))
+      (Class|BPTBDirectorNC|SetInkUsed :self (Variables|Z-Estado|GetTB) :InkUsed 0.0)
+      (if (Variables|0-Contrato|GetAutoSim)
+        (Class|BPTBDirectorNC|DbgSynth (Variables|Z-Estado|GetTB)))
+      (Development|PrintString "V6 StageSurrounding: a dibujar" :bPrintToScreen false))))

@@ -1,0 +1,19 @@
+PARAMS {'seed': 13, 'n': 12, 'NR': 16, 'NT': 56, 'r_core': 0.1, 'r_out': 0.34, 'cap0': 50.0, 'cap1': 80.0, 'grow': 2.0, 'frames': 140, 'grow_frames': 105, 'quality': 10, 'bend': 360.0, 'tension': 30.0, 'mass': 0.15, 'self_dist': 0.006, 'coll_q': 3, 'pin_rho': 0.25, 'air': 1.0, 'single': 0, 'wexp': 2.5, 'layers': 3, 'lay_gap': 0.005, 'elong': 0.2, 'flat': 0.6, 'zmin': -0.25}
+frame 10 125.0 s
+frame 20 271.8 s
+frame 30 426.2 s
+frame 40 597.1 s
+frame 50 803.6 s
+frame 60 981.5 s
+frame 70 1177.1 s
+frame 80 1395.6 s
+frame 90 1623.4 s
+frame 100 1868.9 s
+frame 110 2099.4 s
+frame 120 2353.6 s
+frame 130 2594.2 s
+frame 140 2835.4 s
+DONE out/tela/flor_abanico.npz 32256 verts 2840.7 s
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

@@ -1,0 +1,1 @@
+(fn Appear () (if (!= (Variables|Z-Estado|GetTask) 0) (Variables|Z-Estado|SetNextTask 1) (else (CallFunction|GoAppear))))

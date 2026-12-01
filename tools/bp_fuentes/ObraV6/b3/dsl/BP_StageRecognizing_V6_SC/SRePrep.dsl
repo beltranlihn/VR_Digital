@@ -1,0 +1,18 @@
+;; (T22b) como el minimo + tiempos; el latido dormido y la esfera bajo el agua
+(fn SRePrep ()
+  (CallFunction|SReLoadP)
+  (Variables|Z-Estado|SetHelped false)
+  (Variables|Z-Estado|SetRisen false)
+  (Variables|Z-Estado|SetRiseAt -1.0)
+  (Variables|Z-Estado|SetSaid22 false)
+  (Variables|Z-Estado|SetSaid23 false)
+  (Variables|Z-Estado|SetSaid24 false)
+  (Utilities|IsValid (Variables|Z-Estado|GetHM)
+    (:"Is Valid"
+      (Class|BPHeartManagerSC|SetAutoHand :self (Variables|Z-Estado|GetHM) :bAutoHand false)
+      (Class|BPHeartManagerSC|SetRightHand :self (Variables|Z-Estado|GetHM) :bRightHand (Variables|0-Contrato|GetRightUse))
+      (Class|BPHeartManagerSC|TourSleep (Variables|Z-Estado|GetHM))
+      (Class|BPHeartManagerSC|ScapeGo :self (Variables|Z-Estado|GetHM) :D 0.0)
+      (if (Variables|0-Contrato|GetAutoSim)
+        (Class|BPHeartManagerSC|SetFakeBeat :self (Variables|Z-Estado|GetHM) :bFakeBeat true)
+        (Class|BPHeartManagerSC|SetForceZone :self (Variables|Z-Estado|GetHM) :bForceZone true)))))

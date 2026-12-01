@@ -1,0 +1,85 @@
+{
+ "seed": 5,
+ "prims": 448,
+ "fam": {
+  "near": {
+   "res": 0.12,
+   "prims": 75,
+   "raw_verts": 49626,
+   "raw_faces": 61496,
+   "verts": 25078,
+   "tris": 46358,
+   "ao_mean": 0.6786331398689769,
+   "sh_mean": 0.6626577399379201,
+   "thin_mean": 0.0278549151204785
+  },
+  "nearback": {
+   "res": 0.2,
+   "prims": 47,
+   "raw_verts": 28408,
+   "raw_faces": 35058,
+   "verts": 14315,
+   "tris": 26444,
+   "ao_mean": 0.597463072095566,
+   "sh_mean": 0.358983745023168,
+   "thin_mean": 0.012800599294617326
+  },
+  "floor": {
+   "res": 0.3,
+   "prims": 13,
+   "raw_verts": 39756,
+   "raw_faces": 49022,
+   "verts": 17198,
+   "tris": 32992,
+   "ao_mean": 0.8417015821631734,
+   "sh_mean": 0.5790369961159427,
+   "thin_mean": 0.0
+  },
+  "mid": {
+   "res": 0.15,
+   "prims": 124,
+   "raw_verts": 43262,
+   "raw_faces": 53588,
+   "verts": 23762,
+   "tris": 43571,
+   "ao_mean": 0.6153662504483016,
+   "sh_mean": 0.7079961341218681,
+   "thin_mean": 0.05609097652138283
+  },
+  "far": {
+   "res": 0.9,
+   "prims": 93,
+   "raw_verts": 29174,
+   "raw_faces": 36204,
+   "verts": 15541,
+   "tris": 28025,
+   "ao_mean": 0.9234020525190123,
+   "sh_mean": 0.7387585567286196,
+   "thin_mean": 0.0
+  },
+  "drops": {
+   "res": 0.04,
+   "prims": 62,
+   "raw_verts": 41430,
+   "raw_faces": 51745,
+   "verts": 25503,
+   "tris": 45628,
+   "ao_mean": 0.7282846641857799,
+   "sh_mean": 0.7652344499465071,
+   "thin_mean": 0.6222568049875411
+  },
+  "neuron": {
+   "res": 0.03,
+   "prims": 34,
+   "raw_verts": 20790,
+   "raw_faces": 25837,
+   "verts": 20790,
+   "tris": 41576,
+   "ao_mean": 0.771588993979103,
+   "sh_mean": 0.9995980886243087,
+   "thin_mean": 0.5770453605099586
+  }
+ },
+ "env_verts": 121397,
+ "env_tris": 223018
+}

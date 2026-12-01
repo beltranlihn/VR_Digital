@@ -1,0 +1,1 @@
+(fn MoveNext () (if (!= (Variables|Z-Estado|GetTask) 0) (Variables|Z-Estado|SetNextTask 3) (else (CallFunction|GoMove))))

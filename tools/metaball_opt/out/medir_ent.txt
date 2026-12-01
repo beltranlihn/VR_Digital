@@ -1,0 +1,29 @@
+C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\metaball_opt\out\UECommandLine_mbperf.txt: 1 file pushed, 0 skipped. 0.2 MB/s (42 bytes in 0.000s)
+C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\metaball_opt\out\UECommandLine_mbperf.txt: 1 file pushed, 0 skipped. 0.2 MB/s (42 bytes in 0.000s)
+linea de comandos: ../../../VR_Test/VR_Test.uproject -MBPerf
+  /sdcard/Android/data/com.almadigital.entornoelegante/files/UnrealGame/VR_Test -> ../../../VR_Test/VR_Test.uproject -MBPerf
+  /sdcard/UnrealGame/VR_Test -> ../../../VR_Test/VR_Test.uproject -MBPerf
+midiendo 393s ...
+11-23 01:00:09.053 D/UE      (32395): [2026.11.23-00.00.09:053][  0]LogBlueprintUserMessages: [BP_EntPerf_SC_C_0] MBPERF config dur=25.0
+11-23 01:00:09.053 D/UE      (32395): [2026.11.23-00.00.09:053][  0]LogBlueprintUserMessages: [BP_EntPerf_SC_C_0] MBPERF config dur=25.0
+errores de Blueprint: 0
+fase              pas    n  App med  App p95    GPU%    FPS FPSmin GPU nivel/MHz
+todo                1   19    10.61    11.05    0.84   72.5     72 [(4, 599)]
+todo                2   19    10.66    11.12    0.84   72.6     72 [(4, 545)]
+todo                3   19    10.62    10.93    0.84   72.5     72 [(4, 545)]
+sin_metaball        1   19    10.03    10.07    0.81   72.5     72 [(3, 492), (3, 599)]
+sin_metaball        2   19     9.47     9.55    0.77   72.4     72 [(2, 456)]
+sin_metaball        3    6     9.49     9.54    0.77   72.7     72 [(2, 456), (2, 545)]
+sin_motas           1   19    10.00    10.16    0.80   72.6     72 [(4, 545)]
+sin_motas           2   19     9.93    10.16    0.80   72.6     72 [(3, 456), (3, 492), (4, 456)]
+sin_aire            1   19    10.67    10.93    0.84   72.6     72 [(4, 545), (4, 599)]
+sin_aire            2   19    10.56    10.75    0.84   72.4     72 [(3, 545), (4, 545)]
+terreno_cielo       1   19     9.02     9.07    0.74   72.6     72 [(2, 456)]
+terreno_cielo       2   19     7.67     7.77    0.63   72.6     72 [(2, 456), (2, 545)]
+solo_cielo          1   19     3.20     3.20    0.30   72.5     72 [(2, 456)]
+solo_cielo          2   19     3.19     3.21    0.30   72.7     72 [(2, 456)]
+todo_exhalando      1   19    10.35    10.61    0.82   72.5     72 [(4, 545)]
+todo_exhalando      2   19    10.39    10.70    0.83   72.5     72 [(4, 456), (4, 545)]
+
+log: /c/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/tools/metaball_opt/out/mbperf_20261123-010006.raw
+EXIT 0

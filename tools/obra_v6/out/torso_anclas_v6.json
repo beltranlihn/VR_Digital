@@ -1,0 +1,51 @@
+{
+ "imagen": "T_V6Instr_Torso.png",
+ "lado": 1024,
+ "plano_cm": 40.0,
+ "orientacion": "figura de frente, mirando al usuario: el lado izquierdo del cuerpo queda a la derecha de la imagen",
+ "abdomen": {
+  "px": [
+   512,
+   612
+  ],
+  "uv": [
+   0.5,
+   0.5977
+  ],
+  "cm_desde_centro": {
+   "derecha": 0.0,
+   "arriba": -3.91
+  },
+  "nota": "bajo el arco de las costillas, en el centro (Entering: Rest your sensor on your belly)"
+ },
+ "corazon": {
+  "px": [
+   572,
+   352
+  ],
+  "uv": [
+   0.5586,
+   0.3438
+  ],
+  "cm_desde_centro": {
+   "derecha": 2.34,
+   "arriba": 6.25
+  },
+  "nota": "pecho, a la izquierda del cuerpo = derecha de la imagen (Recognizing)"
+ },
+ "corazon_espejo": {
+  "px": [
+   452,
+   352
+  ],
+  "uv": [
+   0.4414,
+   0.3438
+  ],
+  "cm_desde_centro": {
+   "derecha": -2.34,
+   "arriba": 6.25
+  },
+  "nota": "la misma ancla vista en espejo (si la maqueta se lee como reflejo del usuario)"
+ }
+}

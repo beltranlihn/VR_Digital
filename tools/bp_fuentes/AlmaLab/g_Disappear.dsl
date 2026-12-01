@@ -1,0 +1,1 @@
+(fn Disappear () (if (!= (Variables|Z-Estado|GetTask) 0) (Variables|Z-Estado|SetNextTask 2) (else (CallFunction|GoDisappear))))

@@ -1,0 +1,5 @@
+(fn SEnFind ()
+  (Variables|Z-Estado|SetAlma (Actor|GetActorOfClass "/Game/SoulCharger/Core/Alma/BP_Alma_SC.BP_Alma_SC_C"))
+  (Variables|Z-Estado|SetTool (Actor|GetActorOfClass "/Game/SoulCharger/Shared/UserTool/BP_UserTool_SC.BP_UserTool_SC_C"))
+  (Variables|Z-Estado|SetBS (Actor|GetActorOfClass "/Game/SoulCharger/Mechanics/Breath/Blueprints/BP_BreathStage_SC.BP_BreathStage_SC_C"))
+  (Variables|Z-Estado|SetBRig (Actor|GetActorOfClass "/SC_Breath/Blueprints/BP_BreathRig_SC.BP_BreathRig_SC_C")))

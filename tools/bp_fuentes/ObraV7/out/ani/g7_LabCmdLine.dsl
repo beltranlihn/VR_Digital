@@ -1,0 +1,1 @@
+(fn LabCmdLine () (if (Utilities|ParseParam (Utilities|GetCommandLine) "AlmaHidden") (Variables|H-Test|SetPerfHidden true)) (if (Variables|H-Test|GetPerfHidden) (Rendering|SetActorHiddenInGame true)) (Development|PrintString (Utilities|String|Append "ALMA PERF config: hidden=" (Utilities|String|ToString(Boolean) (Variables|H-Test|GetPerfHidden))) :bPrintToScreen false))

@@ -1,0 +1,1 @@
+(fn ElEnd () (if (== (Variables|9-Medicion|GetMsaaStage) 2) (Development|ExecuteConsoleCommand :Command "r.MSAACount 4")))

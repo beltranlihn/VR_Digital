@@ -1,0 +1,1 @@
+(fn V7Pop (A) (if (and (> (Variables|Z-Estado|GetDrvA) 0.05) (< A (- (Variables|Z-Estado|GetDrvA) 0.3))) (Development|PrintString (Utilities|String|Append "ALMA V7 AVISO: salto de aparicion desde " (Utilities|String|ToString(Float) (Variables|Z-Estado|GetDrvA))) :bPrintToScreen false)))

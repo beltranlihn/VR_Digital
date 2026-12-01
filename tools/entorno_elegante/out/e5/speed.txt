@@ -1,0 +1,2 @@
+silueta grados/s: max 0.800 p95 0.569 | por cresta max: 0.00 0.56 0.80 0.72 0.64 0.66 0.58 0.39 0.27 0.06
+cambio medio de silueta al frente: en 60 s 1.16 grados, en 120 s 1.12 grados

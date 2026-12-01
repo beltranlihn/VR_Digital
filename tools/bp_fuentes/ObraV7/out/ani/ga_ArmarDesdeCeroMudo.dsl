@@ -1,0 +1,1 @@
+(fn ArmarDesdeCeroMudo () (Variables|Default|SetMudo true) (CallFunction|ArmarDesdeCero) (Variables|Default|SetMudo false))

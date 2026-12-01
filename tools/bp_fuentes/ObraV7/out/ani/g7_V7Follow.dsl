@@ -1,0 +1,1 @@
+(fn V7Follow () (Utilities|IsValid (Variables|0-Driver|GetDriver) (:"Is Valid" (CallFunction|V7HideOld) (CallFunction|V7Voice) (CallFunction|V7Read)) (:"Is Not Valid" (Variables|Z-Estado|SetDrvA 0.0) (Variables|Z-Estado|SetVozSuena false) (Variables|Z-Estado|SetVoFadeRate 4.0))))

@@ -1,0 +1,118 @@
+{
+ "validacion": {
+  "act_0.2": {
+   "silueta_px": 4165,
+   "silueta_distinta_px": 19.0,
+   "silueta_distinta_pct": 0.456
+  },
+  "act_0.6": {
+   "silueta_px": 8578,
+   "silueta_distinta_px": 44.0,
+   "silueta_distinta_pct": 0.513
+  },
+  "act_1.0": {
+   "silueta_px": 16838,
+   "silueta_distinta_px": 120.0,
+   "silueta_distinta_pct": 0.713
+  }
+ },
+ "costo": {
+  "breath": {
+   "vertices": 61452,
+   "evals": 4624350,
+   "evals_por_vertice": 75.3
+  },
+  "act_0.0": {
+   "primitivas": 53,
+   "vertices": 18508,
+   "triangulos": 36696,
+   "evals_por_vertice": 285.2,
+   "pruebas_por_vertice": 53.0,
+   "ratio_vs_breath": 1.709,
+   "error_descarte_max": 5e-05
+  },
+  "act_0.2": {
+   "primitivas": 53,
+   "vertices": 18508,
+   "triangulos": 36696,
+   "evals_por_vertice": 216.8,
+   "pruebas_por_vertice": 53.0,
+   "ratio_vs_breath": 1.319,
+   "error_descarte_max": 0.00014
+  },
+  "act_0.4": {
+   "primitivas": 53,
+   "vertices": 18508,
+   "triangulos": 36696,
+   "evals_por_vertice": 177.4,
+   "pruebas_por_vertice": 53.0,
+   "ratio_vs_breath": 1.095,
+   "error_descarte_max": 0.00069
+  },
+  "act_0.6": {
+   "primitivas": 53,
+   "vertices": 18508,
+   "triangulos": 36696,
+   "evals_por_vertice": 167.0,
+   "pruebas_por_vertice": 53.0,
+   "ratio_vs_breath": 1.035,
+   "error_descarte_max": 0.00036
+  },
+  "act_0.8": {
+   "primitivas": 53,
+   "vertices": 18508,
+   "triangulos": 36696,
+   "evals_por_vertice": 164.3,
+   "pruebas_por_vertice": 53.0,
+   "ratio_vs_breath": 1.021,
+   "error_descarte_max": 0.00358
+  },
+  "act_1.0": {
+   "primitivas": 53,
+   "vertices": 18508,
+   "triangulos": 36696,
+   "evals_por_vertice": 163.4,
+   "pruebas_por_vertice": 53.0,
+   "ratio_vs_breath": 1.015,
+   "error_descarte_max": 0.01662
+  },
+  "estimado_ms": {
+   "modelo": "1,0 ms fijo (raster + PS) + 2,0 ms x ratio de VS; ajustado a lo medido en el Quest: Breath L5 = 2,85-3,21 ms, L4 = 1,48-1,58 ms",
+   "peor_ratio": 1.709,
+   "ms": 4.42
+  }
+ },
+ "parametros": {
+  "NArms": 7,
+  "Seed": 11,
+  "Core": 0.55,
+  "CoreHi": 0.08,
+  "LobeOff": 0.18,
+  "LobeOffHi": 0.22,
+  "LobeR": 0.5,
+  "Flat": 0.75,
+  "Len": 0.95,
+  "LenHi": 2.4,
+  "Base": 0.17,
+  "BaseHi": 0.62,
+  "Neck": 0.06,
+  "NeckHi": 0.03,
+  "Taper": 1.7,
+  "Bulb": 0.2,
+  "BulbHi": 0.3,
+  "KBase": 0.14,
+  "KBaseHi": 0.55,
+  "KBulb": 0.1,
+  "KBulbHi": 0.1,
+  "Curl": 0.1,
+  "CurlHi": 0.3,
+  "CurlSpeed": 0.22,
+  "Sway": 0.18,
+  "Noise": 0.14,
+  "NoiseHi": 0.3,
+  "NoiseFreq": 0.75,
+  "NoiseSpeed": 1.0,
+  "Twigs": 2,
+  "Nubs": 4
+ }
+}

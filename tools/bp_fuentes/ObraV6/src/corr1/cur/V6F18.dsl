@@ -1,0 +1,13 @@
+(fn V6F18 ()
+  (if (not (|GetbFB))
+    (|SetbFB true)
+    (Rendering|SetVisibility (Variables|Default|GetEndText) true)
+    (CallFunction|V6Say (Variables|A-Autor|GetVoEnd71)))
+  (CallFunction|V6EndShow)
+  (if (and (not (|GetbFA)) (>= (Variables|Z-Estado|GetPT) (Variables|C-Partitura|GetFinEspera)))
+    (|SetbFA true)
+    (Development|PrintString "V6 END" false)
+    (if (|GetbSmoke)
+      (Game|QuitGame 0)
+      (else
+        (Game|OpenLevel(byName) (Utilities|String|StringToName (Variables|A-Autor|GetLevelName)))))))

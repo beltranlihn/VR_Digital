@@ -1,0 +1,42 @@
+if (Comet > 0.5) {
+float U[9] = {Fu0.x, Fu0.y, Fu0.z, Fu0.w, Fu1.x, Fu1.y, Fu1.z, Fu1.w, Fu2.x};
+float EA[9] = {Ea0.x, Ea0.y, Ea0.z, Ea0.w, Ea1.x, Ea1.y, Ea1.z, Ea1.w, Ea2.x};
+float EB[9] = {Eb0.x, Eb0.y, Eb0.z, Eb0.w, Eb1.x, Eb1.y, Eb1.z, Eb1.w, Eb2.x};
+int v = min((int)(UV1.x * 9.0), 8);
+int slot = min((int)(frac(UV1.x * 9.0) * 3.0), 2);
+float tau = UV2.x * UV2.x;
+float act = (slot == 0) ? 1.0 - smoothstep(RailOut, RailOut + 0.35, U[v]) : 1.0;
+float2 Cn = UV0 * 2.0 - 1.0;
+float rr = dot(Cn, Cn);
+float pt = lerp(exp(-rr * HeadSoft) - exp(-HeadSoft), pow(saturate(1.0 - rr), SoftPow), saturate(tau * 6.0));
+float head = 1.0 - saturate(tau * 10.0);
+float al = CometA * act * pt * pow(1.0 - tau, 1.6) * (0.35 + 0.65 * head);
+Op = saturate(al);
+return lerp(DustCol, DustHot, 0.4 + 0.6 * head) * (1.0 + HeadGlow * head);
+}
+float S[9] = {Ch0.x, Ch0.y, Ch0.z, Ch0.w, Ch1.x, Ch1.y, Ch1.z, Ch1.w, Ch2.x};
+float A[9] = {Fa0.x, Fa0.y, Fa0.z, Fa0.w, Fa1.x, Fa1.y, Fa1.z, Fa1.w, Fa2.x};
+float Z[9] = {Az0.x, Az0.y, Az0.z, Az0.w, Az1.x, Az1.y, Az1.z, Az1.w, Az2.x};
+float2 Cn = UV0 * 2.0 - 1.0;
+float big = step(UV2.y, BigFrac);
+float pt = pow(saturate(1.0 - dot(Cn, Cn)), lerp(SoftPow, BigSoft, big));
+float vis = smoothstep(0.0, 0.08, lerp(DensMin, 1.0, max(Prog, Tor.x)) - frac(UV2.y * 31.7 + UV2.x * 7.1));
+float3 V = normalize(WP - CP);
+float vaz = degrees(atan2(V.y, V.x));
+float rh = RMin * pow(RMax / RMin, UV1.x);
+float scat = 0.0; float tw = 0.0;
+for (int i = 0; i < 9; i++) {
+  float az = radians(Z[i]); float el = radians(WellEl);
+  float3 wd = float3(cos(el) * cos(az), cos(el) * sin(az), sin(el));
+  scat += S[i] * pow(saturate(dot(V, wd)), ScatPow);
+  float a = max(A[i] - rh / WaveSpd, 0.0);
+  float b = (a > 0.0) ? (a / 0.4) * exp(1.0 - a / 0.4) : 0.0;
+  float d = vaz - Z[i]; d -= 360.0 * round(d / 360.0);
+  tw += b * exp(-(d / WinDeg) * (d / WinDeg));
+}
+float dist = length(WP - CP);
+float nf = smoothstep(NearFade, NearFade * 2.0, dist);
+float al = Alpha * (Base + ScatGain * scat + TwGain * tw + Tor.w * Tor.x) * (0.6 + 0.6 * Prog) * pt * nf * vis * lerp(1.0, BigAlpha, big);
+al *= 1.0 - smoothstep(0.75, 1.0, Coda);
+Op = saturate(al);
+return lerp(DustCol, DustHot, saturate(0.6 * scat + tw + 0.5 * Tor.x));

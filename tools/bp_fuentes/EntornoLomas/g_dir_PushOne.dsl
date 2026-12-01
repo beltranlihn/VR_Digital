@@ -1,0 +1,1 @@
+(fn PushOne (Idx) (Rendering|Material|SetVectorParameterValue :Collection "/Game/SoulCharger/EntornoLomas/Materials/MPC_EntornoLomas.MPC_EntornoLomas" :ParameterName (Utilities|Array|Get(acopy) (Variables|8-Datos|GetMpcNames) Idx) :ParameterValue (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetVals) Idx)))

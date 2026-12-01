@@ -1,0 +1,1736 @@
+{
+ "meta": {
+  "voz": "Soul Charger Woman (vJQtyq8I9JyhL0Xpkd5I)",
+  "modelo": "eleven_multilingual_v2",
+  "ajustes": {
+   "stability": 0.75,
+   "similarity_boost": 0.8,
+   "style": 0.0,
+   "speed": 0.925,
+   "use_speaker_boost": true
+  },
+  "formato": "wav PCM 24 kHz 16 bit mono, sin proceso",
+  "fuente": "docs/obra-v6/GUION-V6.md §12",
+  "salida": "Recursos/Audio/V6/VO/"
+ },
+ "clips": [
+  {
+   "id": "V6_01",
+   "text": "What resonates inside you when you hear the word \"soul\"?… What does it mean to you?",
+   "origen": "=",
+   "origen_asset": [
+    "VO_01a"
+   ],
+   "origen_nota": "= `VO_01a`",
+   "donde": "H2",
+   "archivo": "VO/V6_01.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 6.409,
+   "pico_dbfs": -2.11,
+   "rms_dbfs": -16.68,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_02",
+   "text": "As you get comfortable in your seat, take a moment to listen… What is the sound of your soul?",
+   "origen": "=",
+   "origen_asset": [
+    "VO_01c"
+   ],
+   "origen_nota": "= `VO_01c`",
+   "donde": "H2",
+   "archivo": "VO/V6_02.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 7.198,
+   "pico_dbfs": -0.49,
+   "rms_dbfs": -16.49,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_03",
+   "text": "Hi… I'm Alma. Here, your body speaks… and this place listens.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_02"
+   ],
+   "origen_nota": "= `VO_02`",
+   "donde": "H5",
+   "archivo": "VO/V6_03.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 6.502,
+   "pico_dbfs": -2.87,
+   "rms_dbfs": -17.99,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_04",
+   "text": "Before we begin, reach out and touch this light with the hand you'd like to use. It will become your sensor… your connection with this place.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_03"
+   ],
+   "origen_nota": "≈ `VO_03`",
+   "donde": "H6",
+   "archivo": "VO/V6_04.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 11.006,
+   "pico_dbfs": -1.02,
+   "rms_dbfs": -16.21,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_04h",
+   "text": "Just reach out… and touch it.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_03h"
+   ],
+   "origen_nota": "≈ `VO_03h`",
+   "donde": "H6",
+   "archivo": "VO/V6_04h.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.276,
+   "pico_dbfs": -1.85,
+   "rms_dbfs": -16.65,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_05",
+   "text": "Now, choose the soul that best represents you today. Point at the one that calls you… and pull the trigger.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_04"
+   ],
+   "origen_nota": "= `VO_04`",
+   "donde": "H8",
+   "archivo": "VO/V6_05.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 9.288,
+   "pico_dbfs": -1.19,
+   "rms_dbfs": -15.41,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_05h",
+   "text": "Point at one… and pull the trigger.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "H8",
+   "archivo": "VO/V6_05h.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.183,
+   "pico_dbfs": -1.53,
+   "rms_dbfs": -13.73,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_06",
+   "text": "This is your soul.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_05"
+   ],
+   "origen_nota": "≈ `VO_05`",
+   "donde": "H9",
+   "archivo": "VO/V6_06.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 1.254,
+   "pico_dbfs": -1.94,
+   "rms_dbfs": -14.74,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_07",
+   "text": "Five stages await you: breath… heart… mind… sound… and movement.",
+   "origen": "nueva",
+   "origen_asset": [
+    "VO_06b–f"
+   ],
+   "origen_nota": "nueva (reemplaza `VO_06b–f`)",
+   "donde": "H10",
+   "partes": [
+    "V6_07a",
+    "V6_07b",
+    "V6_07c",
+    "V6_07d",
+    "V6_07e"
+   ],
+   "cortes": [
+    {
+     "t": 3.121,
+     "metodo": "audio (0.24 s de silencio)",
+     "entre": "breath / heart"
+    },
+    {
+     "t": 3.947,
+     "metodo": "audio (0.26 s de silencio)",
+     "entre": "heart / mind"
+    },
+    {
+     "t": 4.821,
+     "metodo": "audio (0.21 s de silencio)",
+     "entre": "mind / sound"
+    },
+    {
+     "t": 5.818,
+     "metodo": "audio (0.30 s de silencio)",
+     "entre": "sound / and"
+    }
+   ],
+   "archivo": "VO/_V6_07_toma_completa.wav",
+   "alineacion_palabras": [
+    [
+     "five",
+     0.0,
+     0.395
+    ],
+    [
+     "stages",
+     0.441,
+     1.091
+    ],
+    [
+     "await",
+     1.161,
+     1.544
+    ],
+    [
+     "you",
+     1.649,
+     1.869
+    ],
+    [
+     "breath",
+     2.426,
+     2.891
+    ],
+    [
+     "heart",
+     3.274,
+     3.727
+    ],
+    [
+     "mind",
+     4.098,
+     4.656
+    ],
+    [
+     "sound",
+     4.981,
+     5.608
+    ],
+    [
+     "and",
+     5.921,
+     6.165
+    ],
+    [
+     "movement",
+     6.293,
+     6.966
+    ]
+   ],
+   "subclips": [
+    {
+     "id": "V6_07a",
+     "archivo": "VO/V6_07a.wav",
+     "inicio_en_toma": 0.0,
+     "dur": 3.121,
+     "pico_dbfs": -2.13,
+     "rms_dbfs": -16.04,
+     "sr": 24000,
+     "canales": 1,
+     "bits": 16
+    },
+    {
+     "id": "V6_07b",
+     "archivo": "VO/V6_07b.wav",
+     "inicio_en_toma": 3.121,
+     "dur": 0.826,
+     "pico_dbfs": -7.31,
+     "rms_dbfs": -20.94,
+     "sr": 24000,
+     "canales": 1,
+     "bits": 16
+    },
+    {
+     "id": "V6_07c",
+     "archivo": "VO/V6_07c.wav",
+     "inicio_en_toma": 3.947,
+     "dur": 0.874,
+     "pico_dbfs": -7.65,
+     "rms_dbfs": -17.33,
+     "sr": 24000,
+     "canales": 1,
+     "bits": 16
+    },
+    {
+     "id": "V6_07d",
+     "archivo": "VO/V6_07d.wav",
+     "inicio_en_toma": 4.821,
+     "dur": 0.997,
+     "pico_dbfs": -6.34,
+     "rms_dbfs": -18.74,
+     "sr": 24000,
+     "canales": 1,
+     "bits": 16
+    },
+    {
+     "id": "V6_07e",
+     "archivo": "VO/V6_07e.wav",
+     "inicio_en_toma": 5.818,
+     "dur": 1.473,
+     "pico_dbfs": -2.92,
+     "rms_dbfs": -17.62,
+     "sr": 24000,
+     "canales": 1,
+     "bits": 16
+    }
+   ],
+   "origen_generacion": "elevenlabs",
+   "dur": 7.291,
+   "pico_dbfs": -2.13,
+   "rms_dbfs": -17.19,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_07f",
+   "text": "Each one will charge a part of your soul.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_06g"
+   ],
+   "origen_nota": "≈ `VO_06g`",
+   "donde": "H10",
+   "archivo": "VO/V6_07f.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.647,
+   "pico_dbfs": -2.74,
+   "rms_dbfs": -16.32,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_08",
+   "text": "It will travel with you… right here. Now, follow me.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_07"
+   ],
+   "origen_nota": "≈ `VO_07`",
+   "donde": "H11",
+   "archivo": "VO/V6_08.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.344,
+   "pico_dbfs": -2.37,
+   "rms_dbfs": -16.27,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_10",
+   "text": "This is Entering. Imagine your breath like gentle waves… moving naturally within you.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_10"
+   ],
+   "origen_nota": "= `VO_10`",
+   "donde": "E1",
+   "archivo": "VO/V6_10.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 7.523,
+   "pico_dbfs": -1.04,
+   "rms_dbfs": -14.63,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_11",
+   "text": "Rest your sensor on your belly, just below your ribs.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_11",
+    "VO_IB2"
+   ],
+   "origen_nota": "≈ `VO_11` + `VO_IB2`",
+   "donde": "E2",
+   "archivo": "VO/V6_11.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.437,
+   "pico_dbfs": -5.1,
+   "rms_dbfs": -18.43,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_11h",
+   "text": "A little lower… flat against your belly.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_11h"
+   ],
+   "origen_nota": "≈ `VO_11h`",
+   "donde": "E2",
+   "archivo": "VO/V6_11h.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.647,
+   "pico_dbfs": -0.97,
+   "rms_dbfs": -14.28,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_12",
+   "text": "Now breathe, slowly. See? The circle follows you.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_IB3"
+   ],
+   "origen_nota": "≈ `VO_IB3`",
+   "donde": "E3",
+   "archivo": "VO/V6_12.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 4.087,
+   "pico_dbfs": -4.33,
+   "rms_dbfs": -17.1,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_13",
+   "text": "Take a moment to explore… breathe as you like, and notice how everything moves with you.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_11b"
+   ],
+   "origen_nota": "= `VO_11b`",
+   "donde": "E5",
+   "archivo": "VO/V6_13.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 7.152,
+   "pico_dbfs": -1.45,
+   "rms_dbfs": -15.59,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_14",
+   "text": "Now, let's breathe together. In through your nose… and out slowly through your mouth, as if through a straw. I'll guide you.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_12",
+    "VO_DB2"
+   ],
+   "origen_nota": "≈ `VO_12` + `VO_DB2`",
+   "donde": "E6",
+   "archivo": "VO/V6_14.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 12.028,
+   "pico_dbfs": -1.45,
+   "rms_dbfs": -16.8,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_15a",
+   "text": "Three… two… one…",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_12c"
+   ],
+   "origen_nota": "≈ `VO_12c`",
+   "donde": "E6",
+   "archivo": "VO/V6_15a.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.229,
+   "pico_dbfs": -4.17,
+   "rms_dbfs": -20.33,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_15b",
+   "text": "Inhale.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_12c"
+   ],
+   "origen_nota": "≈ `VO_12c`",
+   "donde": "E6",
+   "archivo": "VO/V6_15b.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 0.743,
+   "pico_dbfs": -1.49,
+   "rms_dbfs": -13.88,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_16a",
+   "text": "Breathe in.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_BI2"
+   ],
+   "origen_nota": "= `VO_BI2`",
+   "donde": "E7",
+   "archivo": "VO/V6_16a.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 0.975,
+   "pico_dbfs": -3.36,
+   "rms_dbfs": -14.51,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_16b",
+   "text": "Hold.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_BH"
+   ],
+   "origen_nota": "= `VO_BH`",
+   "donde": "E7, E8",
+   "archivo": "VO/V6_16b.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 0.65,
+   "pico_dbfs": -4.0,
+   "rms_dbfs": -16.43,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_16c",
+   "text": "And breathe out… slowly.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_BE2"
+   ],
+   "origen_nota": "≈ `VO_BE2`",
+   "donde": "E7",
+   "archivo": "VO/V6_16c.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.136,
+   "pico_dbfs": -3.75,
+   "rms_dbfs": -17.1,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_16d",
+   "text": "One last time… breathe in deeply.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_BF1"
+   ],
+   "origen_nota": "= `VO_BF1`",
+   "donde": "E8",
+   "archivo": "VO/V6_16d.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.322,
+   "pico_dbfs": -1.91,
+   "rms_dbfs": -14.77,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_16e",
+   "text": "Now a long, slow exhale… all the way out.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_BF2"
+   ],
+   "origen_nota": "= `VO_BF2`",
+   "donde": "E8",
+   "archivo": "VO/V6_16e.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.437,
+   "pico_dbfs": -4.93,
+   "rms_dbfs": -17.51,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_16f",
+   "text": "Hold… with your lungs empty.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_BF3"
+   ],
+   "origen_nota": "≈ `VO_BF3`",
+   "donde": "E8",
+   "archivo": "VO/V6_16f.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.183,
+   "pico_dbfs": -2.81,
+   "rms_dbfs": -13.89,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_16g",
+   "text": "Breathe in through your nose.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_BF4"
+   ],
+   "origen_nota": "= `VO_BF4`",
+   "donde": "E9",
+   "archivo": "VO/V6_16g.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 1.718,
+   "pico_dbfs": -2.36,
+   "rms_dbfs": -14.03,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_16h",
+   "text": "And let it go, with a sigh… and a smile.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_BF5"
+   ],
+   "origen_nota": "= `VO_BF5`",
+   "donde": "E9",
+   "archivo": "VO/V6_16h.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.065,
+   "pico_dbfs": -3.3,
+   "rms_dbfs": -15.65,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_16i",
+   "text": "Now let your breath return to its natural rhythm.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_BF6"
+   ],
+   "origen_nota": "= `VO_BF6`",
+   "donde": "E9",
+   "archivo": "VO/V6_16i.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.39,
+   "pico_dbfs": -0.8,
+   "rms_dbfs": -12.94,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_17",
+   "text": "Beautifully done… you and this place breathed as one. Let's give this breath to your soul.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_13"
+   ],
+   "origen_nota": "≈ `VO_13`",
+   "donde": "cierre K0",
+   "archivo": "VO/V6_17.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 7.709,
+   "pico_dbfs": -1.65,
+   "rms_dbfs": -16.6,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_18",
+   "text": "Now… let's listen a little deeper.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_14"
+   ],
+   "origen_nota": "≈ `VO_14`",
+   "donde": "invitación K0",
+   "archivo": "VO/V6_18.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.554,
+   "pico_dbfs": -2.04,
+   "rms_dbfs": -14.64,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_20",
+   "text": "This is Recognizing. Here, we listen to the heart.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_15"
+   ],
+   "origen_nota": "≈ `VO_15`",
+   "donde": "R1",
+   "archivo": "VO/V6_20.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.854,
+   "pico_dbfs": -1.75,
+   "rms_dbfs": -14.65,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_21",
+   "text": "Place your sensor on your chest, over your heart… and stay still for a moment.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_16"
+   ],
+   "origen_nota": "≈ `VO_16`",
+   "donde": "R2",
+   "archivo": "VO/V6_21.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 5.851,
+   "pico_dbfs": -1.64,
+   "rms_dbfs": -16.22,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_21h",
+   "text": "A little higher… and very still.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_16h"
+   ],
+   "origen_nota": "= `VO_16h`",
+   "donde": "R2",
+   "archivo": "VO/V6_21h.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.368,
+   "pico_dbfs": -2.35,
+   "rms_dbfs": -17.04,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_22",
+   "text": "Can you hear your heartbeat?… Can you feel its rhythm?",
+   "origen": "=",
+   "origen_asset": [
+    "VO_17a"
+   ],
+   "origen_nota": "= `VO_17a`",
+   "donde": "R5",
+   "archivo": "VO/V6_22.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.437,
+   "pico_dbfs": -1.28,
+   "rms_dbfs": -15.66,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_23",
+   "text": "Your heart has kept time for you, every moment of your life… quietly, without asking. Rest here, and thank it.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_DH5"
+   ],
+   "origen_nota": "= `VO_DH5`",
+   "donde": "R6",
+   "archivo": "VO/V6_23.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 9.381,
+   "pico_dbfs": -1.82,
+   "rms_dbfs": -15.07,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_24",
+   "text": "Does gratitude flow through your heartbeat?",
+   "origen": "=",
+   "origen_asset": [
+    "VO_17c"
+   ],
+   "origen_nota": "= `VO_17c`",
+   "donde": "R7",
+   "archivo": "VO/V6_24.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.693,
+   "pico_dbfs": -3.46,
+   "rms_dbfs": -15.49,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_25",
+   "text": "Well done… your heart has spoken. Let's give its rhythm to your soul.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_18"
+   ],
+   "origen_nota": "≈ `VO_18`",
+   "donde": "cierre K1",
+   "archivo": "VO/V6_25.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 5.062,
+   "pico_dbfs": -2.71,
+   "rms_dbfs": -14.84,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_26",
+   "text": "Now… let your thoughts become quiet.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_19"
+   ],
+   "origen_nota": "≈ `VO_19`",
+   "donde": "invitación K1",
+   "archivo": "VO/V6_26.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.461,
+   "pico_dbfs": -3.59,
+   "rms_dbfs": -17.4,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_30",
+   "text": "This is Loving. Here, there is nothing to do… only one place to rest your attention.",
+   "origen": "nueva",
+   "origen_asset": [
+    "VO_20"
+   ],
+   "origen_nota": "nueva (reemplaza `VO_20`)",
+   "donde": "L1",
+   "archivo": "VO/V6_30.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 7.198,
+   "pico_dbfs": -2.0,
+   "rms_dbfs": -16.17,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_31",
+   "text": "Look at the light in front of you… and simply stay with it.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "L2",
+   "archivo": "VO/V6_31.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.437,
+   "pico_dbfs": -1.44,
+   "rms_dbfs": -13.44,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_32",
+   "text": "When your gaze rests and your body is still, everything around you grows calm. If you drift away… it stirs. Just come back.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "L2",
+   "archivo": "VO/V6_32.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 11.424,
+   "pico_dbfs": -1.47,
+   "rms_dbfs": -18.12,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_33",
+   "text": "Rest your eyes on it… and let everything else go.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "L3",
+   "archivo": "VO/V6_33.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.669,
+   "pico_dbfs": -3.68,
+   "rms_dbfs": -15.85,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_34",
+   "text": "There… stay with it.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "L4",
+   "archivo": "VO/V6_34.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 1.579,
+   "pico_dbfs": -3.45,
+   "rms_dbfs": -17.19,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_35a",
+   "text": "…and come back. Gently.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "L6",
+   "archivo": "VO/V6_35a.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.276,
+   "pico_dbfs": -3.67,
+   "rms_dbfs": -18.57,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_35b",
+   "text": "It's alright… come back to the light.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "L6",
+   "archivo": "VO/V6_35b.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.229,
+   "pico_dbfs": -2.44,
+   "rms_dbfs": -16.73,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_36",
+   "text": "Where your attention rests… light gathers.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "L7",
+   "archivo": "VO/V6_36.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.158,
+   "pico_dbfs": -0.7,
+   "rms_dbfs": -14.79,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_37",
+   "text": "And relax… and relax… and relax.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "L8",
+   "archivo": "VO/V6_37.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.297,
+   "pico_dbfs": -2.96,
+   "rms_dbfs": -17.36,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_38",
+   "text": "Look how bright it has become. Let's give this stillness to your soul.",
+   "origen": "nueva",
+   "origen_asset": [
+    "VO_23b"
+   ],
+   "origen_nota": "nueva (reemplaza `VO_23b`)",
+   "donde": "cierre K2",
+   "archivo": "VO/V6_38.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 4.783,
+   "pico_dbfs": -0.98,
+   "rms_dbfs": -15.8,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_39",
+   "text": "Now… let's wake the body.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_25"
+   ],
+   "origen_nota": "≈ `VO_25`",
+   "donde": "invitación K2",
+   "archivo": "VO/V6_39.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 1.625,
+   "pico_dbfs": -2.78,
+   "rms_dbfs": -16.28,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_40",
+   "text": "This is Attracting. Every sound here is waiting for you.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_26"
+   ],
+   "origen_nota": "≈ `VO_26`",
+   "donde": "A1",
+   "archivo": "VO/V6_40.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 4.551,
+   "pico_dbfs": -2.03,
+   "rms_dbfs": -16.65,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_41",
+   "text": "Strike a note with the tip of your controller. Soft or strong… it listens.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "A2",
+   "archivo": "VO/V6_41.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 6.176,
+   "pico_dbfs": -1.85,
+   "rms_dbfs": -17.98,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_41h",
+   "text": "Go on… touch any note.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "A2",
+   "archivo": "VO/V6_41h.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 1.904,
+   "pico_dbfs": -1.18,
+   "rms_dbfs": -16.63,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_42",
+   "text": "Now play… and listen to what comes back.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "A4",
+   "archivo": "VO/V6_42.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.647,
+   "pico_dbfs": -1.94,
+   "rms_dbfs": -15.83,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_43",
+   "text": "Touch a note… the place will answer.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "A5",
+   "archivo": "VO/V6_43.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 1.997,
+   "pico_dbfs": -1.77,
+   "rms_dbfs": -15.0,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_44",
+   "text": "Can you feel your magnetism?… What are you attracting?",
+   "origen": "=",
+   "origen_asset": [
+    "VO_27b"
+   ],
+   "origen_nota": "= `VO_27b`",
+   "donde": "A6",
+   "archivo": "VO/V6_44.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.437,
+   "pico_dbfs": -0.42,
+   "rms_dbfs": -15.17,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_45",
+   "text": "Listen… this is your melody.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_28"
+   ],
+   "origen_nota": "= `VO_28`",
+   "donde": "A7",
+   "archivo": "VO/V6_45.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.09,
+   "pico_dbfs": -3.83,
+   "rms_dbfs": -16.59,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_46",
+   "text": "Let's charge this melody into your soul.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_29"
+   ],
+   "origen_nota": "= `VO_29`",
+   "donde": "cierre K3",
+   "archivo": "VO/V6_46.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.647,
+   "pico_dbfs": -1.27,
+   "rms_dbfs": -15.99,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_47",
+   "text": "One last stage. Now… you create.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_30"
+   ],
+   "origen_nota": "= `VO_30`",
+   "donde": "invitación K3",
+   "archivo": "VO/V6_47.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.019,
+   "pico_dbfs": -3.51,
+   "rms_dbfs": -16.76,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_50",
+   "text": "This is Surrounding, the final stage of your journey. Use this space as a canvas… to create your own world.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_31"
+   ],
+   "origen_nota": "= `VO_31`",
+   "donde": "S1",
+   "archivo": "VO/V6_50.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 8.359,
+   "pico_dbfs": -1.35,
+   "rms_dbfs": -15.72,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_51",
+   "text": "This is your palette… and this is your brush.",
+   "origen": "≈",
+   "origen_asset": [
+    "IC_14"
+   ],
+   "origen_nota": "≈ `IC_14`",
+   "donde": "S2",
+   "archivo": "VO/V6_51.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.39,
+   "pico_dbfs": -2.13,
+   "rms_dbfs": -15.26,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_52",
+   "text": "Choose a color, a brush, and the size of your stroke.",
+   "origen": "nueva",
+   "origen_asset": [
+    "IC_15–17"
+   ],
+   "origen_nota": "nueva (reúne `IC_15–17`)",
+   "donde": "S3",
+   "archivo": "VO/V6_52.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.669,
+   "pico_dbfs": -1.68,
+   "rms_dbfs": -15.75,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_53",
+   "text": "These two undo, and bring back, your last stroke.",
+   "origen": "nueva",
+   "origen_asset": [
+    "IC_18–19"
+   ],
+   "origen_nota": "nueva (reúne `IC_18–19`)",
+   "donde": "S4",
+   "archivo": "VO/V6_53.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 4.412,
+   "pico_dbfs": -2.61,
+   "rms_dbfs": -16.83,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_54",
+   "text": "Touch the palette with the tip of the brush to choose. Then hold the trigger… and draw.",
+   "origen": "≈",
+   "origen_asset": [
+    "IC_21"
+   ],
+   "origen_nota": "≈ `IC_21`",
+   "donde": "S5",
+   "archivo": "VO/V6_54.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 5.573,
+   "pico_dbfs": -1.87,
+   "rms_dbfs": -16.17,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_55",
+   "text": "The canvas is yours.",
+   "origen": "≈",
+   "origen_asset": [
+    "IC_27"
+   ],
+   "origen_nota": "≈ `IC_27`",
+   "donde": "S6",
+   "archivo": "VO/V6_55.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 1.579,
+   "pico_dbfs": -1.63,
+   "rms_dbfs": -15.37,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_55h",
+   "text": "Hold the trigger… and move your hand.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_32h"
+   ],
+   "origen_nota": "≈ `VO_32h`",
+   "donde": "S6",
+   "archivo": "VO/V6_55h.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.229,
+   "pico_dbfs": -2.48,
+   "rms_dbfs": -14.07,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_56",
+   "text": "A painting of love, a dance of life, an image of the soul.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_32"
+   ],
+   "origen_nota": "= `VO_32`",
+   "donde": "S8",
+   "archivo": "VO/V6_56.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 4.598,
+   "pico_dbfs": -1.68,
+   "rms_dbfs": -15.37,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_57",
+   "text": "Can your emotions become visible textures?",
+   "origen": "=",
+   "origen_asset": [
+    "VO_32b"
+   ],
+   "origen_nota": "= `VO_32b`",
+   "donde": "S9",
+   "archivo": "VO/V6_57.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.786,
+   "pico_dbfs": -1.77,
+   "rms_dbfs": -16.85,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_58",
+   "text": "Take your time… a few last strokes.",
+   "origen": "nueva",
+   "origen_asset": [
+    "VO_32c"
+   ],
+   "origen_nota": "nueva (reemplaza `VO_32c`)",
+   "donde": "S10",
+   "archivo": "VO/V6_58.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.786,
+   "pico_dbfs": -3.39,
+   "rms_dbfs": -15.8,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_59",
+   "text": "Now let it rest… and look at what you carried inside.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "S11",
+   "archivo": "VO/V6_59.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 3.715,
+   "pico_dbfs": -0.85,
+   "rms_dbfs": -14.33,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_60",
+   "text": "Let's give your creation to your soul.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "final",
+   "archivo": "VO/V6_60.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.647,
+   "pico_dbfs": -1.61,
+   "rms_dbfs": -14.8,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_61",
+   "text": "Your soul is fully charged.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_33"
+   ],
+   "origen_nota": "= `VO_33`",
+   "donde": "final",
+   "archivo": "VO/V6_61.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 1.672,
+   "pico_dbfs": -1.79,
+   "rms_dbfs": -13.8,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_62",
+   "text": "As you gently return… notice what has changed.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_34a"
+   ],
+   "origen_nota": "= `VO_34a`",
+   "donde": "final",
+   "archivo": "VO/V6_62.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 4.272,
+   "pico_dbfs": -0.63,
+   "rms_dbfs": -15.08,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_63",
+   "text": "Welcome back. This is what I could perceive of you: your breath… your heartbeat… your focus… your melody… and what you carry inside.",
+   "origen": "≈",
+   "origen_asset": [
+    "VO_34b"
+   ],
+   "origen_nota": "≈ `VO_34b` (\"calm\" → \"focus\")",
+   "donde": "X2",
+   "archivo": "VO/V6_63.wav",
+   "cues": {
+    "breath": 4.191,
+    "heartbeat": 5.283,
+    "focus": 6.56,
+    "melody": 7.906,
+    "what_you_carry": 9.137
+   },
+   "cues_orden": [
+    "breath",
+    "heartbeat",
+    "focus",
+    "melody",
+    "what_you_carry"
+   ],
+   "alineacion_palabras": [
+    [
+     "welcome",
+     0.0,
+     0.557
+    ],
+    [
+     "back",
+     0.604,
+     1.022
+    ],
+    [
+     "this",
+     1.428,
+     1.66
+    ],
+    [
+     "is",
+     1.73,
+     1.846
+    ],
+    [
+     "what",
+     1.916,
+     2.148
+    ],
+    [
+     "i",
+     2.241,
+     2.287
+    ],
+    [
+     "could",
+     2.415,
+     2.612
+    ],
+    [
+     "perceive",
+     2.659,
+     3.135
+    ],
+    [
+     "of",
+     3.181,
+     3.251
+    ],
+    [
+     "you",
+     3.32,
+     3.529
+    ],
+    [
+     "your",
+     3.936,
+     4.122
+    ],
+    [
+     "breath",
+     4.191,
+     4.598
+    ],
+    [
+     "your",
+     5.004,
+     5.19
+    ],
+    [
+     "heartbeat",
+     5.283,
+     5.944
+    ],
+    [
+     "your",
+     6.293,
+     6.467
+    ],
+    [
+     "focus",
+     6.56,
+     7.187
+    ],
+    [
+     "your",
+     7.663,
+     7.837
+    ],
+    [
+     "melody",
+     7.906,
+     8.464
+    ],
+    [
+     "and",
+     8.905,
+     9.079
+    ],
+    [
+     "what",
+     9.137,
+     9.311
+    ],
+    [
+     "you",
+     9.369,
+     9.462
+    ],
+    [
+     "carry",
+     9.555,
+     9.927
+    ],
+    [
+     "inside",
+     9.985,
+     10.739
+    ]
+   ],
+   "origen_generacion": "elevenlabs",
+   "dur": 10.82,
+   "pico_dbfs": -1.34,
+   "rms_dbfs": -14.48,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16,
+   "cues_inicio_frase": {
+    "breath": 3.936,
+    "heartbeat": 5.004,
+    "focus": 6.293,
+    "melody": 7.663,
+    "what_you_carry": 8.905
+   }
+  },
+  {
+   "id": "V6_64",
+   "text": "Point at anything you'd like to see closer.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "X3",
+   "archivo": "VO/V6_64.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.508,
+   "pico_dbfs": -2.07,
+   "rms_dbfs": -15.04,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_65",
+   "text": "Would you like to share your journey? Your soul would join the constellation.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_36b"
+   ],
+   "origen_nota": "= `VO_36b`",
+   "donde": "X5",
+   "archivo": "VO/V6_65.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 4.783,
+   "pico_dbfs": -1.65,
+   "rms_dbfs": -13.63,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_66",
+   "text": "Point at your answer… and pull the trigger.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_36p"
+   ],
+   "origen_nota": "= `VO_36p`",
+   "donde": "X5",
+   "archivo": "VO/V6_66.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 2.786,
+   "pico_dbfs": -2.03,
+   "rms_dbfs": -14.48,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_67",
+   "text": "Your soul will lead the way.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_35a"
+   ],
+   "origen_nota": "= `VO_35a`",
+   "donde": "X6a",
+   "archivo": "VO/V6_67.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 1.718,
+   "pico_dbfs": -3.66,
+   "rms_dbfs": -14.73,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_68",
+   "text": "Then keep it close. Follow me.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "X6b",
+   "archivo": "VO/V6_68.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 1.765,
+   "pico_dbfs": -1.89,
+   "rms_dbfs": -14.34,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_69",
+   "text": "Every soul that passed through here left a light. Now, yours is among them.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_35b"
+   ],
+   "origen_nota": "= `VO_35b`",
+   "donde": "X7",
+   "archivo": "VO/V6_69.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 5.573,
+   "pico_dbfs": -2.03,
+   "rms_dbfs": -16.14,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_69k",
+   "text": "Every soul that passed through here left a light. Yours stays with you.",
+   "origen": "nueva",
+   "origen_asset": [],
+   "origen_nota": "nueva",
+   "donde": "X7",
+   "archivo": "VO/V6_69k.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 4.876,
+   "pico_dbfs": -1.74,
+   "rms_dbfs": -14.34,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_70",
+   "text": "If your soul left you a gift today… what would it be? Hold it softly throughout your day. Thank you for showing up.",
+   "origen": "=",
+   "origen_asset": [
+    "VO_37"
+   ],
+   "origen_nota": "= `VO_37`",
+   "donde": "X8",
+   "archivo": "VO/V6_70.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 8.916,
+   "pico_dbfs": -1.6,
+   "rms_dbfs": -16.44,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  },
+  {
+   "id": "V6_71",
+   "text": "You can take off your headset now.",
+   "origen": "≈",
+   "origen_asset": [
+    "IC_31"
+   ],
+   "origen_nota": "≈ `IC_31`",
+   "donde": "X9",
+   "archivo": "VO/V6_71.wav",
+   "origen_generacion": "elevenlabs",
+   "dur": 1.95,
+   "pico_dbfs": -1.81,
+   "rms_dbfs": -14.02,
+   "sr": 24000,
+   "canales": 1,
+   "bits": 16
+  }
+ ]
+}

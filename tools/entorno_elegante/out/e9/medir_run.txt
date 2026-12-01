@@ -1,0 +1,27 @@
+C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\entorno_elegante\out\e9\UECommandLine_terrperf.txt: 1 file pushed, 0 skipped. 0.2 MB/s (44 bytes in 0.000s)
+C:\Users\beltr\Desktop\Alma Digital Studio\Projects\VR Unreal\tools\entorno_elegante\out\e9\UECommandLine_terrperf.txt: 1 file pushed, 0 skipped. 0.3 MB/s (44 bytes in 0.000s)
+linea de comandos: ../../../VR_Test/VR_Test.uproject -TerrPerf
+  /sdcard/Android/data/com.almadigital.entornoelegante/files/UnrealGame/VR_Test -> ../../../VR_Test/VR_Test.uproject -TerrPerf
+  /sdcard/UnrealGame/VR_Test -> ../../../VR_Test/VR_Test.uproject -TerrPerf
+midiendo 393s ...
+11-23 01:56:11.439 D/UE      ( 6053): [2026.11.23-00.56.11:439][  0]LogBlueprintUserMessages: [BP_ElegTerrPerf_SC_C_0] MBPERF config terreno dur=25.0
+11-23 01:56:11.439 D/UE      ( 6053): [2026.11.23-00.56.11:439][  0]LogBlueprintUserMessages: [BP_ElegTerrPerf_SC_C_0] MBPERF config terreno dur=25.0
+errores de Blueprint: 0
+fase             pas  App med  App p95    App@456   GPU%   FPS MHz
+nuevo_frente       1    10.02    10.48      11.94   0.80  72.5 [285, 545]
+nuevo_frente       2     9.97    10.20      11.92   0.80  72.5 [545]
+nuevo_frente       3     9.91    10.31      11.84   0.79  72.5 [545]
+viejo_frente       1    10.76    11.05      12.86   0.85  72.6 [545]
+viejo_frente       2    10.63    10.85      12.70   0.85  72.5 [545]
+sin_terreno_frente   1     7.29     7.63       7.29   0.60  72.4 [456, 545]
+sin_terreno_frente   2     7.26     7.58       7.43   0.60  72.6 [456, 492]
+nuevo_atras        1     7.40     7.72       7.40   0.61  72.5 [456]
+nuevo_atras        2     7.36     7.68       7.36   0.61  72.7 [456]
+viejo_atras        1    10.05    10.52      12.01   0.80  72.6 [456, 545]
+viejo_atras        2     8.89     9.06       8.89   0.74  72.6 [456]
+sin_terreno_atras   1     4.25     4.54       4.43   0.37  72.6 [456, 492]
+sin_terreno_atras   2     4.24     4.46       4.24   0.38  72.6 [456]
+todo_frente        1    10.82    11.20      12.85   0.85  72.5 [456, 545]
+todo_frente        2    10.93    11.14      13.06   0.85  72.7 [545]
+medianas normalizadas a 456 MHz: {'nuevo_frente': [11.94, 11.92, 11.84], 'viejo_frente': [12.86, 12.7], 'sin_terreno_frente': [7.29, 7.43], 'nuevo_atras': [7.4, 7.36], 'viejo_atras': [12.01, 8.89], 'sin_terreno_atras': [4.43, 4.24], 'todo_frente': [12.85, 13.06]}
+log: /c/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/tools/entorno_elegante/out/e9/terrperf_20261123-015608.raw

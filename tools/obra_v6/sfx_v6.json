@@ -1,0 +1,707 @@
+{
+ "meta": {
+  "endpoint": "POST /v1/sound-generation",
+  "prompt_influence": 0.4,
+  "formato_api": "pcm_44100",
+  "salida": "Recursos/Audio/V6/SFX/",
+  "criterio": "puntaje = corte al final (nivel de los ultimos 50 ms vs maximo, > -40 dB penaliza) + golpe no pedido (subida > 12 dB en 10 ms) + saturacion; menor = mejor"
+ },
+ "efectos": [
+  {
+   "id": "SFX_V6_VeilClose",
+   "donde": "el velo cierra",
+   "duracion_pedida": 2.5,
+   "prompt": "soft airy whoosh swelling into a warm sustained pad, gentle, meditative, no percussion",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_VeilClose_t1.wav",
+     "dur": 4.96,
+     "sr": 44100,
+     "pico_dbfs": 0.0,
+     "fin_rel_db": -79.8,
+     "golpe_db": 9.8,
+     "t_golpe": 0.92,
+     "muestras_saturadas": 144,
+     "puntaje": 150.0
+    },
+    {
+     "archivo": "SFX_V6_VeilClose_t2.wav",
+     "dur": 4.96,
+     "sr": 44100,
+     "pico_dbfs": 0.0,
+     "fin_rel_db": -78.8,
+     "golpe_db": 12.0,
+     "t_golpe": 3.33,
+     "muestras_saturadas": 33,
+     "puntaje": 150.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/SBubbleHoverOut.SBubbleHoverOut",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "errores": [
+    "401 b'{\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission sound_generation to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"24c1ec40e4fe95694d07487a2d231c5a\"}}'",
+    "401 b'{\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission sound_generation to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"2a732581ba87532b10a7ab7dfc5b7e8b\"}}'",
+    "401 b'{\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission sound_generation to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"eb482505ce49adc91e2297642f6fa68f\"}}'",
+    "401 b'{\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission sound_generation to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"d690e875e5c3f93c4f0845c95a0706d6\"}}'"
+   ],
+   "elegida": "SFX_V6_VeilClose_t1.wav",
+   "archivo": "SFX_V6_VeilClose.wav",
+   "motivo": "SFX_V6_VeilClose_t1.wav: fin -79.8 dB, golpe 9.8 dB | otra SFX_V6_VeilClose_t2.wav: fin -78.8 dB, golpe 12.0 dB"
+  },
+  {
+   "id": "SFX_V6_VeilOpen",
+   "donde": "el velo abre",
+   "duracion_pedida": 2.5,
+   "prompt": "warm sustained pad gently dissolving into soft open air, calm, meditative, no percussion",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_VeilOpen_t1.wav",
+     "dur": 4.96,
+     "sr": 44100,
+     "pico_dbfs": 0.0,
+     "fin_rel_db": -56.6,
+     "golpe_db": 5.2,
+     "t_golpe": 0.83,
+     "muestras_saturadas": 886,
+     "puntaje": 150.0
+    },
+    {
+     "archivo": "SFX_V6_VeilOpen_t2.wav",
+     "dur": 4.96,
+     "sr": 44100,
+     "pico_dbfs": -0.0,
+     "fin_rel_db": -42.5,
+     "golpe_db": 6.3,
+     "t_golpe": 1.35,
+     "muestras_saturadas": 21,
+     "puntaje": 150.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/SBubbleHoverOn.SBubbleHoverOn",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "errores": [
+    "401 b'{\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission sound_generation to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"a4b5266dd6d90daedbd18ad86a6fd93e\"}}'",
+    "401 b'{\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission sound_generation to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"3b38875b0f95d1809396129a87acba14\"}}'",
+    "401 b'{\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission sound_generation to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"d1f3ce440b9598c24dfdcc0f96cf486c\"}}'",
+    "401 b'{\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission sound_generation to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"6757bf3b78b9e97e12a80b01ee99594b\"}}'"
+   ],
+   "elegida": "SFX_V6_VeilOpen_t1.wav",
+   "archivo": "SFX_V6_VeilOpen.wav",
+   "motivo": "SFX_V6_VeilOpen_t1.wav: fin -56.6 dB, golpe 5.2 dB | otra SFX_V6_VeilOpen_t2.wav: fin -42.5 dB, golpe 6.3 dB"
+  },
+  {
+   "id": "SFX_V6_Title",
+   "donde": "aparece el título de la etapa",
+   "duracion_pedida": 3.0,
+   "prompt": "single soft glass bell tone with a long shimmering tail, calm, deep, in D",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_Title_t1.wav",
+     "dur": 6.0,
+     "sr": 44100,
+     "pico_dbfs": -13.77,
+     "fin_rel_db": -44.9,
+     "golpe_db": 3.4,
+     "t_golpe": 5.63,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    },
+    {
+     "archivo": "SFX_V6_Title_t2.wav",
+     "dur": 6.0,
+     "sr": 44100,
+     "pico_dbfs": -6.96,
+     "fin_rel_db": -50.2,
+     "golpe_db": 7.9,
+     "t_golpe": 5.98,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/ProtoSelect.ProtoSelect",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_Title_t1.wav",
+   "archivo": "SFX_V6_Title.wav",
+   "motivo": "SFX_V6_Title_t1.wav: fin -44.9 dB, golpe 3.4 dB | otra SFX_V6_Title_t2.wav: fin -50.2 dB, golpe 7.9 dB"
+  },
+  {
+   "id": "SFX_V6_StepOk",
+   "donde": "un paso del panel cumplido",
+   "duracion_pedida": 1.0,
+   "prompt": "tiny gentle positive chime, two soft ascending glass notes, very subtle",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_StepOk_t1.wav",
+     "dur": 2.0,
+     "sr": 44100,
+     "pico_dbfs": -14.35,
+     "fin_rel_db": -48.8,
+     "golpe_db": 5.1,
+     "t_golpe": 1.51,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    },
+    {
+     "archivo": "SFX_V6_StepOk_t2.wav",
+     "dur": 2.0,
+     "sr": 44100,
+     "pico_dbfs": -11.9,
+     "fin_rel_db": -41.6,
+     "golpe_db": 10.6,
+     "t_golpe": 1.98,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/ProtoSelect.ProtoSelect",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_StepOk_t1.wav",
+   "archivo": "SFX_V6_StepOk.wav",
+   "motivo": "SFX_V6_StepOk_t1.wav: fin -48.8 dB, golpe 5.1 dB | otra SFX_V6_StepOk_t2.wav: fin -41.6 dB, golpe 10.6 dB"
+  },
+  {
+   "id": "SFX_V6_HandChosen",
+   "donde": "la luz entra en el mando",
+   "duracion_pedida": 1.5,
+   "prompt": "soft magnetic click followed by a warm glowing bloom, gentle, close",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_HandChosen_t1.wav",
+     "dur": 2.96,
+     "sr": 44100,
+     "pico_dbfs": -5.95,
+     "fin_rel_db": -70.6,
+     "golpe_db": 42.2,
+     "t_golpe": 0.96,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    },
+    {
+     "archivo": "SFX_V6_HandChosen_t2.wav",
+     "dur": 2.96,
+     "sr": 44100,
+     "pico_dbfs": -4.69,
+     "fin_rel_db": -72.0,
+     "golpe_db": 30.2,
+     "t_golpe": 0.09,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/ProtoSelect.ProtoSelect",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_HandChosen_t1.wav",
+   "archivo": "SFX_V6_HandChosen.wav",
+   "motivo": "SFX_V6_HandChosen_t1.wav: fin -70.6 dB, golpe 42.2 dB | otra SFX_V6_HandChosen_t2.wav: fin -72.0 dB, golpe 30.2 dB"
+  },
+  {
+   "id": "SFX_V6_SoulOut",
+   "donde": "el alma sale del HUD",
+   "duracion_pedida": 1.2,
+   "prompt": "small luminous object whooshing softly forward, delicate sparkling air trail, gentle rising pitch",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_SoulOut_t1.wav",
+     "dur": 2.4,
+     "sr": 44100,
+     "pico_dbfs": -1.97,
+     "fin_rel_db": -42.0,
+     "golpe_db": 10.3,
+     "t_golpe": 2.38,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    },
+    {
+     "archivo": "SFX_V6_SoulOut_t2.wav",
+     "dur": 2.4,
+     "sr": 44100,
+     "pico_dbfs": -3.48,
+     "fin_rel_db": -47.3,
+     "golpe_db": 8.7,
+     "t_golpe": 2.38,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/SBubbleHoverOn.SBubbleHoverOn",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_SoulOut_t1.wav",
+   "archivo": "SFX_V6_SoulOut.wav",
+   "motivo": "SFX_V6_SoulOut_t1.wav: fin -42.0 dB, golpe 10.3 dB | otra SFX_V6_SoulOut_t2.wav: fin -47.3 dB, golpe 8.7 dB"
+  },
+  {
+   "id": "SFX_V6_ChargeFill",
+   "donde": "se llena una cavidad",
+   "duracion_pedida": 3.5,
+   "prompt": "warm energy slowly swelling, deep soft hum rising with shimmering harmonics, smooth, ends unresolved",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_ChargeFill_t1.wav",
+     "dur": 6.96,
+     "sr": 44100,
+     "pico_dbfs": -3.66,
+     "fin_rel_db": -61.4,
+     "golpe_db": 3.5,
+     "t_golpe": 1.8,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    },
+    {
+     "archivo": "SFX_V6_ChargeFill_t2.wav",
+     "dur": 6.96,
+     "sr": 44100,
+     "pico_dbfs": -2.0,
+     "fin_rel_db": -72.6,
+     "golpe_db": 4.7,
+     "t_golpe": 0.26,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/Charge1.Charge1",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_ChargeFill_t1.wav",
+   "archivo": "SFX_V6_ChargeFill.wav",
+   "motivo": "SFX_V6_ChargeFill_t1.wav: fin -61.4 dB, golpe 3.5 dB | otra SFX_V6_ChargeFill_t2.wav: fin -72.6 dB, golpe 4.7 dB"
+  },
+  {
+   "id": "SFX_V6_ChargeSet",
+   "donde": "la cavidad queda fija",
+   "duracion_pedida": 1.5,
+   "prompt": "soft resonant bell bloom with a warm low pulse, satisfying, calm, short tail",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_ChargeSet_t1.wav",
+     "dur": 2.96,
+     "sr": 44100,
+     "pico_dbfs": -4.27,
+     "fin_rel_db": -48.3,
+     "golpe_db": 13.3,
+     "t_golpe": 2.94,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    },
+    {
+     "archivo": "SFX_V6_ChargeSet_t2.wav",
+     "dur": 2.96,
+     "sr": 44100,
+     "pico_dbfs": -2.06,
+     "fin_rel_db": -58.3,
+     "golpe_db": 6.0,
+     "t_golpe": 0.2,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/Charge1.Charge1",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_ChargeSet_t1.wav",
+   "archivo": "SFX_V6_ChargeSet.wav",
+   "motivo": "SFX_V6_ChargeSet_t1.wav: fin -48.3 dB, golpe 13.3 dB | otra SFX_V6_ChargeSet_t2.wav: fin -58.3 dB, golpe 6.0 dB"
+  },
+  {
+   "id": "SFX_V6_SoulBack",
+   "donde": "el alma vuelve al HUD",
+   "duracion_pedida": 1.2,
+   "prompt": "small luminous object gliding softly back and settling, delicate sparkle, gentle falling pitch",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_SoulBack_t1.wav",
+     "dur": 2.4,
+     "sr": 44100,
+     "pico_dbfs": -12.09,
+     "fin_rel_db": -48.6,
+     "golpe_db": 11.0,
+     "t_golpe": 0.21,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    },
+    {
+     "archivo": "SFX_V6_SoulBack_t2.wav",
+     "dur": 2.4,
+     "sr": 44100,
+     "pico_dbfs": -11.94,
+     "fin_rel_db": -46.1,
+     "golpe_db": 4.1,
+     "t_golpe": 2.38,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/SBubbleHoverOut.SBubbleHoverOut",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_SoulBack_t1.wav",
+   "archivo": "SFX_V6_SoulBack.wav",
+   "motivo": "SFX_V6_SoulBack_t1.wav: fin -48.6 dB, golpe 11.0 dB | otra SFX_V6_SoulBack_t2.wav: fin -46.1 dB, golpe 4.1 dB"
+  },
+  {
+   "id": "SFX_V6_FinalCharge",
+   "donde": "giro de la carga final",
+   "duracion_pedida": 3.0,
+   "prompt": "powerful but soft energy crescendo, rising shimmering harmonics and deep swell, building tension, no percussion",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_FinalCharge_t1.wav",
+     "dur": 6.0,
+     "sr": 44100,
+     "pico_dbfs": 0.0,
+     "fin_rel_db": -73.8,
+     "golpe_db": 4.9,
+     "t_golpe": 5.7,
+     "muestras_saturadas": 34,
+     "puntaje": 150.0
+    },
+    {
+     "archivo": "SFX_V6_FinalCharge_t2.wav",
+     "dur": 6.0,
+     "sr": 44100,
+     "pico_dbfs": 0.0,
+     "fin_rel_db": -66.8,
+     "golpe_db": 8.9,
+     "t_golpe": 2.56,
+     "muestras_saturadas": 172,
+     "puntaje": 150.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/Charge1.Charge1",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_FinalCharge_t1.wav",
+   "archivo": "SFX_V6_FinalCharge.wav",
+   "motivo": "SFX_V6_FinalCharge_t1.wav: fin -73.8 dB, golpe 4.9 dB | otra SFX_V6_FinalCharge_t2.wav: fin -66.8 dB, golpe 8.9 dB"
+  },
+  {
+   "id": "SFX_V6_FinalBurst",
+   "donde": "el estallido",
+   "duracion_pedida": 4.0,
+   "prompt": "bright warm burst of light, wide shimmering bloom with a deep soft impact and a long airy tail",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_FinalBurst_t1.wav",
+     "dur": 8.0,
+     "sr": 44100,
+     "pico_dbfs": -0.56,
+     "fin_rel_db": -55.5,
+     "golpe_db": 15.0,
+     "t_golpe": 7.98,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    },
+    {
+     "archivo": "SFX_V6_FinalBurst_t2.wav",
+     "dur": 8.0,
+     "sr": 44100,
+     "pico_dbfs": -0.17,
+     "fin_rel_db": -80.5,
+     "golpe_db": 44.5,
+     "t_golpe": 0.27,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/Charge1.Charge1",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_FinalBurst_t1.wav",
+   "archivo": "SFX_V6_FinalBurst.wav",
+   "motivo": "SFX_V6_FinalBurst_t1.wav: fin -55.5 dB, golpe 15.0 dB | otra SFX_V6_FinalBurst_t2.wav: fin -80.5 dB, golpe 44.5 dB"
+  },
+  {
+   "id": "SFX_V6_RingRelease",
+   "donde": "el anillo se desprende",
+   "duracion_pedida": 2.0,
+   "prompt": "delicate glass ring releasing and dissolving into fine sparkles, airy, gentle",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_RingRelease_t1.wav",
+     "dur": 4.0,
+     "sr": 44100,
+     "pico_dbfs": -10.95,
+     "fin_rel_db": -57.7,
+     "golpe_db": 13.4,
+     "t_golpe": 3.44,
+     "muestras_saturadas": 0,
+     "puntaje": 1.0
+    },
+    {
+     "archivo": "SFX_V6_RingRelease_t2.wav",
+     "dur": 4.0,
+     "sr": 44100,
+     "pico_dbfs": -7.44,
+     "fin_rel_db": -54.6,
+     "golpe_db": 13.7,
+     "t_golpe": 0.15,
+     "muestras_saturadas": 0,
+     "puntaje": 1.2
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/SBubbleHoverOut.SBubbleHoverOut",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_RingRelease_t1.wav",
+   "archivo": "SFX_V6_RingRelease.wav",
+   "motivo": "SFX_V6_RingRelease_t1.wav: fin -57.7 dB, golpe 13.4 dB | otra SFX_V6_RingRelease_t2.wav: fin -54.6 dB, golpe 13.7 dB"
+  },
+  {
+   "id": "SFX_V6_Comet",
+   "donde": "el viaje del cometa",
+   "duracion_pedida": 10.0,
+   "prompt": "smooth continuous flight through open space, soft wind and sparkling trail, calm, wide, steady",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_Comet_t1.wav",
+     "dur": 20.0,
+     "sr": 44100,
+     "pico_dbfs": -15.0,
+     "fin_rel_db": -56.2,
+     "golpe_db": 3.8,
+     "t_golpe": 8.31,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    },
+    {
+     "archivo": "SFX_V6_Comet_t2.wav",
+     "dur": 20.0,
+     "sr": 44100,
+     "pico_dbfs": -11.05,
+     "fin_rel_db": -64.7,
+     "golpe_db": 10.0,
+     "t_golpe": 3.6,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": null,
+   "placeholder_nota": "sin placeholder que encaje: mudo hasta que exista",
+   "elegida": "SFX_V6_Comet_t1.wav",
+   "archivo": "SFX_V6_Comet.wav",
+   "motivo": "SFX_V6_Comet_t1.wav: fin -56.2 dB, golpe 3.8 dB | otra SFX_V6_Comet_t2.wav: fin -64.7 dB, golpe 10.0 dB"
+  },
+  {
+   "id": "SFX_V6_Arrive",
+   "donde": "el cometa frena y se posa",
+   "duracion_pedida": 2.5,
+   "prompt": "gentle deceleration of a glowing object, soft landing bloom, warm and round",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_Arrive_t1.wav",
+     "dur": 4.96,
+     "sr": 44100,
+     "pico_dbfs": 0.0,
+     "fin_rel_db": -58.4,
+     "golpe_db": 17.3,
+     "t_golpe": 1.99,
+     "muestras_saturadas": 89,
+     "puntaje": 153.7
+    },
+    {
+     "archivo": "SFX_V6_Arrive_t2.wav",
+     "dur": 4.96,
+     "sr": 44100,
+     "pico_dbfs": -9.58,
+     "fin_rel_db": -54.3,
+     "golpe_db": 14.7,
+     "t_golpe": 2.06,
+     "muestras_saturadas": 0,
+     "puntaje": 1.9
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/SBubbleHoverOut.SBubbleHoverOut",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_Arrive_t2.wav",
+   "archivo": "SFX_V6_Arrive.wav",
+   "motivo": "SFX_V6_Arrive_t2.wav: fin -54.3 dB, golpe 14.7 dB | otra SFX_V6_Arrive_t1.wav: fin -58.4 dB, golpe 17.3 dB"
+  },
+  {
+   "id": "SFX_V6_FocusOn",
+   "donde": "Loving: se recupera el foco",
+   "duracion_pedida": 1.2,
+   "prompt": "calm settling tone, soft low hum resolving into stillness",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_FocusOn_t1.wav",
+     "dur": 2.4,
+     "sr": 44100,
+     "pico_dbfs": -35.31,
+     "fin_rel_db": -17.8,
+     "golpe_db": 12.4,
+     "t_golpe": 1.47,
+     "muestras_saturadas": 0,
+     "puntaje": 22.5
+    },
+    {
+     "archivo": "SFX_V6_FocusOn_t2.wav",
+     "dur": 2.4,
+     "sr": 44100,
+     "pico_dbfs": -1.22,
+     "fin_rel_db": -52.9,
+     "golpe_db": 3.5,
+     "t_golpe": 0.66,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/SBubbleHoverOn.SBubbleHoverOn",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_FocusOn_t2.wav",
+   "archivo": "SFX_V6_FocusOn.wav",
+   "motivo": "SFX_V6_FocusOn_t2.wav: fin -52.9 dB, golpe 3.5 dB | otra SFX_V6_FocusOn_t1.wav: fin -17.8 dB, golpe 12.4 dB"
+  },
+  {
+   "id": "SFX_V6_FocusStir",
+   "donde": "Loving: se pierde el foco (en bucle, sube con la distracción)",
+   "duracion_pedida": 6.0,
+   "prompt": "restless underwater turbulence, low uneasy murmur, soft and continuous, no melody",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_FocusStir_t1.wav",
+     "dur": 12.0,
+     "sr": 44100,
+     "pico_dbfs": -7.07,
+     "fin_rel_db": -59.2,
+     "golpe_db": 21.5,
+     "t_golpe": 2.97,
+     "muestras_saturadas": 0,
+     "puntaje": 6.6
+    },
+    {
+     "archivo": "SFX_V6_FocusStir_t2.wav",
+     "dur": 12.0,
+     "sr": 44100,
+     "pico_dbfs": -4.85,
+     "fin_rel_db": -47.9,
+     "golpe_db": 18.0,
+     "t_golpe": 9.95,
+     "muestras_saturadas": 0,
+     "puntaje": 4.2
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": null,
+   "placeholder_nota": "sin placeholder que encaje: mudo hasta que exista",
+   "elegida": "SFX_V6_FocusStir_t2.wav",
+   "archivo": "SFX_V6_FocusStir.wav",
+   "motivo": "SFX_V6_FocusStir_t2.wav: fin -47.9 dB, golpe 18.0 dB | otra SFX_V6_FocusStir_t1.wav: fin -59.2 dB, golpe 21.5 dB"
+  },
+  {
+   "id": "SFX_V6_HangRise",
+   "donde": "sube el hang",
+   "duracion_pedida": 2.5,
+   "prompt": "soft metallic shimmer rising, a handpan gently resonating as it emerges, warm",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_HangRise_t1.wav",
+     "dur": 4.96,
+     "sr": 44100,
+     "pico_dbfs": -0.95,
+     "fin_rel_db": -52.9,
+     "golpe_db": 13.0,
+     "t_golpe": 4.94,
+     "muestras_saturadas": 0,
+     "puntaje": 0.7
+    },
+    {
+     "archivo": "SFX_V6_HangRise_t2.wav",
+     "dur": 4.96,
+     "sr": 44100,
+     "pico_dbfs": 0.0,
+     "fin_rel_db": -54.9,
+     "golpe_db": 11.2,
+     "t_golpe": 4.94,
+     "muestras_saturadas": 202,
+     "puntaje": 150.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/SBubbleHoverOn.SBubbleHoverOn",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_HangRise_t1.wav",
+   "archivo": "SFX_V6_HangRise.wav",
+   "motivo": "SFX_V6_HangRise_t1.wav: fin -52.9 dB, golpe 13.0 dB | otra SFX_V6_HangRise_t2.wav: fin -54.9 dB, golpe 11.2 dB"
+  },
+  {
+   "id": "SFX_V6_HangLeave",
+   "donde": "el hang se desarma",
+   "duracion_pedida": 5.0,
+   "prompt": "handpan notes dissolving upward one by one into airy shimmer, gentle, descending in pitch",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_HangLeave_t1.wav",
+     "dur": 10.0,
+     "sr": 44100,
+     "pico_dbfs": -0.56,
+     "fin_rel_db": -49.6,
+     "golpe_db": 12.2,
+     "t_golpe": 9.98,
+     "muestras_saturadas": 0,
+     "puntaje": 0.1
+    },
+    {
+     "archivo": "SFX_V6_HangLeave_t2.wav",
+     "dur": 10.0,
+     "sr": 44100,
+     "pico_dbfs": -1.58,
+     "fin_rel_db": -74.7,
+     "golpe_db": 8.1,
+     "t_golpe": 0.23,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/SBubbleHoverOut.SBubbleHoverOut",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_HangLeave_t2.wav",
+   "archivo": "SFX_V6_HangLeave.wav",
+   "motivo": "SFX_V6_HangLeave_t2.wav: fin -74.7 dB, golpe 8.1 dB | otra SFX_V6_HangLeave_t1.wav: fin -49.6 dB, golpe 12.2 dB"
+  },
+  {
+   "id": "SFX_V6_ResultTick",
+   "donde": "se enciende una ventana",
+   "duracion_pedida": 0.8,
+   "prompt": "soft glass tick with a tiny shimmer, subtle",
+   "tomas": [
+    {
+     "archivo": "SFX_V6_ResultTick_t1.wav",
+     "dur": 1.6,
+     "sr": 44100,
+     "pico_dbfs": -5.58,
+     "fin_rel_db": -41.8,
+     "golpe_db": 2.2,
+     "t_golpe": 0.23,
+     "muestras_saturadas": 0,
+     "puntaje": 0.0
+    },
+    {
+     "archivo": "SFX_V6_ResultTick_t2.wav",
+     "dur": 1.6,
+     "sr": 44100,
+     "pico_dbfs": -2.72,
+     "fin_rel_db": -38.0,
+     "golpe_db": 7.0,
+     "t_golpe": 1.55,
+     "muestras_saturadas": 0,
+     "puntaje": 2.0
+    }
+   ],
+   "estado": "plan B: no generado",
+   "placeholder": "/SC_Base/Audio/ProtoSelect.ProtoSelect",
+   "placeholder_nota": "propuesta de este agente (el plan solo nombra los 4 placeholders)",
+   "elegida": "SFX_V6_ResultTick_t1.wav",
+   "archivo": "SFX_V6_ResultTick.wav",
+   "motivo": "SFX_V6_ResultTick_t1.wav: fin -41.8 dB, golpe 2.2 dB | otra SFX_V6_ResultTick_t2.wav: fin -38.0 dB, golpe 7.0 dB"
+  }
+ ]
+}

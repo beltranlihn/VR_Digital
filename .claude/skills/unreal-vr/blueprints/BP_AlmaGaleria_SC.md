@@ -1,0 +1,34 @@
+# BP_AlmaGaleria_SC — Alma hablando en loop en la galería (ObraV7/Blueprints/)
+
+- **Ruta**: `/Game/SoulCharger/ObraV7/Blueprints/BP_AlmaGaleria_SC` · Actor · dueño ANI (TK-67, 2026-11-24).
+- **Qué hace**: hace hablar en loop a una Alma de la Obra, sin tocar sus BP. La Alma es el `Driver` (`Core/Alma/BP_Alma_SC`), y la piel `BP_AlmaV7_SC` la sigue, igual que en `L_SoulCharger_V7`.
+- **Perillas** (en la instancia):
+  - `Driver`: la `BP_Alma_SC` del nivel.
+  - `Clip`: por defecto `Obra/Audio/VO_34b` (10,4 s). Tiene que ser uno de los 66 clips con rasgos de la piel, o la piel no reacciona (avisa `voz sin rasgos`).
+  - `bVozLoop` (true).
+  - `Pausa`: 2 s entre repeticiones.
+  - `EsperaInicial`: 2,5 s antes de la primera voz, para que Alma termine de aparecer.
+- **Grafo**:
+  - `BeginPlay`: `Esp = EsperaInicial`.
+  - `Tick` → `VozTick(dt)`: si hay loop y Driver, descuenta `Esp`.
+  - `VozMirar`: si el `VOComp` del Driver suena, `Esp = Pausa`; si no, `VozQuizas`.
+  - `VozQuizas`: con `Esp <= 0` → `Driver.SayClip(Clip)`.
+  - No escucha el dispatcher `OnVOFinished`: mira si el `VOComp` suena (sin Assign, gotchas 175/176).
+- **Colocación en `Test_V7Objetos`**: 3 actores en (539, 0, 180), yaw 180, que es (0, 0, 180) del `BP_GaleriaHall4_SC`:
+  - `AlmaGaleria_Driver`: `Size` 1, `bStartHidden` false (aparece sola), `AppearTime`/`DisappearTime` 1,8, y en la instancia `Body.bVisible` = false (TK-67b).
+  - Escala de la piel (TK-67b): Ø 150 con `size` 1,5 en la instancia de la piel y el `Size` del Driver en 1. En el juego, `size × Driver.Size` da 1,5. En el editor, el Construction de la piel usa solo `size`, así que con `Size` 1,875 se veía de Ø 80.
+  - La Alma vieja (TK-67b): la piel la oculta solo al jugar (`V7HideOld`, `bHiddenInGame`). En el editor se veía la esfera morada de 300 cm, porque el `Body` del Driver medía 160 × 1,875. Por eso va `bVisible` false en la instancia, sin tocar ningún BP de Alma. En `L_SoulCharger_V7` sigue igual: en el editor se ve la vieja, al jugar solo la piel.
+  - `AlmaGaleria_Piel`.
+  - `AlmaGaleria_Voz`.
+- **Verificado en PIE**: aparece, `SayClip` cada ~12,4 s (2,0 s entre `termino` y el siguiente), envelope activo, sin avisos de la piel. La captura desde la cabeza (cámara en z 157) está en `ObraV7/caps/win/tk67_alma_cabeza_vista.png`.
+- **TK-67d (2026-11-24 ~18:50)**: Alma aparece al cruzar la puerta.
+  - Nuevas: `bAparecerAlInicio` (editable, false), `bAparecida`, `bPendiente` y la función pública **`AlmaAparece()`**.
+  - `AlmaAparece()` llama a `Driver.Appear()` (entrada de la Obra, `AppearTime` 1,8). La piel la dibuja como Exhale reverso. Una segunda llamada no hace nada.
+  - La voz arranca cuando `AppearT ≥ 0,999` y pasa `EsperaInicial` (0,5).
+  - Con `bAparecerAlInicio`, `AlmaAparece` corre en el primer Tick, no en BeginPlay, para no pisarse con el `HideNow` del Driver.
+  - El Driver de la galería tiene `bStartHidden` true.
+  - Para llamarla desde fuera: `GetActorOfClass(BP_AlmaGaleria_SC)` → `AlmaAparece`.
+- **TK-67e (2026-11-24 ~19:15)**: en `Test_V7Objetos`, `AlmaGaleria_Driver` y `AlmaGaleria_Voz` cuelgan de la piel `AlmaGaleria_Piel`, attach en el nivel con la misma transformada de mundo.
+  - **Para mover a Alma se arrastra la piel**: los otros dos la siguen, en el editor y al Play.
+  - Ningún código recoloca al Driver al Play (`Appear` no teletransporta).
+  - Probado: piel +120 en Y → Driver en (539, 120, 180) en PIE y la piel dibujada ahí. Devuelta a (539, 0, 180).

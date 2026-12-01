@@ -1,0 +1,64 @@
+if (DbgCut > 0.5 && (DbgCut < 1.5 || DbgCut > 4.5)) return Base;
+float WA[9] = {WA0.x, WA0.y, WA0.z, WA0.w, WA1.x, WA1.y, WA1.z, WA1.w, WA2.x};
+float WX[9] = {WX0.x, WX0.y, WX0.z, WX0.w, WX1.x, WX1.y, WX1.z, WX1.w, WX2.x};
+float WY[9] = {WY0.x, WY0.y, WY0.z, WY0.w, WY1.x, WY1.y, WY1.z, WY1.w, WY2.x};
+float3 col = Base * lerp(StartDim, 1.0, smoothstep(0.0, DimRise, Prog));
+float3 V = -normalize(CamW);
+float wmax = max(max(max(WA0.x, WA0.y), max(WA0.z, WA0.w)), max(max(max(WA1.x, WA1.y), max(WA1.z, WA1.w)), WA2.x));
+if (abs(DbgCut - 3.0) < 0.5) wmax = 0.0;
+if (Part > 0.5) {
+  [branch] if (wmax > 0.003) { float3 cw = float3(0, 0, 0); float3 d = V; float sh = 1.0; float wdiv = 1.0;
+  { float2 hd = normalize(d.xy + float2(1e-5, 0.0));
+    [unroll] for (int i = 0; i < 9; i++) {
+      [branch] if (WA[i] >= 0.003) {
+      float f = i / 8.0;
+      float ca = dot(hd, float2(WX[i], WY[i]));
+      float wa = radians(lerp(WellWLo, WellWHi, f) / wdiv);
+      float a2 = 2.0 * (1.0 - ca) / (wa * wa);
+      float de = d.z - radians(lerp(WellElLo, WellElHi, f));
+      float hw = radians(WellH * sh);
+      float ve = (de > 0.0) ? de / hw : de / (0.4 * hw);
+      cw += lerp(WellLo, WellHi, f) * exp(-a2 - ve * ve) * WA[i]; }
+    } }
+    col += cw * WellGain; }
+} else {
+  float dist = length(WP - CP);
+  float fogA = saturate(1.0 - exp(-max(dist - FogStart, 0.0) / max(FogDist, 1.0)));
+  float keep = 1.0 - fogA * FogMax;
+  [branch] if (wmax > 0.003 && keep > 0.02) {
+    float3 N = normalize(float3(-G.x, -G.y, 1.0));
+    float3 R = reflect(V, N); R.z = abs(R.z);
+    float fres = Wet * (0.04 + 0.96 * pow(1.0 - saturate(dot(-V, N)), 5.0));
+    float3 cw = float3(0, 0, 0); float3 d = R; float sh = ReflStretch; float wdiv = 1.6;
+  { float2 hd = normalize(d.xy + float2(1e-5, 0.0));
+    [unroll] for (int i = 0; i < 9; i++) {
+      [branch] if (WA[i] >= 0.003) {
+      float f = i / 8.0;
+      float ca = dot(hd, float2(WX[i], WY[i]));
+      float wa = radians(lerp(WellWLo, WellWHi, f) / wdiv);
+      float a2 = 2.0 * (1.0 - ca) / (wa * wa);
+      float de = d.z - radians(lerp(WellElLo, WellElHi, f));
+      float hw = radians(WellH * sh);
+      float ve = (de > 0.0) ? de / hw : de / (0.4 * hw);
+      cw += lerp(WellLo, WellHi, f) * exp(-a2 - ve * ve) * WA[i]; }
+    } }
+    col += cw * WellGain * fres * keep;
+  }
+  [branch] if (V3.a > 0.001 && keep > 0.02 && abs(DbgCut - 2.0) > 0.5) {
+    float2 gl = float2(atan2(V5.y, V5.x) * LatCells / 6.2831853, V5.z);
+    float2 gdx = ddx(gl); gdx.x -= LatCells * round(gdx.x / LatCells);
+    float2 gdy = ddy(gl); gdy.x -= LatCells * round(gdy.x / LatCells);
+    float ed = Texture2DSampleGrad(LatTex, LatTexSampler, gl / 8.0, gdx / 8.0, gdy / 8.0).r;
+    float aaL = clamp(fwidth(ed), 0.004, 0.5);
+    float lineM = (1.0 - smoothstep(LatW - aaL, LatW + aaL, ed)) * saturate(2.0 * LatW / aaL);
+    float lineR = (1.0 - smoothstep(RailLineW - aaL, RailLineW + aaL, ed)) * saturate(2.0 * RailLineW / aaL);
+    float lhal = exp(-ed / LatHalo);
+    float2 gc = floor(gl * 0.5); float thr = frac(dot(gc, float2(0.7548777, 0.5698403)));
+    float cellOn = saturate((V2.a + LatAll * Prog * Prog - 0.45 * thr) / 0.25);
+    float3 lat = V2.rgb * cellOn * LatGain * (lineM + 0.25 * lhal) + V3.rgb * (lineR + HaloK * lhal);
+    col = col * (1.0 - 0.5 * LatMatte * lineM * V3.a) + lat * V3.a * keep;
+  }
+}
+col = lerp(col, FullCol, Coda * Coda * smoothstep(0.6, 1.0, Coda));
+float m = max(col.r, max(col.g, col.b));
+return col / max(1.0, m);

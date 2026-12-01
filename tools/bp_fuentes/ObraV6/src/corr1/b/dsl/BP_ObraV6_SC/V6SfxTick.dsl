@@ -1,0 +1,20 @@
+;; Los efectos sueltos del director, por flancos (no toca V6VeilTick, V6TitleTick ni el viaje):
+;;   VeilClose al entrar a la fase 2 · Title cuando el titulo empieza a revelarse (fase 3, PT >= Trans_TituloRevelaA) ·
+;;   VeilOpen al entrar a la fase 4 · Comet cuando arranca el viaje (bTravOn), EN EL ALMA · Arrive al terminar (bTravDone).
+(fn V6SfxTick ()
+  (bind f (Variables|Z-Estado|GetFase))
+  (if (!= f (Variables|Z-Estado|GetSfxFaseP))
+    (Variables|Z-Estado|SetSfxFaseP f)
+    (CallFunction|V6SfxEdge))
+  (if (and (== f 3) (and (not (Variables|Z-Estado|GetSfxTitle)) (>= (Variables|Z-Estado|GetPT) (Variables|C-Partitura|GetTransTituloRevelaA))))
+    (Variables|Z-Estado|SetSfxTitle true)
+    (Audio|PlaySound2D :Sound (Variables|A-Autor|GetSfxTitleS) :VolumeMultiplier (Variables|A-Autor|GetSfxVol)))
+  (if (and (Variables|Z-Estado|GetTravOn) (not (Variables|Z-Estado|GetSfxTrav)))
+    (Variables|Z-Estado|SetSfxTrav true)
+    (Variables|Z-Estado|SetCometAge 0.0)
+    (CallFunction|V6SfxComet))
+  (if (and (Variables|Z-Estado|GetTravDone) (not (Variables|Z-Estado|GetSfxArr)))
+    (Variables|Z-Estado|SetSfxArr true)
+    (Variables|Z-Estado|SetCometAge 0.0)
+    (Audio|PlaySound2D :Sound (Variables|A-Autor|GetSfxArrive) :VolumeMultiplier (Variables|A-Autor|GetSfxVol)))
+  (CallFunction|V6SfxFollow))

@@ -1,0 +1,17 @@
+(fn RVTick (Dt)
+  ;; el contenido se funde con la aparicion (AppearT 0,6 -> 1, ResTick de la demo) por la luz de cada ventana (Light), y la
+  ;; ventana apuntada se aclara (HoverBoost). La franja sigue a la aparicion. Lit se escribe ANTES de leerse (gotcha 409).
+  (bind _at (Class|BPCAppearLuzSC|GetAppearT (Variables|Default|GetAppearLuz)))
+  (bind _m (Math|Float|MapRangeClamped _at 0.6 1.0 0.0 1.0))
+  (bind _k (* _m (* _m (- 3.0 (* 2.0 _m)))))
+  (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetLit) 0 (Math|Interpolation|FInterpTo (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetLit) 0) (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetLitTgt) 0) Dt (Variables|C-Apuntar|GetLitRate)))
+  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetWinBreath) "Fade" (* _k (* (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetLit) 0) (+ 1.0 (select (== (Variables|Z-Estado|GetHoverId) 0) (Variables|C-Apuntar|GetHoverBoost) 0.0)))))
+  (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetLit) 1 (Math|Interpolation|FInterpTo (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetLit) 1) (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetLitTgt) 1) Dt (Variables|C-Apuntar|GetLitRate)))
+  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetWinPulse) "Fade" (* _k (* (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetLit) 1) (+ 1.0 (select (== (Variables|Z-Estado|GetHoverId) 1) (Variables|C-Apuntar|GetHoverBoost) 0.0)))))
+  (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetLit) 2 (Math|Interpolation|FInterpTo (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetLit) 2) (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetLitTgt) 2) Dt (Variables|C-Apuntar|GetLitRate)))
+  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetWinEEG) "Fade" (* _k (* (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetLit) 2) (+ 1.0 (select (== (Variables|Z-Estado|GetHoverId) 2) (Variables|C-Apuntar|GetHoverBoost) 0.0)))))
+  (Utilities|Array|SetArrayElem (Variables|Z-Estado|GetLit) 3 (Math|Interpolation|FInterpTo (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetLit) 3) (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetLitTgt) 3) Dt (Variables|C-Apuntar|GetLitRate)))
+  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetWinCalm) "Fade" (* _k (* (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetLit) 3) (+ 1.0 (select (== (Variables|Z-Estado|GetHoverId) 3) (Variables|C-Apuntar|GetHoverBoost) 0.0)))))
+  (bind _ks (* _k (select (>= (Variables|Z-Estado|GetHoverId) 0) 1.0 0.0)))
+  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetStrip) "Fade" _ks)
+  (Rendering|SetVisibility (Variables|Default|GetStrip) (> _ks 0.001)))

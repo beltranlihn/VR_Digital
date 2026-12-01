@@ -1,0 +1,1 @@
+(fn ArmLen () (Variables|Default|SetLenA (Variables|Default|GetArmarDur)) (Variables|Default|SetLenD (Variables|Default|GetDesarmarDur)) (Utilities|IsValid (Variables|Default|GetAnimArmar) (:"Is Valid" (Variables|Default|SetLenA (Math|Float|Max(Float) (Animation|GetPlayLength (Variables|Default|GetAnimArmar)) 0.01))) (:"Is Not Valid")))

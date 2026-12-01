@@ -1,0 +1,119 @@
+{
+ "VO_SCAN_A": {
+  "text": "Before we begin, rest both hands on the platform in front of you.",
+  "dur": 3.762,
+  "words": [
+   {
+    "text": "Before",
+    "start": 0.0,
+    "end": 0.395
+   },
+   {
+    "text": "we",
+    "start": 0.43,
+    "end": 0.522
+   },
+   {
+    "text": "begin,",
+    "start": 0.58,
+    "end": 1.115
+   },
+   {
+    "text": "rest",
+    "start": 1.242,
+    "end": 1.474
+   },
+   {
+    "text": "both",
+    "start": 1.533,
+    "end": 1.741
+   },
+   {
+    "text": "hands",
+    "start": 1.8,
+    "end": 2.101
+   },
+   {
+    "text": "on",
+    "start": 2.148,
+    "end": 2.218
+   },
+   {
+    "text": "the",
+    "start": 2.264,
+    "end": 2.334
+   },
+   {
+    "text": "platform",
+    "start": 2.368,
+    "end": 2.914
+   },
+   {
+    "text": "in",
+    "start": 2.972,
+    "end": 3.03
+   },
+   {
+    "text": "front",
+    "start": 3.088,
+    "end": 3.297
+   },
+   {
+    "text": "of",
+    "start": 3.344,
+    "end": 3.413
+   },
+   {
+    "text": "you.",
+    "start": 3.483,
+    "end": 3.762
+   }
+  ]
+ },
+ "VO_SCAN_B": {
+  "text": "You've been scanned... Now this place knows you.",
+  "dur": 3.39,
+  "words": [
+   {
+    "text": "You've",
+    "start": 0.0,
+    "end": 0.348
+   },
+   {
+    "text": "been",
+    "start": 0.383,
+    "end": 0.546
+   },
+   {
+    "text": "scanned...",
+    "start": 0.615,
+    "end": 1.382
+   },
+   {
+    "text": "Now",
+    "start": 1.683,
+    "end": 1.858
+   },
+   {
+    "text": "this",
+    "start": 1.916,
+    "end": 2.09
+   },
+   {
+    "text": "place",
+    "start": 2.159,
+    "end": 2.508
+   },
+   {
+    "text": "knows",
+    "start": 2.554,
+    "end": 2.833
+   },
+   {
+    "text": "you.",
+    "start": 2.902,
+    "end": 3.39
+   }
+  ]
+ }
+}

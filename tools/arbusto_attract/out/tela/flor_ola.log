@@ -1,0 +1,19 @@
+PARAMS {'seed': 12, 'n': 6, 'NR': 16, 'NT': 56, 'r_core': 0.1, 'r_out': 0.28, 'cap0': 65.0, 'cap1': 95.0, 'grow': 2.0, 'frames': 140, 'grow_frames': 105, 'quality': 10, 'bend': 360.0, 'tension': 30.0, 'mass': 0.15, 'self_dist': 0.006, 'coll_q': 3, 'pin_rho': 0.25, 'air': 1.0, 'single': 0, 'wexp': 2.5, 'layers': 4, 'lay_gap': 0.005, 'elong': 0.5, 'flat': 0.5, 'zmin': 0.0}
+frame 10 126.1 s
+frame 20 273.0 s
+frame 30 435.6 s
+frame 40 644.4 s
+frame 50 878.6 s
+frame 60 1099.8 s
+frame 70 1341.4 s
+frame 80 1610.7 s
+frame 90 1901.5 s
+frame 100 2188.6 s
+frame 110 2496.2 s
+frame 120 2811.2 s
+frame 130 3069.8 s
+frame 140 3313.9 s
+DONE out/tela/flor_ola.npz 21504 verts 3316.3 s
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

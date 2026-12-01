@@ -1,0 +1,79 @@
+# TK-45 · MEC · ciclo de escaneo de la plataforma
+
+> Preparado SIN editor (Beltrán en VR Preview). **No se corre hasta que Beltrán lo pida** (orden del director, 21:50).
+
+## Plan
+- **Objetivo:** el ciclo de escaneo de `BP_ScanPlatVisor_SC`, según el LEEME de `ParaImportar/PlataformaEscaneo`, sección "El ciclo en la obra":
+  - manos puestas → `Despierto` sube en 0,45 s y `Hundido` sigue un resorte de 2,2 Hz con amortiguación 0,6, hacia 0,26 cm;
+  - barra: 2 pasadas en 3,6 s; arranca con `Despierto` ≥ 0,7;
+  - `Linea` sube a 1 cuando pasa la barra;
+  - un aro cada 0,9 s (`Edad0..3`/`Fuerza0..3`);
+  - final: `Destello`, `Hecho` y dos aros (fuerza 1,4 y fuerza 1 a los 0,18 s);
+  - al soltar, todo se apaga en 1,2 s.
+- **Riesgo:** A (BP con una instancia colocada en `Test_V7Objetos`).
+- **Revisión previa de REV:** pendiente.
+- **Un escritor por parámetro:**
+  - `VisorTick`: `Fase`, `TF`, `ManosDibujadas` y `LuzEncendida` (TK-44). Cambio: en la Fase 1 retiene el reloj mientras `Visible` > 0, así no se desarma con las manos puestas.
+  - `ScanManos`: `NManos`.
+  - `ScanEstado(Dt)`: las variables del escaneo (`On`, `Despierto`, `Visible`, `Hundido`/`HundV`, `ScanT`, `AroT`, `AroReq`, `AroPendT`, `Done`, `Hecho`, `Destello`, `LineaMax`).
+  - `ScanAros(Dt)`: `Edad0..3`, `Fuerza0..3` y `AroSig`.
+  - `ScanMat()`: todos los parámetros de material del escaneo (una escritura de cada uno por cuadro) y la visibilidad de `Aros`.
+  - `ScanTick(Dt)` solo llama a las cuatro anteriores, en orden.
+- **Manos:** no uso el overlap físico (no se sabe si las manos V7 generan overlaps).
+  - Tomo los `HandRight`/`HandLeft` del pawn, que son las mallas V7 de `BP_ManosV7_SC`.
+  - Uso el centro de sus bounds, que equivale más o menos a la palma.
+  - Lo paso al espacio local de `Plat` y pruebo una caja sobre el plano. Perillas, en cm locales: `ZonaX` 24, `ZonaYMin` −17, `ZonaYMax` 15, `ZonaZMin` −3, `ZonaZMax` 8.
+  - `ManosMin` 2: hacen falta las dos manos.
+- **Assets que se CREAN:** ninguno. Se agrega el componente `Aros` (`SM_ScanPlatAros_SC`; el material ya es el de su slot, de MAT).
+- **Assets que se MODIFICAN:** `ObraV7/Blueprints/BP_ScanPlatVisor_SC`.
+  - Variables: 33 nuevas.
+  - Funciones nuevas: `ScanManos`, `ScanEstado`, `ScanAros`, `ScanMat` y `ScanTick`.
+  - `VisorTick` se reescribe: primero se vacía y después se escribe, en llamadas separadas.
+  - `EventTick` → `VisorTick` → `ScanTick`.
+- **Nivel abierto que necesito:** `Shared/QuestController/Test_QuestCtrl` para la fase `estructura` (gotcha 402). Las demás fases funcionan con cualquier nivel abierto.
+- **Fuentes:**
+  - `src/mec/tk45_escaneo_gen.py` → `out/tk45_dsl.json`. Ya generado; todos los paréntesis balanceados.
+  - `src/mec/tk45_escaneo_aplicar.py`. Fases: `sondear` → `estructura` → `escribir` (ScanManos, ScanEstado, ScanAros, ScanMat, ScanTick) → `vaciar` VisorTick → `escribir` VisorTick → `cablear`.
+  - Todas las fases aguantan el doble disparo de `execute_tool_script` visto en TK-44.
+- **Sin verificar todavía (lo resuelve `sondear`):**
+  - el id de `GetComponentBounds` (`<BOUNDS>`) y el orden de sus salidas;
+  - el id de `GetWorldTransform` (`<WXF>`).
+- **Para MAT:** `M_ScanPlat_SC` expone `Barra` como un escalar y `BarraY` sin usar.
+  - Escribo `Barra` = (Progreso > 0) · (1 − Hecho) · Visible, que es la compuerta del LEEME, y `BarraY` como la posición de la barra.
+  - La gaussiana en Y del LEEME, exp(−((Y − BarraY)/1,4)²), tiene que ir en el material con `P.y`. Si no, la barra ilumina todo el plano de golpe en lugar de recorrerlo.
+- **Duración estimada:** 25 min (8 corridas cortas + PIE).
+- **Cómo se verifica:** PIE con `Test_V7Objetos`.
+  - Llevar los grips sobre el plano y leer las variables por log: `NManos`, `Despierto`, `ScanT`, `Done` y `Fuerza0..3`.
+  - Mirar `Accessed None`.
+  - El aspecto se juzga en el visor (Beltrán).
+- **Punto seguro de corte:** después de `estructura`, o después de cualquier `escribir`. Las funciones sin cablear no corren.
+
+## Acta
+- **Al empezar:** `Test_V7Objetos` abierto (22 actores, `is_dirty` falso, no hizo falta guardarlo antes) · PIE detenido.
+- **Hecho:** TK-45 aplicado con el nivel abierto, por la regla de Beltrán.
+  - Ids resueltos: `Collision|GetComponentBounds` y `Transformation|GetWorldTransform`.
+  - 7 funciones nuevas: `ScanManos`, `ScanHapR`, `ScanHapL`, `ScanEstado`, `ScanAros`, `ScanMat` y `ScanTick`.
+  - `VisorTick` reescrito (se vació y después se escribió).
+  - `EventTick` → `VisorTick` → `ScanTick`.
+  - Componente `Aros` (`SM_ScanPlatAros_SC`, sin sombra, oculto).
+  - Compila limpio.
+- **Hápticos por mano** (`ScanHapR`/`ScanHapL`, cada uno es el único escritor de `PrevX`/`HoldX`/`HapTX`):
+  - entrada: `PlayHapticEffect` + `GrabHapticEffect`, el patrón de `BP_SeqRig_SC.Pulse`;
+  - sostenido: a los 0,15 s, `SetHapticsbyValue` con amp 0,35 y freq 0,25 (el `HapticHold`);
+  - salida: primero se corta el sostenido (`SetHapticsbyValue` 0/0) y después va el pulso de salida;
+  - solo con la plataforma armada (Fase 1);
+  - margen de salida `ZonaMargen` de 2 cm, contra el temblor en el borde.
+- **Corrección:** `%` entero no existe en el DSL (`Utilities|Operators|Modulo`). `AroSig` vuelve a 0 con `select`.
+- **Prueba en Simulate:** perilla de prueba `PruebaManos` en true en el CDO y en la instancia, restaurada a false al terminar.
+  - `Despierto` sube: el plano lechoso se enciende azul.
+  - La barra se ve cerca de los dedos en la captura a y se apaga en las siguientes (b, c); las líneas de las manos se encienden.
+  - Los aros no se distinguen en las capturas.
+- **Conteo de actores:** `Test_V7Objetos` 22 → 22.
+- **Guardado:** `BP_ScanPlatVisor_SC` y `Test_V7Objetos` (los valores de las perillas en la instancia).
+- **Nivel abierto al devolver:** `Test_V7Objetos` · PIE detenido.
+- **Evidencia:** `out/tk45_sim_a.png`, `tk45_sim_b.png`, `tk45_sim_c.png`.
+- **Ojo:** en el log hay "Failed to compile Material" de `M_ScanPlat_SC` a las 20:48:32 del log; MAT lo guardó a las 20:48:45. En Simulate se ve bien, pero que MAT lo confirme.
+- **Lo que necesita el siguiente:** Beltrán en visor.
+  - Hápticos.
+  - Que la caja de las manos (`Zona*`) agarre la mano apoyada.
+  - Que el ciclo se sienta bien.

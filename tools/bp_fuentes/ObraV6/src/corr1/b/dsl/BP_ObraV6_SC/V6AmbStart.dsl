@@ -1,0 +1,6 @@
+(fn V6AmbStart (K)
+  (Variables|Z-Estado|SetAmbCurVol (Utilities|Array|Get(acopy) (Variables|A-Autor|GetAmbVol) (- K 1)))
+  (Variables|Z-Estado|SetAmbAge 0.0)
+  (Variables|Z-Estado|SetAmbLen (Class|SoundBase|GetDuration (Utilities|Array|Get(acopy) (Variables|A-Autor|GetAmbClips) (- K 1))))
+  (Variables|Z-Estado|SetAmbCurOn true)
+  (Variables|Z-Estado|SetAmbCur (Audio|SpawnSound2D :Sound (Utilities|Array|Get(acopy) (Variables|A-Autor|GetAmbClips) (- K 1)) :VolumeMultiplier 0.001 :PitchMultiplier 1.0 :bAutoDestroy true)))

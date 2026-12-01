@@ -6,7 +6,7 @@ La respiración de la etapa Entering empaquetada para usarla en otro proyecto. E
 | Pieza | Qué hace | Tracker |
 |---|---|---|
 | `Blueprints/BP_BreathRig_SC` | El sensor: el mando apoyado en la panza detecta la respiración (umbral con la orientación del sensor, vibración, seguidor con frenada física). Validado en visor. | `BP_BreathRig_SC.md` |
-| `Blueprints/BP_BreathBlob_SC` + `Materials/M_BreathBlob_SC` | El metaball que respira con el usuario | `BP_BreathBlob_SC.md` |
+| `Blueprints/BP_BreathBlob_SC` + `Materials/M_BreathBlob_SC` | El metaball que respira con el usuario (raymarch translúcido). Con **`bMeshMode`** (por instancia, apagado por defecto) se dibuja como MALLA opaca: `Meshes/SM_BreathBlobMesh_Opt_SC` + `Materials/M_BreathBlobMesh_Opt2_SC`. Mismo look, unos 3 ms contra 7 en Quest | `BP_BreathBlob_SC.md` |
 | `Blueprints/BP_Pacer_SC` + `Materials/M_Pacer_SC`, `MI_Pacer_SC` | La guía de respiración (reloj de fases, 3 estéticas) y sus sonidos en `Audio/` | `BP_Pacer_SC.md` |
 | `Materials/MPC_Breath` | Los valores de la respiración para cualquier material (el valle, el aliento y los haces de luz de la obra lo leen) | |
 | `Meshes/BreathL`, `BreathR`, `Materials/M_BreathCtrl_SC` | Los mandos de respiración | |

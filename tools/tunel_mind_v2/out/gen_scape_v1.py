@@ -1,0 +1,548 @@
+"""Entorno de Mind v2 — GENERADOR DE PRODUCCION del "claro de masas" (arquitectura A de docs/neurona-mind/ESTUDIO-ENTORNO-V2.md).
+
+Blender 5.2 headless:
+  blender.exe -b --factory-startup --python tools/tunel_mind_v2/gen_scape.py -- <outdir> [seed=5] [q=1.0] [layers=near,mid,...] [fast=1]
+  (outdir del laboratorio: web/neurona-lab/data. fast=1 = vista previa gruesa en ~1 min para juzgar una composicion.)
+
+Sale un binario por capa en <outdir> (claro_<capa>.bin, formato abajo) y scape_stats.json en tools/tunel_mind_v2/out.
+
+Que hace distinto de la prueba (gen_claro.py):
+  - Remallado ADAPTATIVO: arista objetivo e = q * sqrt(0.0028 * R * d) (R = radio local, d = distancia al asiento): mucha
+    densidad en bolitas, cuellos y tallos; poca en las masas grandes y lejanas, y menos todavia detras del asiento.
+  - Posiciones y NORMALES DEL CAMPO: el campo de las metaballs de Blender se evalua exacto en numpy
+    (suma de s * (1 - d2/r2)^3 - umbral); cada vertice se proyecta a la isosuperficie y su normal es el gradiente.
+  - Claro eliptico pensado para el campo de vision del Quest (mas abierto a los lados que arriba y abajo).
+  - Capa lejana ALREDEDOR (costados y atras), no solo al frente.
+  - Datos por vertice de la seccion 4.2 del estudio.
+
+Ejes = los del laboratorio y Unreal: X adelante, Y DERECHA, Z arriba. Ojo del asiento en el origen. Metros.
+
+Formato de claro_<capa>.bin:  'CLRO' | uint32 largo del JSON | JSON (relleno a 4 bytes) | vertices | indices uint32
+  vertice (36 bytes): pos float32x3 | normal snorm16x3 + tallo snorm16 (0 raiz .. 1 punta; solo gotas) |
+                      color unorm8x4 (R sombra entre masas, G oclusion de contacto, B delgadez, A mascara de oleaje) |
+                      ext float32x3 (radio para la amplitud del oleaje, longitud de onda de la capa, fase 0..1)
+"""
+import bpy, bmesh, sys, os, math, json, random, time
+import numpy as np
+from mathutils import Vector
+
+ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+OUT = os.path.abspath(ARGS[0]) if ARGS else os.path.abspath('out_scape')
+KV = dict(a.split('=', 1) for a in ARGS[1:] if '=' in a)
+SEED = int(KV.get('seed', '5'))
+QUAL = float(KV.get('q', '1.0'))          # multiplica la arista objetivo (1 = el criterio de medio pixel)
+ONLY = KV.get('layers', '')
+FAST = KV.get('fast', '0') == '1'             # vista previa de la composicion: malla gruesa, pocas pasadas (~1 min)
+HERE = os.path.dirname(os.path.abspath(__file__))
+STATS_DIR = os.path.join(HERE, 'out')
+os.makedirs(OUT, exist_ok=True); os.makedirs(STATS_DIR, exist_ok=True)
+
+T = 0.6                                   # umbral de las metaballs
+MIN_DIST = 2.3                            # ningun lobulo a menos de esto del ojo al componer (m); se verifica >= 1.9 al final
+GLOW_POS = (16.0, -0.8, 2.0)              # la luz del fondo (para hornear la sombra entre masas). -Y = izquierda
+RES = dict(near=0.065, nearback=0.12, floor=0.25, mid=0.07, far=0.45, shell=0.70, drops=0.028)   # poligonizador (fino)
+EMIN = dict(near=0.04, nearback=0.08, floor=0.12, mid=0.045, far=0.30, shell=0.50, drops=0.03)   # arista minima por capa
+LAM = dict(near=5.5, nearback=6.5, floor=7.0, mid=4.6, far=12.0, shell=16.0, drops=4.6)       # longitud de onda del oleaje (m), FIJA por capa
+BACK_K = dict(near=1.0, nearback=1.5, floor=1.0, mid=1.0, far=1.0, shell=1.6, drops=1.0)         # menos densidad donde no se mira
+LAYERS = ['near', 'nearback', 'floor', 'mid', 'far', 'shell', 'drops']
+if FAST:
+    RES = {k: v * (2.0 if k != 'drops' else 1.5) for k, v in RES.items()}
+
+rng = random.Random(SEED)
+PRIMS = []                                # dict(kind, a, b, r, s, fam, mass, R, ta, tb, ph)
+MASS = [0]
+
+
+def q_of(s):
+    return math.sqrt(1.0 - (T / s) ** (1.0 / 3.0))     # radio visible / radio del elemento (bola sola)
+
+
+def D(theta, phi):
+    """Direccion a 'theta' grados del eje +X; 'phi' gira alrededor del eje (0 derecha, 90 arriba, 180 izquierda, -90 abajo)."""
+    a, r = math.radians(theta), math.radians(phi)
+    return Vector((math.cos(a), math.sin(a) * math.cos(r), math.sin(a) * math.sin(r)))
+
+
+def rand_unit():
+    while True:
+        v = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
+        if 0.05 < v.length < 1.0:
+            return v.normalized()
+
+
+def ball(c, r, fam, mass, s=3.0, R=None, t=0.0, ph=0.0):
+    PRIMS.append(dict(kind='ball', a=Vector(c), b=Vector(c), r=r, s=s, fam=fam, mass=mass, R=R or r, ta=t, tb=t, ph=ph))
+
+
+def caps(a, b, r, fam, mass, s=2.2, R=None, ta=0.0, tb=0.0, ph=0.0):
+    PRIMS.append(dict(kind='caps', a=Vector(a), b=Vector(b), r=r, s=s, fam=fam, mass=mass, R=R or r, ta=ta, tb=tb, ph=ph))
+
+
+def axis_clear(c, r, x_from=1.0):
+    """Distancia libre entre la bola y el corredor central (el eje +X). Negativo = lo invade."""
+    if c.x < x_from - r:
+        return 99.0
+    return math.hypot(c.y / 1.25, c.z) - r           # corredor un poco mas ancho que alto
+
+
+def hits(p, r, fams, gap=0.12):
+    """Toca alguna bola de OTRA capa? Dos capas son mallas distintas: si se cruzan queda un filo duro (no se funden)."""
+    for q in PRIMS:
+        if q['fam'] in fams and q['kind'] == 'ball' and (p - q['a']).length < r + q['r'] + gap:
+            return True
+    return False
+
+
+def mass(center, R, fam, n_sec=3, n_small=1, corridor=2.6, s_main=3.0, min_dist=MIN_DIST, avoid=()):
+    """Una masa = bola principal + lobulos fundidos (del lado del corredor) + bolitas con cuello."""
+    MASS[0] += 1
+    mid = MASS[0]
+    c = Vector(center)
+    ph = rng.random()
+    ball(c, R, fam, mid, s=s_main, R=R, ph=ph)
+    to_axis = Vector((0.4, -c.y, -c.z))
+    to_axis = to_axis.normalized() if to_axis.length > 1e-3 else Vector((1, 0, 0))
+    placed = [(c, R)]
+    tries = 0
+    while len(placed) < 1 + n_sec and tries < 80:
+        tries += 1
+        u = (rand_unit() + to_axis * 0.35).normalized()
+        r = R * rng.uniform(0.34, 0.62)
+        p = c + u * (R + r) * rng.uniform(0.74, 0.95)
+        if p.length - r < min_dist or axis_clear(p, r) < corridor or hits(p, r, avoid):
+            continue
+        if any((p - pc).length < 0.45 * (r + pr) for pc, pr in placed[1:]):
+            continue
+        ball(p, r, fam, mid, s=s_main, R=R, ph=ph)
+        placed.append((p, r))
+    k = 0
+    tries = 0
+    while k < n_small and tries < 60:
+        tries += 1
+        pc, pr = rng.choice(placed)
+        u = (to_axis * 0.8 + rand_unit() * 0.7).normalized()
+        if u.dot(-pc.normalized()) > 0.45:                    # no apuntan al asiento: de frente se ven como un boton claro
+            continue
+        r = max(R * rng.uniform(0.13, 0.22), 0.14)
+        p = pc + u * (pr + r) * rng.uniform(1.08, 1.22)
+        if p.length - r < min_dist or axis_clear(p, r) < corridor - 0.5 or hits(p, r, avoid):
+            continue
+        if any((p - qc).length < (r + qr) * 0.98 for qc, qr in placed if qc is not pc):
+            continue
+        ball(p, r, fam, mid, s=2.0, R=R, ph=ph)
+        caps(pc + u * pr * 0.92, p, max(r * 0.36, 0.09), fam, mid, s=2.0, R=R, ph=ph)      # el cuello (>= 3 celdas del poligonizador: mas fino se estrangula)
+        placed.append((p, r))
+        k += 1
+    return mid, placed
+
+
+def layout():
+    # ---- suelo: lomas enormes y bajas (solo se ven las cimas); suben un poco hacia la distancia media
+    # perfil: hondo bajo el asiento (caben las masas de abajo del marco) y sube hacia la distancia media: se ve la extension
+    def floor_top(x):
+        for x1, t in ((6, -4.0), (10, -3.0), (16, -2.35), (26, -1.95)):
+            if x < x1:
+                return t + rng.uniform(-0.2, 0.2)
+        return -rng.uniform(1.5, 3.0)
+    for i in range(21):
+        x = -16 + i * 3.0 + rng.uniform(-1.0, 1.0)
+        y = rng.uniform(-9, 9)
+        R = rng.uniform(3.8, 6.5)
+        MASS[0] += 1
+        ball((x, y, floor_top(x) - R), R, 'floor', MASS[0], s=4.0, R=R, ph=rng.random())
+    # ---- marco: claro ELIPTICO para el campo del Quest (borde interior mas lejos del eje a los lados que arriba/abajo)
+    def ring(sectors, d_rng, R_rng, eH, eV):
+        got = []
+        for phc in sectors:
+            for _ in range(80):
+                d = rng.uniform(*d_rng); R = rng.uniform(*R_rng)
+                ph = phc + rng.uniform(-13, 13)
+                c2 = math.cos(math.radians(ph)) ** 2
+                edge = rng.uniform(eV[0], eV[1]) * (1 - c2) + rng.uniform(eH[0], eH[1]) * c2
+                th = edge + math.degrees(math.asin(min(R / d, 0.95)))
+                c = D(th, ph) * d
+                if d - R < MIN_DIST + 0.2 or any((c - gc).length < (R + gr) * 1.05 for gc, gr in got) or hits(c, R, ('floor',)):
+                    continue
+                got.append((c, R))
+                mass(c, R, 'near', n_sec=rng.choice((2, 3, 3)), n_small=rng.choice((0, 1, 1, 2)), corridor=2.3, s_main=5.0, avoid=('floor',))
+                break
+        return got
+    # phi: 0 derecha, 90 arriba, 180 izquierda; abajo queda el suelo
+    ring((0, 180, 90, 48, 132, -38, -142), (4.6, 6.2), (1.25, 2.0), (42, 52), (29, 35))       # sub-capa A: el marco
+    ring((22, 158, 70, 112, -20, -160, 180, 0), (7.0, 10.0), (1.7, 2.9), (32, 40), (22, 28))   # sub-capa B: detras y mas adentro
+    got = []
+    tries = 0
+    while len(got) < 9 and tries < 400:                        # detras del asiento
+        tries += 1
+        d = rng.uniform(4.8, 8.0); R = rng.uniform(1.6, 2.8)
+        c = D(rng.uniform(96, 165), rng.uniform(-180, 180)) * d
+        if d - R < MIN_DIST + 0.2 or any((c - gc).length < (R + gr) * 1.05 for gc, gr in got) or hits(c, R, ('floor', 'near')):
+            continue
+        got.append((c, R))
+        mass(c, R, 'nearback', n_sec=rng.choice((2, 3)), n_small=rng.choice((0, 1)), corridor=2.3, s_main=5.0, avoid=('floor', 'near'))
+    # ---- masas medias: 6,5-20 m, fuera del corredor; con lobulos y bolas con cuello
+    n = 0
+    tries = 0
+    mids = []
+    while n < 22 and tries < 900:
+        tries += 1
+        x = rng.uniform(6.5, 20.0)
+        ph = rng.uniform(-180, 180)
+        R = rng.uniform(0.75, 1.85)
+        rho = rng.uniform(3.6, 8.0) + R * 0.6
+        c = Vector((x, 1.25 * rho * math.cos(math.radians(ph)), rho * math.sin(math.radians(ph))))
+        if axis_clear(c, R) < 3.1 or any((c - m[0]).length < (R + m[1]) * 1.25 for m in mids) or hits(c, R, ('floor', 'near')):
+            continue
+        mid, placed = mass(c, R, 'mid', n_sec=rng.choice((1, 2, 2, 3)), n_small=rng.choice((1, 1, 2)), corridor=2.9, avoid=('floor', 'near'))
+        mids.append((c, R, mid, placed))
+        n += 1
+    # ---- pared lejana al frente: 16-60 m; el corredor se abre con la distancia (el claro)
+    n = 0
+    tries = 0
+    fars = []
+    while n < 30 and tries < 900:
+        tries += 1
+        x = rng.uniform(16.0, 60.0)
+        ph = rng.uniform(-180, 180)
+        R = rng.uniform(2.0, 6.0) * (1.0 + 0.012 * x)
+        rho = rng.uniform(0.0, 22.0) + R + 3.0 + 0.09 * (x - 16.0)
+        c = Vector((x, rho * math.cos(math.radians(ph)), rho * math.sin(math.radians(ph))))
+        if any((c - m[0]).length < (R + m[1]) * 0.8 for m in fars) or hits(c, R, ('floor', 'mid', 'near')):
+            continue
+        mid, placed = mass(c, R, 'far', n_sec=rng.choice((1, 2, 3)), n_small=0, corridor=3.2, avoid=('floor', 'mid', 'near'))
+        fars.append((c, R, mid, placed))
+        n += 1
+    # ---- capa lejana ALREDEDOR (costados, arriba, abajo y atras): para que al girar la cabeza siga habiendo profundidad
+    n = 0
+    tries = 0
+    shell = []
+    while n < 44 and tries < 1500:
+        tries += 1
+        th = rng.uniform(52, 180)
+        if rng.random() > math.sin(math.radians(th)) + 0.15:
+            continue
+        d = rng.uniform(15.0, 42.0)
+        R = rng.uniform(3.0, 7.0) * (0.75 + d / 40.0)
+        c = D(th, rng.uniform(-180, 180)) * d
+        if d - R < 11.5 or any((c - m[0]).length < (R + m[1]) * 0.85 for m in shell) or hits(c, R, ('floor', 'far', 'mid', 'near', 'nearback')):
+            continue
+        mass(c, R, 'shell', n_sec=rng.choice((1, 2, 2)), n_small=0, corridor=3.2, min_dist=11.0, avoid=('floor', 'far', 'mid', 'near', 'nearback'))
+        shell.append((c, R))
+        n += 1
+    # ---- gotas con tallo curvo: nacen de masas medias y lejanas cercanas, apuntan al corredor
+    hosts = mids + [f for f in fars if f[0].x < 30]
+    n = 0
+    tries = 0
+    while n < 18 and tries < 1200:
+        tries += 1
+        c, R, mid, placed = rng.choice(hosts)
+        pc, pr = rng.choice(placed)
+        far_k = 1.0 + max(pc.x - 10.0, 0.0) * 0.07           # las lejanas, mas grandes: se tienen que ver
+        to_axis = Vector((rng.uniform(-0.6, 0.2), -pc.y, -pc.z)).normalized()
+        u = (to_axis * 0.9 + rand_unit() * 0.75).normalized()
+        L = rng.uniform(0.7, 2.1) * far_k
+        rb = rng.uniform(0.13, 0.30) * far_k
+        rs = max(0.04, rb * rng.uniform(0.13, 0.18))
+        root = pc + u * pr * 0.9
+        bend = rand_unit() * 0.30 * L
+        p1 = root + u * L * 0.34 + bend * 0.55
+        p2 = root + u * L * 0.68 + bend
+        tip = root + u * L + bend * 0.75
+        if axis_clear(tip, rb) < 2.7 or tip.x < 8.0:
+            continue
+        if any(p['fam'] in ('mid', 'far', 'drops') and p['kind'] == 'ball' and p['a'] != pc and (tip - p['a']).length < p['r'] + rb * 2.2 for p in PRIMS):
+            continue
+        MASS[0] += 1
+        did = MASS[0]
+        ph = rng.random()
+        caps(root, p1, rs, 'drops', did, R=rb, ta=0.0, tb=0.34, ph=ph)
+        caps(p1, p2, rs, 'drops', did, R=rb, ta=0.34, tb=0.68, ph=ph)
+        caps(p2, tip, rs, 'drops', did, R=rb, ta=0.68, tb=1.0, ph=ph)
+        ball(tip, rb, 'drops', did, s=2.4, R=rb, t=1.0, ph=ph)
+        if rng.random() < 0.3:                                # rama con una segunda gota mas chica
+            u2 = (u + rand_unit() * 0.9).normalized()
+            tip2 = p2 + u2 * L * 0.45
+            caps(p2, tip2, rs * 0.9, 'drops', did, R=rb, ta=0.68, tb=1.0, ph=ph)
+            ball(tip2, rb * 0.6, 'drops', did, s=2.4, R=rb, t=1.0, ph=ph)
+        n += 1
+
+
+# ------------------------------------------------------------------ el campo de Blender, exacto, en numpy
+def arrays(prims):
+    A = np.array([p['a'][:] for p in prims], np.float64); B = np.array([p['b'][:] for p in prims], np.float64)
+    Rv = np.array([p['r'] for p in prims]); S = np.array([p['s'] for p in prims])
+    Re = Rv / np.array([q_of(p['s']) for p in prims])         # radio del ELEMENTO
+    return A, B, Rv, Re, S
+
+
+def seg_dist(p, A, B):
+    """p (c,3) contra M segmentos -> (vector desde el punto mas cercano (c,M,3), parametro t (c,M))."""
+    AB = B - A
+    L2 = np.maximum((AB * AB).sum(1), 1e-12)
+    pa = p[:, None, :] - A[None]
+    t = np.clip((pa * AB[None]).sum(2) / L2[None], 0, 1)
+    return pa - t[..., None] * AB[None], t
+
+
+def field(P, fa, grad=True, chunk=5000):
+    """F = suma s (1 - d2/r2)^3 - T (positivo adentro). Devuelve F y su gradiente."""
+    A, B, Rv, Re, S = fa
+    n = len(P)
+    F = np.empty(n); G = np.zeros((n, 3))
+    for s in range(0, n, chunk):
+        dv, _ = seg_dist(P[s:s + chunk], A, B)
+        u = np.clip(1.0 - (dv * dv).sum(2) / (Re * Re)[None], 0, None)
+        F[s:s + chunk] = (S[None] * u ** 3).sum(1) - T
+        if grad:
+            w = S[None] * 3.0 * u * u * (-2.0) / (Re * Re)[None]
+            G[s:s + chunk] = (w[..., None] * dv).sum(1)
+    return F, G
+
+
+def project(P, fa, iters=4, max_step=0.25):
+    """Newton hasta la isosuperficie. Devuelve posiciones y normal exterior (= -gradiente normalizado)."""
+    P = P.copy()
+    for _ in range(iters):
+        F, G = field(P, fa)
+        g2 = np.maximum((G * G).sum(1), 1e-12)
+        step = -(F / g2)[:, None] * G
+        ln = np.linalg.norm(step, axis=1)
+        step *= np.minimum(1.0, max_step / np.maximum(ln, 1e-12))[:, None]
+        P += step
+    F, G = field(P, fa)
+    N = -G / np.maximum(np.linalg.norm(G, axis=1), 1e-12)[:, None]
+    return P, N, F
+
+
+def soft_owner(P, prims, sigma=0.10, chunk=6000):
+    """Por vertice, con pesos suaves sobre las primitivas de su capa: radio local, radio de la masa, fase, tallo; y la masa duena."""
+    A, B, Rv, Re, S = arrays(prims)
+    RM = np.array([p['R'] for p in prims]); PH = np.array([p['ph'] for p in prims])
+    TA = np.array([p['ta'] for p in prims]); TB = np.array([p['tb'] for p in prims]); MS = np.array([p['mass'] for p in prims])
+    n = len(P)
+    rloc = np.empty(n); rm = np.empty(n); ph = np.empty(n); tt = np.empty(n); om = np.empty(n, np.int64)
+    for s in range(0, n, chunk):
+        dv, t = seg_dist(P[s:s + chunk], A, B)
+        d = np.linalg.norm(dv, axis=2) - Rv[None]
+        i = d.argmin(1)
+        w = np.exp(-(d - d.min(1)[:, None]) / sigma); ws = w.sum(1)
+        rloc[s:s + chunk] = (w * Rv[None]).sum(1) / ws
+        rm[s:s + chunk] = (w * RM[None]).sum(1) / ws
+        tt[s:s + chunk] = (w * (TA[None] + (TB - TA)[None] * t)).sum(1) / ws
+        ph[s:s + chunk] = PH[i]; om[s:s + chunk] = MS[i]
+    return rloc, rm, ph, tt, om
+
+
+def sdf_hard(P, sa, exclude_mass=None, chunk=6000):
+    """Distancia a la union DURA (radios visibles). Si exclude_mass (n,) se da, cada vertice ignora las primitivas de su masa."""
+    A, B, Rv, MS = sa
+    out = np.empty(len(P))
+    for s in range(0, len(P), chunk):
+        dv, _ = seg_dist(P[s:s + chunk], A, B)
+        d = np.linalg.norm(dv, axis=2) - Rv[None]
+        if exclude_mass is not None:
+            d = np.where(MS[None] == exclude_mass[s:s + chunk, None], 1e9, d)
+        out[s:s + chunk] = d.min(1)
+    return out
+
+
+# ------------------------------------------------------------------ malla
+def family_mesh(fam, res):
+    mb = bpy.data.metaballs.new(fam + '_MB')
+    mb.resolution = res; mb.render_resolution = res; mb.threshold = T
+    for p in PRIMS:
+        if p['fam'] != fam:
+            continue
+        if p['kind'] == 'ball':
+            el = mb.elements.new(type='BALL'); el.co = p['a']
+        else:
+            el = mb.elements.new(type='CAPSULE')
+            d = p['b'] - p['a']
+            el.co = (p['a'] + p['b']) * 0.5
+            el.size_x = d.length * 0.5
+            el.rotation = d.normalized().to_track_quat('X', 'Z')
+        el.radius = p['r'] / q_of(p['s']); el.stiffness = p['s']
+    ob = bpy.data.objects.new(fam + '_MBo', mb)
+    bpy.context.scene.collection.objects.link(ob)
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(ob); bpy.data.metaballs.remove(mb)
+    me.name = 'SM_Claro_' + fam
+    return me
+
+
+def get_co(me):
+    co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co)
+    return co.reshape(-1, 3).astype(np.float64)
+
+
+def set_co(me, co):
+    me.vertices.foreach_set('co', co.astype(np.float32).ravel()); me.update()
+
+
+def get_edges(me):
+    ed = np.empty(len(me.edges) * 2, np.int32); me.edges.foreach_get('vertices', ed)
+    return ed.reshape(-1, 2)
+
+
+def cull_backfaces(me, margin):
+    """Triangula y borra las caras que nunca miran al asiento (con margen para el movimiento de la cabeza)."""
+    bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    dead = []
+    for f in bm.faces:
+        c = f.calc_center_median()
+        if f.normal.dot(-c) < -margin * c.length:
+            dead.append(f)
+    bmesh.ops.delete(bm, geom=dead, context='FACES')
+    loose = [v for v in bm.verts if not v.link_faces]
+    bmesh.ops.delete(bm, geom=loose, context='VERTS')
+    bm.to_mesh(me); bm.free(); me.update()
+
+
+def target_edge(P, fam, prims):
+    rloc, _, _, _, _ = soft_owner(P, prims)
+    d = np.maximum(np.linalg.norm(P, axis=1), 1.9)
+    e = QUAL * np.sqrt(0.0028 * rloc * d)
+    cosf = P[:, 0] / np.maximum(np.linalg.norm(P, axis=1), 1e-6)       # 1 al frente, -1 atras
+    az = 1.0 + (BACK_K[fam] - 1.0) * np.clip((0.35 - cosf) / 0.9, 0, 1) if BACK_K[fam] > 1 else 1.0
+    return np.clip(e * az, EMIN[fam] * QUAL, 2.5)
+
+
+def remesh(me, fam, prims, fa, passes=6 if FAST else 24):
+    """Colapsa aristas cortas hasta la arista objetivo; reproyecta al campo cada vez. Por pasada, un conjunto de aristas
+    que no comparten vertice NI vecino: ninguna arista vecina se alarga dos veces (si no, quedaban aristas del doble
+    del objetivo y las bolitas se veian facetadas)."""
+    for it in range(passes):
+        P = get_co(me)
+        ed = get_edges(me)
+        n = len(P)
+        tg = target_edge(P, fam, prims)
+        L = np.linalg.norm(P[ed[:, 0]] - P[ed[:, 1]], axis=1)
+        ratio = L / (0.5 * (tg[ed[:, 0]] + tg[ed[:, 1]]))
+        cand = np.where(ratio < 0.70)[0]
+        if len(cand) < 0.003 * len(ed):
+            break
+        cand = cand[np.argsort(ratio[cand])]
+        src = np.concatenate([ed[:, 0], ed[:, 1]]); dst = np.concatenate([ed[:, 1], ed[:, 0]])
+        o = np.argsort(src, kind='stable'); nb = dst[o].tolist()
+        ip = np.concatenate([[0], np.cumsum(np.bincount(src, minlength=n))]).tolist()
+        blocked = bytearray(n)
+        picked = []
+        e0 = ed[cand, 0].tolist(); e1 = ed[cand, 1].tolist(); ci = cand.tolist()
+        for k in range(len(ci)):
+            a = e0[k]; b = e1[k]
+            if blocked[a] or blocked[b]:
+                continue
+            blocked[a] = 1; blocked[b] = 1
+            for j in range(ip[a], ip[a + 1]): blocked[nb[j]] = 1
+            for j in range(ip[b], ip[b + 1]): blocked[nb[j]] = 1
+            picked.append(ci[k])
+        bm = bmesh.new(); bm.from_mesh(me); bm.edges.ensure_lookup_table()
+        bmesh.ops.collapse(bm, edges=[bm.edges[i] for i in picked], uvs=False)
+        bm.to_mesh(me); bm.free(); me.update()
+        P2, _, _ = project(get_co(me), fa, iters=3)
+        set_co(me, P2)
+    # limpieza: caras degeneradas y vertices sueltos
+    bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges[:], dist=1e-5)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    loose = [v for v in bm.verts if not v.link_faces]
+    bmesh.ops.delete(bm, geom=loose, context='VERTS')
+    bm.to_mesh(me); bm.free(); me.update()
+
+
+def blur_attr(a, ed, it):
+    n = len(a)
+    deg = np.zeros(n); np.add.at(deg, ed[:, 0], 1); np.add.at(deg, ed[:, 1], 1); deg = np.maximum(deg, 1)
+    for _ in range(it):
+        acc = np.zeros(n); np.add.at(acc, ed[:, 0], a[ed[:, 1]]); np.add.at(acc, ed[:, 1], a[ed[:, 0]])
+        a = 0.5 * a + 0.5 * acc / deg
+    return a
+
+
+def build_layer(fam, solid_arr):
+    t0 = time.time()
+    prims = [p for p in PRIMS if p['fam'] == fam]
+    fa = arrays(prims)
+    me = family_mesh(fam, RES[fam])
+    raw_v = len(me.vertices)
+    F0, _ = field(get_co(me), fa, grad=False)                  # control: el campo en numpy debe ser ~0 en la malla de Blender
+    cull_backfaces(me, 0.35 if fam in ('near', 'nearback', 'floor') else 0.15)      # margen: la cabeza se mueve y el oleaje inclina la piel
+    cull_v = len(me.vertices)
+    P, _, _ = project(get_co(me), fa, iters=3); set_co(me, P)
+    remesh(me, fam, prims, fa)
+    P, N, Fr = project(get_co(me), fa, iters=4)
+    set_co(me, P)
+    ed = get_edges(me)
+    tri = np.empty(len(me.polygons) * 3, np.int32); me.polygons.foreach_get('vertices', tri); tri = tri.reshape(-1, 3)
+    # que la cara mire hacia afuera (misma orientacion que la normal del campo)
+    fn = np.cross(P[tri[:, 1]] - P[tri[:, 0]], P[tri[:, 2]] - P[tri[:, 0]])
+    nsum = N[tri[:, 0]] + N[tri[:, 1]] + N[tri[:, 2]]
+    flip = (fn * nsum).sum(1) < 0
+    area = 0.5 * np.linalg.norm(fn, axis=1)
+    flipped_frac = float(area[flip].sum() / max(area.sum(), 1e-9))
+    if flipped_frac > 0.5:                                    # la malla entera viene al reves: se da vuelta el orden
+        tri = tri[:, ::-1].copy(); flipped_frac = 1.0 - flipped_frac
+    # ---- datos por vertice
+    rloc, rm, ph, tt, om = soft_owner(P, prims)
+    occ = np.zeros(len(P))
+    for h, w in ((0.10, 1.0), (0.28, 0.9), (0.65, 0.7), (1.4, 0.5)):
+        hh = h * (1.0 if fam not in ('far', 'shell') else 3.0)
+        occ += w * np.clip(hh - sdf_hard(P + N * hh, solid_arr), 0, hh) / hh
+    ao = np.exp(-0.75 * occ)
+    thin = np.clip(1.0 - (rloc - 0.05) / 0.45, 0, 1) ** 1.5
+    gp = np.array(GLOW_POS)
+    Ld = gp[None] - P; Ld /= np.linalg.norm(Ld, axis=1)[:, None]
+    sh = np.ones(len(P))
+    for tt_ in (0.5, 1.1, 2.0, 3.4, 5.5, 8.5):
+        sh = np.minimum(sh, np.clip(0.5 + 2.2 * sdf_hard(P + Ld * tt_, solid_arr, exclude_mass=om) / tt_, 0, 1))
+    sh = blur_attr(sh, ed, 8); ao = blur_attr(ao, ed, 2); thin = blur_attr(thin, ed, 2)
+    mask = np.ones(len(P))
+    # radio para la amplitud del oleaje: el de la masa, acotado por el local (una bolita no se infla como su duena),
+    # y MUY suavizado sobre la malla: un escalon de amplitud entre dos lobulos arrugaba la union
+    ampr = blur_attr(np.minimum(rm, 2.5 * rloc), ed, 24)
+    stalk = np.clip(tt, 0, 1) if fam == 'drops' else np.zeros(len(P))
+    # ---- binario
+    n = len(P)
+    vt = np.zeros(n, dtype=[('pos', '<f4', 3), ('nrm', '<i2', 4), ('col', 'u1', 4), ('ext', '<f4', 3)])
+    vt['pos'] = P
+    vt['nrm'][:, :3] = np.round(N * 32767).astype(np.int16); vt['nrm'][:, 3] = np.round(stalk * 32767).astype(np.int16)
+    vt['col'] = np.round(np.clip(np.stack([sh, ao, thin, mask], 1), 0, 1) * 255).astype(np.uint8)
+    vt['ext'] = np.stack([ampr, np.full(len(P), LAM[fam]), ph], 1)
+    L = np.linalg.norm(P[ed[:, 0]] - P[ed[:, 1]], axis=1)
+    dist = np.linalg.norm(P, axis=1)
+    info = dict(name=fam, n=int(n), ntri=int(len(tri)), stride=36, prims=len(prims), res=RES[fam],
+                raw_verts=int(raw_v), cull_verts=int(cull_v),
+                bmin=[float(x) for x in P.min(0)], bmax=[float(x) for x in P.max(0)],
+                min_dist=float(dist.min()), edge_p50=float(np.median(L)), edge_p05=float(np.percentile(L, 5)), edge_p95=float(np.percentile(L, 95)),
+                field_resid_blender_p99=float(np.percentile(np.abs(F0), 99)), field_resid_final_max=float(np.abs(Fr).max()),
+                flipped_area=flipped_frac, secs=round(time.time() - t0, 1))
+    head = json.dumps(info).encode()
+    head += b' ' * ((4 - len(head) % 4) % 4)
+    with open(os.path.join(OUT, 'claro_%s.bin' % fam), 'wb') as f:
+        f.write(b'CLRO'); f.write(np.uint32(len(head)).tobytes()); f.write(head)
+        f.write(vt.tobytes()); f.write(tri.astype('<u4').tobytes())
+    bpy.data.meshes.remove(me)
+    print('LAYER', json.dumps(info))
+    return info
+
+
+def main():
+    layout()
+    solid = PRIMS
+    solid_arr = (np.array([p['a'][:] for p in solid], np.float64), np.array([p['b'][:] for p in solid], np.float64),
+                 np.array([p['r'] for p in solid]), np.array([p['mass'] for p in solid]))
+    stats = dict(seed=SEED, q=QUAL, prims=len(PRIMS), glow_pos=GLOW_POS, layers={})
+    todo = [l for l in LAYERS if not ONLY or l in ONLY.split(',')]
+    for fam in todo:
+        stats['layers'][fam] = build_layer(fam, solid_arr)
+    stats['verts'] = sum(v['n'] for v in stats['layers'].values())
+    stats['tris'] = sum(v['ntri'] for v in stats['layers'].values())
+    stats['min_dist'] = min(v['min_dist'] for v in stats['layers'].values())
+    if not ONLY:
+        with open(os.path.join(STATS_DIR, 'scape_stats.json'), 'w') as f:
+            json.dump(stats, f, indent=1)
+    print('TOTAL', json.dumps({k: v for k, v in stats.items() if k != 'layers'}))
+
+
+main()

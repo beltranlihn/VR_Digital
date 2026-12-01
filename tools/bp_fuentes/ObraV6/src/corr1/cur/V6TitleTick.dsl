@@ -1,0 +1,8 @@
+(fn V6TitleTick ()
+  (bind _fase (Variables|Z-Estado|GetFase))
+  (bind _pt (Variables|Z-Estado|GetPT))
+  (Transformation|SetWorldLocationAndRotation (Variables|Default|GetTitle) (Math|Vector|vector+vector (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|vector*vector (Math|Vector|MakeVector (Math|Trig|Cos(Degrees) (.yaw (Camera|GetCameraRotation (Game|GetPlayerCameraManager 0)))) (Math|Trig|Sin(Degrees) (.yaw (Camera|GetCameraRotation (Game|GetPlayerCameraManager 0))))) (Variables|A-Autor|GetTitleDist))) (Math|Rotator|CombineRotators (Math|Rotator|MakeRotator 90.0 0.0 90.0) (Math|Rotator|MakeRotator 0.0 0.0 (.yaw (Camera|GetCameraRotation (Game|GetPlayerCameraManager 0))))))
+  (Rendering|Material|SetScalarParameterValueOnMaterials (Variables|Default|GetTitle) "LT" (Variables|Z-Estado|GetT))
+  (Rendering|Material|SetScalarParameterValueOnMaterials (Variables|Default|GetTitle) "Reveal" (select (== _fase 3) (Math|Float|FInterpEaseInOut 0.0 1.0 (Math|Float|MapRangeClamped _pt (Variables|C-Partitura|GetTransTituloRevelaA) (+ (Variables|C-Partitura|GetTransTituloRevelaA) (Variables|C-Partitura|GetTransTituloDur)) 0.0 1.0) 2.0) 1.0))
+  (Rendering|Material|SetScalarParameterValueOnMaterials (Variables|Default|GetTitle) "Out" (select (== _fase 4) (Math|Float|FInterpEaseInOut 0.0 1.0 (Math|Float|MapRangeClamped _pt 0.0 (Variables|C-Partitura|GetTransTituloDur) 0.0 1.0) 2.0) 0.0))
+  (Rendering|SetVisibility (Variables|Default|GetTitle) (or (== _fase 3) (and (== _fase 4) (< _pt (Variables|C-Partitura|GetTransTituloDur))))))

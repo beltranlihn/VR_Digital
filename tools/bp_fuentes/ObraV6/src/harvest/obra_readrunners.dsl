@@ -1,0 +1,12 @@
+(fn ReadRunners ()
+  (bind _stagek (Class|BPStageRunnerSC|GetStageK (Utilities|Array|ForEachLoop (Actor|GetAllActorsOfClass "/Game/SoulCharger/Obra/Blueprints/BP_StageRunner_SC.BP_StageRunner_SC_C"))))
+  (bind _outactors (Actor|GetAllActorsOfClass "/Game/SoulCharger/Obra/Blueprints/BP_StageRunner_SC.BP_StageRunner_SC_C"))
+  (for _array_element _outactors
+    (Utilities|Array|SetArrayElem (Variables|Etapas|GetCTops) _stagek (Class|BPICFlowIC|GetCTop _array_element) true)
+    (Utilities|Array|SetArrayElem (Variables|Etapas|GetCHors) _stagek (Class|BPICFlowIC|GetCHor _array_element) true)
+    (Utilities|Array|SetArrayElem (Variables|Etapas|GetStAlma) _stagek (Variables|Partitura|GetAlmaTime _array_element) true)
+    (Utilities|Array|SetArrayElem (Variables|Etapas|GetStInstr) _stagek (Variables|Partitura|GetInstrTime _array_element) true)
+    (Utilities|Array|SetArrayElem (Variables|Etapas|GetStOutro) _stagek (Variables|Partitura|GetOutroTime _array_element) true))
+  (Development|PrintString (Utilities|String|Append "OBRA: ensayos de etapa leidos = " (Utilities|String|ToString(Integer) (Utilities|Array|Length _outactors))) false)
+  (bind _outactors_1 (Actor|GetAllActorsWithTag (Utilities|Array|Get(acopy) (Variables|Etapas|GetTpIn))))
+  (Development|PrintString (Utilities|String|Append "OBRA: TP de ensayo sc0_alma_in = " (Utilities|String|ToString(Integer) (Utilities|Array|Length _outactors_1))) false))

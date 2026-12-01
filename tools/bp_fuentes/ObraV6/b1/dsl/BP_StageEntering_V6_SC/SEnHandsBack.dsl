@@ -1,0 +1,10 @@
+(fn SEnHandsBack ()
+  ;; vuelven las manos del pawn (HandsBack de Demo2/flow_dsl.py)
+  (if (not (Variables|Z-Estado|GetHandsOn))
+    (Variables|Z-Estado|SetHandsOn true)
+    (Utilities|IsValid (Game|GetPlayerPawn 0)
+    (:"Is Valid"
+      (for _c (Actor|GetComponentsByClass (Game|GetPlayerPawn 0) "/Script/Engine.SkeletalMeshComponent")
+        (Rendering|SetVisibility _c true true)
+        (Development|SetHiddeninGame _c false true))
+      (Development|PrintString "V6 StageEntering: vuelven las manos" :bPrintToScreen false)))))

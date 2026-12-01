@@ -1,0 +1,8 @@
+(fn AwDismantle (Tc)
+  (Actor|Tick|SetActorTickEnabled :self (Variables|8-Mundo|GetHarp) :bEnabled false)
+  (bind ub (Math|Float|Clamp(Float) (/ (- Tc (Variables|C-Cierre|GetBodyFrom)) (Variables|C-Cierre|GetBodySinkTime))))
+  (Transformation|SetWorldLocation (Class|BPHarpSC|GetHangBody (Variables|8-Mundo|GetHarp)) (- (Variables|Z-Estado|GetBodyRest) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (* 90.0 (CallFunction|AwSS :A 0.0 :B 1.0 :X ub)))))
+  (for j (range (Utilities|Array|Length (Variables|Z-Estado|GetPadRest)))
+    (CallFunction|AwPadFly :J j :Tc Tc))
+  (if (>= ub 1.0)
+    (Rendering|SetActorHiddenInGame :self (Variables|8-Mundo|GetHarp) :bNewHidden true)))

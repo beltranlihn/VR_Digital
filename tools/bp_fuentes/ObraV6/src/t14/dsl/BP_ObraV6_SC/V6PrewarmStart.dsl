@@ -1,0 +1,21 @@
+(fn V6PrewarmStart ()
+  ;; B10: bajo el velo negro del arranque, un plano chico (escala 0,01) a PrewarmDist de la camara con cada material
+  ;; translucido de la V6, visible PrewarmFrames cuadros, para que el Quest compile sus shaders antes de que se vean.
+  ;; Despues se ocultan (no se destruyen: DestroyComponent no aparece en ninguna fuente que compilo; oculto no cuesta).
+  (bind _yaw (.yaw (Camera|GetCameraRotation (Game|GetPlayerCameraManager 0))))
+  (bind _p (+ (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0)) (* (Math|Vector|MakeVector (Math|Trig|Cos(Degrees) _yaw) (Math|Trig|Sin(Degrees) _yaw) 0.0) (Variables|A-Autor|GetPrewarmDist))))
+  (Utilities|Array|Clear (Variables|Z-Estado|GetPrewarmC))
+  (for _m (Variables|A-Autor|GetPrewarmMats)
+    (bind c (AddComponent|Common|AddStaticMeshComponent :bManualAttachment false :RelativeTransform (Math|Transform|MakeTransform :Location (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 0.0))))
+    (Transformation|SetMobility c "Movable")
+    (Transformation|SetAbsolute c true true true)
+    (Components|StaticMesh|SetStaticMesh c (Variables|A-Autor|GetPrewarmMesh))
+    (Rendering|Material|SetMaterial c 0 _m)
+    (Collision|SetCollisionEnabled c "NoCollision")
+    (Rendering|SetCastShadow c false)
+    (Transformation|SetWorldLocation c _p)
+    (Transformation|SetWorldScale3D c (Math|Vector|MakeVector 0.01 0.01 0.01))
+    (Utilities|Array|Add (Variables|Z-Estado|GetPrewarmC) c))
+  (Variables|Z-Estado|SetPrewarmF 0)
+  (Variables|Z-Estado|SetPrewarmed false)
+  (Development|PrintString (Utilities|String|Append "V6: precalentando materiales translucidos: " (Utilities|String|ToString(Integer) (Utilities|Array|Length (Variables|A-Autor|GetPrewarmMats)))) :bPrintToScreen false))

@@ -1,0 +1,7 @@
+(fn ContractStep ()
+  (bind _self self)
+  (CallFunction|ContractLock _self)
+  (CallFunction|PalDelayStep _self)
+  (CallFunction|IntroStep _self)
+  (CallFunction|ContractDone _self)
+  (CallFunction|ContractTestStep _self))

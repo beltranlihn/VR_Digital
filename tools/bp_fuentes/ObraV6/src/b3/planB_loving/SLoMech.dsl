@@ -1,0 +1,10 @@
+(fn SLoMech ()
+  (Utilities|IsValid (Variables|Z-Estado|GetMD)
+    (:"Is Valid"
+      (bind cm (Game|GetPlayerCameraManager 0))
+      (bind main (Class|BPMindDirectorSC|GetMain (Variables|Z-Estado|GetMD)))
+      (bind d (Math|Vector|DotProduct (Math|Vector|Normalize (- (Transformation|GetActorLocation main) (Camera|GetCameraLocation cm))) (Math|Vector|GetForwardVector (Camera|GetCameraRotation cm))))
+      (bind look (>= d (Math|Trig|Cos(Degrees) (Class|BPMindDirectorSC|GetGazeOut (Variables|Z-Estado|GetMD)))))
+      (Class|BPMindDirectorSC|SetEEGIn :self (Variables|Z-Estado|GetMD) :EEGIn (select (or look (Variables|0-Contrato|GetAutoSim)) 1.0 0.0))
+      (if (and (>= (Variables|Z-Estado|GetPh) 2) (Class|BPMindDirectorSC|GetStageDone (Variables|Z-Estado|GetMD)))
+        (Variables|0-Contrato|SetStageDone true)))))

@@ -1,0 +1,5 @@
+(fn TitleTP ()
+  (bind _stage (Variables|Interno|GetStage))
+  (bind _outactors (Actor|GetAllActorsWithTag (Utilities|Array|Get(acopy) (Variables|Etapas|GetTpTitle) _stage)))
+  (if (and (and (== (Variables|Interno|GetPhase) 0) (< (Variables|Interno|GetT) 0.4)) (> (Utilities|Array|Length _outactors) 0))
+    (Transformation|SetActorLocationAndRotation (Math|Vector|MakeVector (- (.x (Transformation|GetActorLocation (Utilities|Array|Get(acopy) _outactors))) (* 300.0 (Math|Trig|Cos(Radians) (* (.yaw (Transformation|GetActorRotation (Utilities|Array|Get(acopy) _outactors))) 0.0174533)))) (- (.y (Transformation|GetActorLocation (Utilities|Array|Get(acopy) _outactors))) (* 300.0 (Math|Trig|Sin(Radians) (* (.yaw (Transformation|GetActorRotation (Utilities|Array|Get(acopy) _outactors))) 0.0174533)))) (+ (.z (Transformation|GetActorLocation (Utilities|Array|Get(acopy) _outactors))) (- (.z (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) (+ (.z (Utilities|Array|Get(acopy) (Variables|Etapas|GetStartLoc) _stage)) 120.0)))) (Math|Rotator|MakeRotator 0.0 0.0 (.yaw (Transformation|GetActorRotation (Utilities|Array|Get(acopy) _outactors)))) false true)))

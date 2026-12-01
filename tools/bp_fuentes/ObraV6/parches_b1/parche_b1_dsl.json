@@ -1,0 +1,81 @@
+{
+ "bps": [
+  {
+   "bp": "/Game/SoulCharger/ObraV6/Blueprints/BP_ObraV6_SC.BP_ObraV6_SC",
+   "order": [
+    "V6Charge",
+    "V6FinalCharge"
+   ],
+   "codes": {
+    "V6Charge": "(fn V6Charge ()\n  (bind _tps (Actor|GetAllActorsWithTag (Utilities|Array|Get(acopy) (Variables|A-Autor|GetTpCharge) (Variables|Z-Estado|GetK))))\n  (if (> (Utilities|Array|Length _tps) 0)\n    (Variables|Z-Estado|SetChargeTP (Utilities|Array|Get(acopy) _tps 0)))\n  (Utilities|IsValid (Variables|Z-Estado|GetSoul)\n    (:\"Is Valid\"\n      (Class|BPSoulV6SC|Charge :self (Variables|Z-Estado|GetSoul) :Stage (Variables|Z-Estado|GetK) :Target (Variables|Z-Estado|GetChargeTP) :Color (Utilities|Array|Get(acopy) (Variables|A-Autor|GetStageColor) (Variables|Z-Estado|GetK)))\n      (Development|PrintString (Utilities|String|Append \"V6: carga de la etapa \" (Utilities|String|ToString(Integer) (Variables|Z-Estado|GetK))) :bPrintToScreen false))\n    (:\"Is Not Valid\"\n      (Development|PrintString \"V6: ATENCION - sin BP_SoulV6_SC: la carga se simula con los tiempos de la Partitura\" :bPrintToScreen false))))\n",
+    "V6FinalCharge": "(fn V6FinalCharge ()\n  (bind _tps (Actor|GetAllActorsWithTag (Utilities|Array|Get(acopy) (Variables|A-Autor|GetTpCharge) 4)))\n  (if (> (Utilities|Array|Length _tps) 0)\n    (Variables|Z-Estado|SetChargeTP (Utilities|Array|Get(acopy) _tps 0)))\n  (Utilities|IsValid (Variables|Z-Estado|GetSoul)\n    (:\"Is Valid\"\n      (Class|BPSoulV6SC|FinalCharge :self (Variables|Z-Estado|GetSoul) :Target (Variables|Z-Estado|GetChargeTP)))))\n"
+   }
+  },
+  {
+   "bp": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageHall_V6_SC.BP_StageHall_V6_SC",
+   "order": [
+    "SHaPanelUp",
+    "SHaPanelDown"
+   ],
+   "codes": {
+    "SHaPanelUp": "(fn SHaPanelUp ()\n  (Variables|Z-Estado|SetPanel (Game|SpawnActorfromClass \"/Game/SoulCharger/ObraV6/Blueprints/BP_InstrPanel_V6_SC.BP_InstrPanel_V6_SC_C\" (Math|Transform|MakeTransform :Location (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) \"AlwaysSpawn\"))\n  (Utilities|IsValid (Variables|Z-Estado|GetPanel)\n    (:\"Is Valid\"\n      (Class|BPInstrPanelV6SC|PanelOpen :self (Variables|Z-Estado|GetPanel) :TitleKey (Variables|A-Autor|GetTitleS) :Steps (Variables|A-Autor|GetSteps))\n      (Class|BPInstrPanelV6SC|PanelLine :self (Variables|Z-Estado|GetPanel) :LineKey (Variables|A-Autor|GetLineS)))))\n",
+    "SHaPanelDown": "(fn SHaPanelDown ()\n  (Utilities|IsValid (Variables|Z-Estado|GetPanel)\n    (:\"Is Valid\"\n      (Class|BPInstrPanelV6SC|PanelClose :self (Variables|Z-Estado|GetPanel) :GiveOut (Variables|A-Autor|GetGiveOut)))))\n"
+   }
+  },
+  {
+   "bp": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageEntering_V6_SC.BP_StageEntering_V6_SC",
+   "order": [
+    "SEnPanelUp",
+    "SEnPanelDown"
+   ],
+   "codes": {
+    "SEnPanelUp": "(fn SEnPanelUp ()\n  (Variables|Z-Estado|SetPanel (Game|SpawnActorfromClass \"/Game/SoulCharger/ObraV6/Blueprints/BP_InstrPanel_V6_SC.BP_InstrPanel_V6_SC_C\" (Math|Transform|MakeTransform :Location (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) \"AlwaysSpawn\"))\n  (Utilities|IsValid (Variables|Z-Estado|GetPanel)\n    (:\"Is Valid\"\n      (Class|BPInstrPanelV6SC|PanelOpen :self (Variables|Z-Estado|GetPanel) :TitleKey (Variables|A-Autor|GetTitleS) :Steps (Variables|A-Autor|GetSteps))\n      (Class|BPInstrPanelV6SC|PanelLine :self (Variables|Z-Estado|GetPanel) :LineKey (Variables|A-Autor|GetLineS)))))\n",
+    "SEnPanelDown": "(fn SEnPanelDown ()\n  (Utilities|IsValid (Variables|Z-Estado|GetPanel)\n    (:\"Is Valid\"\n      (Class|BPInstrPanelV6SC|PanelClose :self (Variables|Z-Estado|GetPanel) :GiveOut (Variables|A-Autor|GetGiveOut)))))\n"
+   }
+  },
+  {
+   "bp": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageRecognizing_V6_SC.BP_StageRecognizing_V6_SC",
+   "order": [
+    "SRePanelUp",
+    "SRePanelDown"
+   ],
+   "codes": {
+    "SRePanelUp": "(fn SRePanelUp ()\n  (Variables|Z-Estado|SetPanel (Game|SpawnActorfromClass \"/Game/SoulCharger/ObraV6/Blueprints/BP_InstrPanel_V6_SC.BP_InstrPanel_V6_SC_C\" (Math|Transform|MakeTransform :Location (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) \"AlwaysSpawn\"))\n  (Utilities|IsValid (Variables|Z-Estado|GetPanel)\n    (:\"Is Valid\"\n      (Class|BPInstrPanelV6SC|PanelOpen :self (Variables|Z-Estado|GetPanel) :TitleKey (Variables|A-Autor|GetTitleS) :Steps (Variables|A-Autor|GetSteps))\n      (Class|BPInstrPanelV6SC|PanelLine :self (Variables|Z-Estado|GetPanel) :LineKey (Variables|A-Autor|GetLineS)))))\n",
+    "SRePanelDown": "(fn SRePanelDown ()\n  (Utilities|IsValid (Variables|Z-Estado|GetPanel)\n    (:\"Is Valid\"\n      (Class|BPInstrPanelV6SC|PanelClose :self (Variables|Z-Estado|GetPanel) :GiveOut (Variables|A-Autor|GetGiveOut)))))\n"
+   }
+  },
+  {
+   "bp": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageLoving_V6_SC.BP_StageLoving_V6_SC",
+   "order": [
+    "SLoPanelUp",
+    "SLoPanelDown"
+   ],
+   "codes": {
+    "SLoPanelUp": "(fn SLoPanelUp ()\n  (Variables|Z-Estado|SetPanel (Game|SpawnActorfromClass \"/Game/SoulCharger/ObraV6/Blueprints/BP_InstrPanel_V6_SC.BP_InstrPanel_V6_SC_C\" (Math|Transform|MakeTransform :Location (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) \"AlwaysSpawn\"))\n  (Utilities|IsValid (Variables|Z-Estado|GetPanel)\n    (:\"Is Valid\"\n      (Class|BPInstrPanelV6SC|PanelOpen :self (Variables|Z-Estado|GetPanel) :TitleKey (Variables|A-Autor|GetTitleS) :Steps (Variables|A-Autor|GetSteps))\n      (Class|BPInstrPanelV6SC|PanelLine :self (Variables|Z-Estado|GetPanel) :LineKey (Variables|A-Autor|GetLineS)))))\n",
+    "SLoPanelDown": "(fn SLoPanelDown ()\n  (Utilities|IsValid (Variables|Z-Estado|GetPanel)\n    (:\"Is Valid\"\n      (Class|BPInstrPanelV6SC|PanelClose :self (Variables|Z-Estado|GetPanel) :GiveOut (Variables|A-Autor|GetGiveOut)))))\n"
+   }
+  },
+  {
+   "bp": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageAttracting_V6_SC.BP_StageAttracting_V6_SC",
+   "order": [
+    "SAtPanelUp",
+    "SAtPanelDown"
+   ],
+   "codes": {
+    "SAtPanelUp": "(fn SAtPanelUp ()\n  (Variables|Z-Estado|SetPanel (Game|SpawnActorfromClass \"/Game/SoulCharger/ObraV6/Blueprints/BP_InstrPanel_V6_SC.BP_InstrPanel_V6_SC_C\" (Math|Transform|MakeTransform :Location (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) \"AlwaysSpawn\"))\n  (Utilities|IsValid (Variables|Z-Estado|GetPanel)\n    (:\"Is Valid\"\n      (Class|BPInstrPanelV6SC|PanelOpen :self (Variables|Z-Estado|GetPanel) :TitleKey (Variables|A-Autor|GetTitleS) :Steps (Variables|A-Autor|GetSteps))\n      (Class|BPInstrPanelV6SC|PanelLine :self (Variables|Z-Estado|GetPanel) :LineKey (Variables|A-Autor|GetLineS)))))\n",
+    "SAtPanelDown": "(fn SAtPanelDown ()\n  (Utilities|IsValid (Variables|Z-Estado|GetPanel)\n    (:\"Is Valid\"\n      (Class|BPInstrPanelV6SC|PanelClose :self (Variables|Z-Estado|GetPanel) :GiveOut (Variables|A-Autor|GetGiveOut)))))\n"
+   }
+  },
+  {
+   "bp": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageSurrounding_V6_SC.BP_StageSurrounding_V6_SC",
+   "order": [
+    "SSuPanelUp",
+    "SSuPanelDown"
+   ],
+   "codes": {
+    "SSuPanelUp": "(fn SSuPanelUp ()\n  (Variables|Z-Estado|SetPanel (Game|SpawnActorfromClass \"/Game/SoulCharger/ObraV6/Blueprints/BP_InstrPanel_V6_SC.BP_InstrPanel_V6_SC_C\" (Math|Transform|MakeTransform :Location (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) \"AlwaysSpawn\"))\n  (Utilities|IsValid (Variables|Z-Estado|GetPanel)\n    (:\"Is Valid\"\n      (Class|BPInstrPanelV6SC|PanelOpen :self (Variables|Z-Estado|GetPanel) :TitleKey (Variables|A-Autor|GetTitleS) :Steps (Variables|A-Autor|GetSteps))\n      (Class|BPInstrPanelV6SC|PanelLine :self (Variables|Z-Estado|GetPanel) :LineKey (Variables|A-Autor|GetLineS)))))\n",
+    "SSuPanelDown": "(fn SSuPanelDown ()\n  (Utilities|IsValid (Variables|Z-Estado|GetPanel)\n    (:\"Is Valid\"\n      (Class|BPInstrPanelV6SC|PanelClose :self (Variables|Z-Estado|GetPanel) :GiveOut (Variables|A-Autor|GetGiveOut)))))\n"
+   }
+  }
+ ]
+}

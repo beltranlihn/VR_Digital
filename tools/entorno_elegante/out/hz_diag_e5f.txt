@@ -1,0 +1,28 @@
+E5A horiz p99 0.052 px  (n=449)
+  az   45.27  err 0.074 px  anillo 190 ('crest', 11, -1.0)  | fila top 11  margen con la 2a fila 0.056 grados  | paso de sector 0.589 grados
+  az   44.68  err 0.068 px  anillo 150 ('crest', 8, -1.0)  | fila top 8  margen con la 2a fila 0.057 grados  | paso de sector 0.594 grados
+  az   45.86  err 0.060 px  anillo 190 ('crest', 11, -1.0)  | fila top 11  margen con la 2a fila 0.167 grados  | paso de sector 0.583 grados
+  az   14.47  err 0.059 px  anillo 176 ('crest', 10, -2.0)  | fila top 10  margen con la 2a fila 0.014 grados  | paso de sector 0.520 grados
+  az   44.09  err 0.054 px  anillo 150 ('crest', 8, -1.0)  | fila top 8  margen con la 2a fila 0.171 grados  | paso de sector 0.592 grados
+  az   13.95  err 0.050 px  anillo 176 ('crest', 10, -2.0)  | fila top 10  margen con la 2a fila 0.191 grados  | paso de sector 0.522 grados
+  az   46.44  err 0.048 px  anillo 190 ('crest', 11, -1.0)  | fila top 11  margen con la 2a fila 0.276 grados  | paso de sector 0.575 grados
+  az  -83.74  err 0.045 px  anillo 118 ('wind', 6, 0.9920445183336142)  | fila top 6  margen con la 2a fila 0.023 grados  | paso de sector 0.456 grados
+  az   43.50  err 0.042 px  anillo 150 ('crest', 8, -1.0)  | fila top 8  margen con la 2a fila 0.284 grados  | paso de sector 0.582 grados
+  az   14.99  err 0.041 px  anillo 150 ('crest', 8, -1.0)  | fila top 8  margen con la 2a fila 0.160 grados  | paso de sector 0.515 grados
+  az  -83.29  err 0.041 px  anillo 191 ('crest', 11, 1.0)  | fila top 11  margen con la 2a fila 0.054 grados  | paso de sector 0.455 grados
+  az   47.01  err 0.039 px  anillo 190 ('crest', 11, -1.0)  | fila top 11  margen con la 2a fila 0.382 grados  | paso de sector 0.564 grados
+  >0,05 px: 5 sectores; en cruce de filas (margen<0,3 grados): 5; el maximo de la malla NO es una fila de cresta: 0
+E5B horiz p99 0.054 px  (n=449)
+  az  -22.95  err 0.097 px  anillo 151 ('crest', 8, 1.0)  | fila top 8  margen con la 2a fila 0.041 grados  | paso de sector 0.465 grados
+  az  -22.49  err 0.088 px  anillo 163 ('crest', 9, -2.0)  | fila top 8  margen con la 2a fila 0.009 grados  | paso de sector 0.449 grados
+  az  -23.42  err 0.077 px  anillo 151 ('crest', 8, 1.0)  | fila top 8  margen con la 2a fila 0.069 grados  | paso de sector 0.473 grados
+  az  -22.05  err 0.073 px  anillo 163 ('crest', 9, -2.0)  | fila top 9  margen con la 2a fila 0.027 grados  | paso de sector 0.431 grados
+  az  -23.89  err 0.057 px  anillo 151 ('crest', 8, 1.0)  | fila top 8  margen con la 2a fila 0.092 grados  | paso de sector 0.475 grados
+  az  -73.19  err 0.050 px  anillo 191 ('crest', 11, 1.0)  | fila top 11  margen con la 2a fila 0.023 grados  | paso de sector 0.351 grados
+  az  -21.63  err 0.050 px  anillo 163 ('crest', 9, -2.0)  | fila top 9  margen con la 2a fila 0.068 grados  | paso de sector 0.416 grados
+  az   63.33  err 0.047 px  anillo 135 ('crest', 7, -1.0)  | fila top 7  margen con la 2a fila 0.089 grados  | paso de sector 0.366 grados
+  az  -71.46  err 0.046 px  anillo 191 ('crest', 11, 1.0)  | fila top 11  margen con la 2a fila 0.098 grados  | paso de sector 0.343 grados
+  az  -72.84  err 0.045 px  anillo 191 ('crest', 11, 1.0)  | fila top 11  margen con la 2a fila 0.093 grados  | paso de sector 0.348 grados
+  az  -49.23  err 0.045 px  anillo 191 ('crest', 11, 1.0)  | fila top 11  margen con la 2a fila 0.100 grados  | paso de sector 0.505 grados
+  az   64.06  err 0.044 px  anillo 104 ('crest', 5, -1.0)  | fila top 5  margen con la 2a fila 0.088 grados  | paso de sector 0.367 grados
+  >0,05 px: 7 sectores; en cruce de filas (margen<0,3 grados): 7; el maximo de la malla NO es una fila de cresta: 0

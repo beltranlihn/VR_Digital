@@ -1,0 +1,1683 @@
+{
+ "bps": [
+  {
+   "name": "BP_ObraV6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_ObraV6_SC",
+   "create": false,
+   "vars": [
+    [
+     "VoFinal61",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "VoRes63",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "VoRes64",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "VoRes65",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "VoRes66",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "VoShare67",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "VoKeep68",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "VoConst69",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "VoConst69k",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "VoConst70",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "VoEnd71",
+     "obj:/Script/Engine.SoundBase",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "SoulRestTag",
+     "name",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "SketchTag",
+     "name",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "AlmaExitTag",
+     "name",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "ShareYesTag",
+     "name",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "ShareNoTag",
+     "name",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "KeepMI",
+     "obj:/Script/Engine.MaterialInterface",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "DustMat",
+     "obj:/Script/Engine.MaterialInterface",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "SketchSize",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "AlmaResDeg",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "AlmaResDist",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "AlmaResScl",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "BtnDist",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "BtnDown",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "BtnSide",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "BtnTilt",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "DustSpeed",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "EndTextDist",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "ResV64Retardo",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "ResTrasVerTodo",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "SoulFreeMode",
+     "int",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "DebugShare",
+     "int",
+     "B-Debug",
+     true,
+     false
+    ],
+    [
+     "ResVoz63Cues",
+     "float",
+     "C-Partitura",
+     false,
+     true
+    ],
+    [
+     "ResAyudaA",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "SalidaHallA",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "ConstAlmaLlega",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "ConstVoz",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "ConstTrasVoz",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "AlmaAlLadoDur",
+     "float",
+     "C-Partitura",
+     false,
+     false
+    ],
+    [
+     "VoStartT",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "AllSeenAt",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "DustA",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "DustTgt",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "AsideAt",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "AlmaTint",
+     "float",
+     "A-Autor",
+     true,
+     false
+    ],
+    [
+     "TintK",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "BuildStep",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "LightN",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "SeenN",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "LastPressN",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bShare",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bPicked",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bFree",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bTpEyed",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bResBuilt",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Seen",
+     "bool",
+     "Z-Estado",
+     false,
+     true
+    ],
+    [
+     "LeadHome",
+     "Vector",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Known",
+     "obj:/Script/Engine.Actor",
+     "Z-Estado",
+     false,
+     true
+    ],
+    [
+     "Results",
+     "obj:/Game/SoulCharger/ObraV6/Blueprints/BP_ResultsV6_SC.BP_ResultsV6_SC_C",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Rig",
+     "obj:/SC_Sequencer/Blueprints/BP_SeqRig_SC.BP_SeqRig_SC_C",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "BtnYes",
+     "obj:/Game/SoulCharger/Shared/Results/Blueprints/BP_ShareButton_SC.BP_ShareButton_SC_C",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "BtnNo",
+     "obj:/Game/SoulCharger/Shared/Results/Blueprints/BP_ShareButton_SC.BP_ShareButton_SC_C",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "ResScores",
+     "float",
+     "Y-Resultados",
+     false,
+     true
+    ],
+    [
+     "ResBeats",
+     "int",
+     "Y-Resultados",
+     false,
+     false
+    ],
+    [
+     "ResFocusSec",
+     "float",
+     "Y-Resultados",
+     false,
+     false
+    ],
+    [
+     "ResFocusTotal",
+     "float",
+     "Y-Resultados",
+     false,
+     false
+    ],
+    [
+     "ResMerged",
+     "int",
+     "Y-Resultados",
+     false,
+     false
+    ],
+    [
+     "ResNotesV",
+     "int",
+     "Y-Resultados",
+     false,
+     true
+    ],
+    [
+     "ResNotesPh",
+     "float",
+     "Y-Resultados",
+     false,
+     true
+    ],
+    [
+     "ResNotesVel",
+     "float",
+     "Y-Resultados",
+     false,
+     true
+    ],
+    [
+     "ResInk",
+     "float",
+     "Y-Resultados",
+     false,
+     false
+    ],
+    [
+     "ResStrokes",
+     "int",
+     "Y-Resultados",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "V6DustTick",
+     [
+      [
+       "Dt",
+       "float",
+       true
+      ]
+     ]
+    ],
+    [
+     "V6HideCell",
+     []
+    ],
+    [
+     "V6HudVanish",
+     []
+    ],
+    [
+     "V6SketchVanish",
+     []
+    ],
+    [
+     "V6SketchAppear",
+     []
+    ],
+    [
+     "V6SketchPlace",
+     []
+    ],
+    [
+     "V6SoulFreeCalc",
+     []
+    ],
+    [
+     "V6SoulFollow",
+     []
+    ],
+    [
+     "V6SoulRest",
+     []
+    ],
+    [
+     "V6SoulKeep",
+     []
+    ],
+    [
+     "V6SoulConst",
+     []
+    ],
+    [
+     "V6ResRead",
+     []
+    ],
+    [
+     "V6ResPush",
+     []
+    ],
+    [
+     "V6ResBuildTick",
+     []
+    ],
+    [
+     "V6ResShow",
+     []
+    ],
+    [
+     "V6ResCues",
+     []
+    ],
+    [
+     "V6ResLight",
+     []
+    ],
+    [
+     "V6ResHover",
+     []
+    ],
+    [
+     "V6ResOut",
+     []
+    ],
+    [
+     "V6RigFind",
+     []
+    ],
+    [
+     "V6TpEye",
+     []
+    ],
+    [
+     "V6AlmaRes",
+     []
+    ],
+    [
+     "V6AlmaExit",
+     []
+    ],
+    [
+     "V6BtnShow",
+     []
+    ],
+    [
+     "V6BtnYes",
+     []
+    ],
+    [
+     "V6BtnNo",
+     []
+    ],
+    [
+     "V6BtnArm",
+     []
+    ],
+    [
+     "V6BtnPick",
+     []
+    ],
+    [
+     "V6BtnChosen",
+     []
+    ],
+    [
+     "V6ResHide",
+     []
+    ],
+    [
+     "V6RigOff",
+     []
+    ],
+    [
+     "V6BtnGone",
+     []
+    ],
+    [
+     "V6CreditsShow",
+     []
+    ],
+    [
+     "V6LeadHome",
+     []
+    ],
+    [
+     "V6EndShow",
+     []
+    ],
+    [
+     "V6SoulOverVeil",
+     []
+    ],
+    [
+     "V6AlmaTint",
+     []
+    ],
+    [
+     "V6Res0",
+     []
+    ],
+    [
+     "V6Res1",
+     []
+    ],
+    [
+     "V6Res2",
+     []
+    ],
+    [
+     "V6Res3",
+     []
+    ],
+    [
+     "V6Res4",
+     []
+    ]
+   ],
+   "comps": [
+    {
+     "name": "Dust",
+     "mesh": "/Game/SoulCharger/Mechanics/Draw/Meshes/SM_DrawDust_SC.SM_DrawDust_SC",
+     "mat": "/Game/SoulCharger/ObraV6/Materials/M_V6TravelDust_SC.M_V6TravelDust_SC",
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "coll": false,
+     "hidden": false,
+     "vis": false,
+     "bounds": 200.0,
+     "sort": 32650
+    },
+    {
+     "name": "EndText",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mat": "/Game/SoulCharger/ObraV6/Materials/MI_V6Text_Headset_SC.MI_V6Text_Headset_SC",
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      1.336,
+      0.12,
+      1
+     ],
+     "coll": false,
+     "hidden": false,
+     "vis": false,
+     "sort": 32800
+    }
+   ],
+   "cdo": {
+    "VoFinal61": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_61.V6_61"
+    },
+    "VoRes63": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_63.V6_63"
+    },
+    "VoRes64": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_64.V6_64"
+    },
+    "VoRes65": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_65.V6_65"
+    },
+    "VoRes66": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_66.V6_66"
+    },
+    "VoShare67": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_67.V6_67"
+    },
+    "VoKeep68": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_68.V6_68"
+    },
+    "VoConst69": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_69.V6_69"
+    },
+    "VoConst69k": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_69k.V6_69k"
+    },
+    "VoConst70": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_70.V6_70"
+    },
+    "VoEnd71": {
+     "refPath": "/Game/SoulCharger/ObraV6/Audio/VO/V6_71.V6_71"
+    },
+    "SoulRestTag": "V6SoulRestTP",
+    "SketchTag": "V6SketchTP",
+    "AlmaExitTag": "hall_alma_exit",
+    "ShareYesTag": "share_yes",
+    "ShareNoTag": "share_no",
+    "KeepMI": {
+     "refPath": "/Game/SoulCharger/ObraV6/Materials/MI_V6Btn_Keep_SC.MI_V6Btn_Keep_SC"
+    },
+    "DustMat": {
+     "refPath": "/Game/SoulCharger/ObraV6/Materials/M_V6TravelDust_SC.M_V6TravelDust_SC"
+    },
+    "SketchSize": 36.0,
+    "AlmaResDeg": -45.0,
+    "AlmaResDist": 220.0,
+    "AlmaResScl": 0.5,
+    "BtnDist": 150.0,
+    "BtnDown": 42.0,
+    "BtnSide": 16.0,
+    "BtnTilt": 15.0,
+    "DustSpeed": 600.0,
+    "EndTextDist": 200.0,
+    "ResV64Retardo": 0.5,
+    "ResTrasVerTodo": 3.0,
+    "SoulFreeMode": 7,
+    "DebugShare": -1,
+    "AsideAt": -1.0,
+    "AlmaTint": 0.35,
+    "TintK": -9,
+    "ResVoz63Cues": [
+     4.191,
+     5.283,
+     6.56,
+     7.906,
+     9.137
+    ],
+    "ResAyudaA": 8.0,
+    "SalidaHallA": 0.5,
+    "ConstAlmaLlega": 5.0,
+    "ConstVoz": 6.0,
+    "ConstTrasVoz": 0.6,
+    "AlmaAlLadoDur": 3.0
+   }
+  },
+  {
+   "name": "BP_ResultsV6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_ResultsV6_SC",
+   "create": false,
+   "dup_from": "/Game/SoulCharger/Demo/Blueprints/BP_DemoResults_SC",
+   "remove_funcs": [
+    "ResEnsure",
+    "ResLabelsOn",
+    "ResBoot",
+    "ResHubCalm",
+    "ResHub",
+    "ResBreath",
+    "ResDraw",
+    "ResHeart",
+    "ResData",
+    "DrawEEG",
+    "DrawPulse",
+    "DrawBreath",
+    "DrawCalm",
+    "ResLabels",
+    "ResPlace",
+    "ResShow",
+    "ResHide",
+    "ResTick"
+   ],
+   "vars": [
+    [
+     "RTs",
+     "obj:/Script/Engine.TextureRenderTarget2D",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "MIDs",
+     "obj:/Script/Engine.MaterialInstanceDynamic",
+     "Default",
+     false,
+     true
+    ],
+    [
+     "Dist",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "Drop",
+     "float",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "BodyMat",
+     "obj:/Script/Engine.MaterialInterface",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "RingMat",
+     "obj:/Script/Engine.MaterialInterface",
+     "Default",
+     true,
+     false
+    ],
+    [
+     "bShown",
+     "bool",
+     "Default",
+     false,
+     false
+    ],
+    [
+     "BreathScores",
+     "float",
+     "A-Datos",
+     false,
+     true
+    ],
+    [
+     "Beats",
+     "int",
+     "A-Datos",
+     false,
+     false
+    ],
+    [
+     "FocusSec",
+     "float",
+     "A-Datos",
+     false,
+     false
+    ],
+    [
+     "FocusTotal",
+     "float",
+     "A-Datos",
+     false,
+     false
+    ],
+    [
+     "Merged",
+     "int",
+     "A-Datos",
+     false,
+     false
+    ],
+    [
+     "NotesV",
+     "int",
+     "A-Datos",
+     false,
+     true
+    ],
+    [
+     "NotesPh",
+     "float",
+     "A-Datos",
+     false,
+     true
+    ],
+    [
+     "NotesVel",
+     "float",
+     "A-Datos",
+     false,
+     true
+    ],
+    [
+     "Ink",
+     "float",
+     "A-Datos",
+     false,
+     false
+    ],
+    [
+     "Strokes",
+     "int",
+     "A-Datos",
+     false,
+     false
+    ],
+    [
+     "Titles",
+     "string",
+     "B-Textos",
+     true,
+     true
+    ],
+    [
+     "Phrases",
+     "string",
+     "B-Textos",
+     true,
+     true
+    ],
+    [
+     "HintText",
+     "string",
+     "B-Textos",
+     true,
+     false
+    ],
+    [
+     "LblBreathT",
+     "string",
+     "B-Textos",
+     true,
+     false
+    ],
+    [
+     "LblHeartT",
+     "string",
+     "B-Textos",
+     true,
+     false
+    ],
+    [
+     "LblFocusT",
+     "string",
+     "B-Textos",
+     true,
+     false
+    ],
+    [
+     "LblMelodyT",
+     "string",
+     "B-Textos",
+     true,
+     false
+    ],
+    [
+     "HoverLoc",
+     "Vector",
+     "C-Apuntar",
+     true,
+     true
+    ],
+    [
+     "HoverR",
+     "float",
+     "C-Apuntar",
+     true,
+     true
+    ],
+    [
+     "SoulTag",
+     "name",
+     "C-Apuntar",
+     true,
+     false
+    ],
+    [
+     "SketchTag",
+     "name",
+     "C-Apuntar",
+     true,
+     false
+    ],
+    [
+     "HoverBoost",
+     "float",
+     "C-Apuntar",
+     true,
+     false
+    ],
+    [
+     "LitRate",
+     "float",
+     "C-Apuntar",
+     true,
+     false
+    ],
+    [
+     "HoverSound",
+     "obj:/Script/Engine.SoundBase",
+     "C-Apuntar",
+     true,
+     false
+    ],
+    [
+     "LightSound",
+     "obj:/Script/Engine.SoundBase",
+     "C-Apuntar",
+     true,
+     false
+    ],
+    [
+     "Tint",
+     "LinearColor",
+     "C-Apuntar",
+     true,
+     false
+    ],
+    [
+     "Voices",
+     "int",
+     "C-Apuntar",
+     true,
+     false
+    ],
+    [
+     "StripRect",
+     "Vector",
+     "C-Apuntar",
+     true,
+     true
+    ],
+    [
+     "StripMeta",
+     "Vector",
+     "C-Apuntar",
+     true,
+     true
+    ],
+    [
+     "BuildStepIn",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "bBuilt",
+     "bool",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "HoverId",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "HBest",
+     "int",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "HBestD",
+     "float",
+     "Z-Estado",
+     false,
+     false
+    ],
+    [
+     "Lit",
+     "float",
+     "Z-Estado",
+     false,
+     true
+    ],
+    [
+     "LitTgt",
+     "float",
+     "Z-Estado",
+     false,
+     true
+    ],
+    [
+     "StripMID",
+     "obj:/Script/Engine.MaterialInstanceDynamic",
+     "Z-Estado",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "Build",
+     [
+      [
+       "Step",
+       "int",
+       true
+      ]
+     ]
+    ],
+    [
+     "Show",
+     []
+    ],
+    [
+     "Hide",
+     []
+    ],
+    [
+     "Light",
+     [
+      [
+       "K",
+       "int",
+       true
+      ]
+     ]
+    ],
+    [
+     "Hover",
+     [
+      [
+       "Id",
+       "int",
+       true
+      ]
+     ]
+    ],
+    [
+     "HoverAt",
+     [
+      [
+       "Loc",
+       "Vector",
+       true
+      ],
+      [
+       "bHit",
+       "bool",
+       true
+      ]
+     ]
+    ],
+    [
+     "RVBoot",
+     []
+    ],
+    [
+     "RVEnsure",
+     []
+    ],
+    [
+     "RVLabelsOff",
+     []
+    ],
+    [
+     "RVPlace",
+     []
+    ],
+    [
+     "RVDrawBreath",
+     []
+    ],
+    [
+     "RVDrawHeart",
+     []
+    ],
+    [
+     "RVDrawFocus",
+     []
+    ],
+    [
+     "RVDrawMelody",
+     []
+    ],
+    [
+     "RVDrawStrip",
+     [
+      [
+       "I",
+       "int",
+       true
+      ]
+     ]
+    ],
+    [
+     "RVHoverSet",
+     [
+      [
+       "Id",
+       "int",
+       true
+      ]
+     ]
+    ],
+    [
+     "RVTick",
+     [
+      [
+       "Dt",
+       "float",
+       true
+      ]
+     ]
+    ]
+   ],
+   "comps": [
+    {
+     "name": "Strip",
+     "mesh": "/Engine/BasicShapes/Plane.Plane",
+     "mat": "/Game/SoulCharger/Demo/Materials/M_DemoResPane_SC.M_DemoResPane_SC",
+     "loc": [
+      0,
+      0,
+      33
+     ],
+     "rot": "(Pitch=0.000000,Yaw=-90.000000,Roll=90.000000)",
+     "scale": [
+      0.8,
+      0.09,
+      1
+     ],
+     "coll": false,
+     "hidden": false
+    },
+    {
+     "name": "PanelHit",
+     "mesh": "/Engine/BasicShapes/Cube.Cube",
+     "mat": null,
+     "loc": [
+      0,
+      0,
+      0
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.02,
+      1.0,
+      0.56
+     ],
+     "coll": true,
+     "hidden": true
+    },
+    {
+     "name": "SoulHit",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "mat": null,
+     "loc": [
+      0,
+      0,
+      -500
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.24,
+      0.24,
+      0.24
+     ],
+     "coll": true,
+     "hidden": true
+    },
+    {
+     "name": "SketchHit",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "mat": null,
+     "loc": [
+      0,
+      0,
+      -500
+     ],
+     "rot": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+     "scale": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "coll": true,
+     "hidden": true
+    }
+   ],
+   "cdo": {
+    "Titles": [
+     "YOUR BREATH",
+     "YOUR HEART",
+     "YOUR FOCUS",
+     "YOUR MELODY",
+     "YOUR SOUL",
+     "YOUR DRAWING"
+    ],
+    "Phrases": [
+     "One circle for each cycle you breathed with the place.",
+     "Every beat you felt with your hand on your chest.",
+     "The time your attention rested, and the light it gathered.",
+     "The notes you played. Pull the trigger to hear them again.",
+     "Charged by your breath, heart, focus, sound and movement.",
+     "What you carried inside, given a shape."
+    ],
+    "HintText": "Point to look closer",
+    "LblBreathT": "BREATH",
+    "LblHeartT": "HEART",
+    "LblFocusT": "FOCUS",
+    "LblMelodyT": "MELODY",
+    "HoverLoc": [
+     {
+      "x": 0,
+      "y": 13.6,
+      "z": -17
+     },
+     {
+      "x": 0,
+      "y": 13.6,
+      "z": 0
+     },
+     {
+      "x": 0,
+      "y": 13.6,
+      "z": 17
+     },
+     {
+      "x": 0,
+      "y": -36,
+      "z": 0
+     }
+    ],
+    "HoverR": [
+     16.0,
+     16.0,
+     16.0,
+     26.0,
+     14.0,
+     24.0
+    ],
+    "SoulTag": "V6SoulRestTP",
+    "SketchTag": "V6SketchTP",
+    "HoverBoost": 0.35,
+    "LitRate": 3.0,
+    "HoverSound": {
+     "refPath": "/Game/SoulCharger/Demo/Audio/Mix/SND_Demo_HoverOn.SND_Demo_HoverOn"
+    },
+    "LightSound": {
+     "refPath": "/SC_Base/Audio/ProtoSelect.ProtoSelect"
+    },
+    "Tint": {
+     "r": 0.6,
+     "g": 0.75,
+     "b": 0.7,
+     "a": 1.0
+    },
+    "Voices": 17,
+    "Dist": 160.95,
+    "Drop": 8.0,
+    "StripRect": [
+     {
+      "x": 0.0,
+      "y": 0.241699,
+      "z": 0.868652
+     },
+     {
+      "x": 0.0,
+      "y": 0.296387,
+      "z": 0.791504
+     },
+     {
+      "x": 0.0,
+      "y": 0.187012,
+      "z": 0.911133
+     },
+     {
+      "x": 0.0,
+      "y": 0.132324,
+      "z": 0.930664
+     },
+     {
+      "x": 0.0,
+      "y": 0.077637,
+      "z": 0.974609
+     },
+     {
+      "x": 0.0,
+      "y": 0.351074,
+      "z": 0.639648
+     }
+    ],
+    "StripMeta": [
+     {
+      "x": 0.050781,
+      "y": 64.49,
+      "z": 3.77
+     },
+     {
+      "x": 0.050781,
+      "y": 58.76,
+      "z": 3.77
+     },
+     {
+      "x": 0.050781,
+      "y": 67.64,
+      "z": 3.77
+     },
+     {
+      "x": 0.050781,
+      "y": 69.09,
+      "z": 3.77
+     },
+     {
+      "x": 0.050781,
+      "y": 72.36,
+      "z": 3.77
+     },
+     {
+      "x": 0.050781,
+      "y": 47.49,
+      "z": 3.77
+     }
+    ],
+    "Beats": -1,
+    "FocusSec": -1.0,
+    "FocusTotal": 0.0,
+    "Merged": -1,
+    "Ink": -1.0,
+    "Strokes": -1,
+    "HoverId": -1
+   },
+   "comp_refs": [
+    "Base",
+    "Sheet",
+    "WinEEG",
+    "WinPulse",
+    "WinBreath",
+    "WinCalm",
+    "Trace",
+    "AppearLuz",
+    "LblEEG",
+    "LblPulse",
+    "LblBreath",
+    "LblCalm",
+    "Big",
+    "Note"
+   ]
+  },
+  {
+   "name": "BP_SoulV6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_SoulV6_SC",
+   "create": false,
+   "vars": [],
+   "funcs": [
+    [
+     "OverVeil",
+     []
+    ]
+   ],
+   "comps": [],
+   "cdo": {}
+  },
+  {
+   "name": "BP_StageHall_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageHall_V6_SC",
+   "create": false,
+   "prefix": "SHa",
+   "vars": [],
+   "funcs": [
+    [
+     "SHaRes",
+     []
+    ]
+   ],
+   "comps": [],
+   "cdo": {}
+  },
+  {
+   "name": "BP_StageEntering_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageEntering_V6_SC",
+   "create": false,
+   "prefix": "SEn",
+   "vars": [
+    [
+     "ResScores",
+     "float",
+     "Y-Resultados",
+     false,
+     true
+    ]
+   ],
+   "funcs": [
+    [
+     "SEnRes",
+     []
+    ]
+   ],
+   "comps": [],
+   "cdo": {}
+  },
+  {
+   "name": "BP_StageRecognizing_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageRecognizing_V6_SC",
+   "create": false,
+   "prefix": "SRe",
+   "vars": [
+    [
+     "ResBeats",
+     "int",
+     "Y-Resultados",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "SReRes",
+     []
+    ]
+   ],
+   "comps": [],
+   "cdo": {
+    "ResBeats": -1
+   }
+  },
+  {
+   "name": "BP_StageLoving_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageLoving_V6_SC",
+   "create": false,
+   "prefix": "SLo",
+   "vars": [
+    [
+     "ResFocusSec",
+     "float",
+     "Y-Resultados",
+     false,
+     false
+    ],
+    [
+     "ResFocusTotal",
+     "float",
+     "Y-Resultados",
+     false,
+     false
+    ],
+    [
+     "ResMerged",
+     "int",
+     "Y-Resultados",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "SLoRes",
+     []
+    ]
+   ],
+   "comps": [],
+   "cdo": {
+    "ResFocusSec": -1.0,
+    "ResMerged": -1
+   }
+  },
+  {
+   "name": "BP_StageAttracting_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageAttracting_V6_SC",
+   "create": false,
+   "prefix": "SAt",
+   "vars": [
+    [
+     "ResNotesV",
+     "int",
+     "Y-Resultados",
+     false,
+     true
+    ],
+    [
+     "ResNotesPh",
+     "float",
+     "Y-Resultados",
+     false,
+     true
+    ],
+    [
+     "ResNotesVel",
+     "float",
+     "Y-Resultados",
+     false,
+     true
+    ]
+   ],
+   "funcs": [
+    [
+     "SAtRes",
+     []
+    ]
+   ],
+   "comps": [],
+   "cdo": {}
+  },
+  {
+   "name": "BP_StageSurrounding_V6_SC",
+   "path": "/Game/SoulCharger/ObraV6/Blueprints/BP_StageSurrounding_V6_SC",
+   "create": false,
+   "prefix": "SSu",
+   "vars": [
+    [
+     "ResInk",
+     "float",
+     "Y-Resultados",
+     false,
+     false
+    ],
+    [
+     "ResStrokes",
+     "int",
+     "Y-Resultados",
+     false,
+     false
+    ]
+   ],
+   "funcs": [
+    [
+     "SSuRes",
+     []
+    ]
+   ],
+   "comps": [],
+   "cdo": {
+    "ResInk": -1.0,
+    "ResStrokes": -1
+   }
+  }
+ ]
+}

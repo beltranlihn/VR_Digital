@@ -1,0 +1,6 @@
+(fn V6ResOut ()
+  ;; ShareResOut de la Obra: se van el panel, el laser y el dibujo; el boton elegido se funde (un IsValid por funcion)
+  (CallFunction|V6SketchVanish)
+  (CallFunction|V6ResHide)
+  (CallFunction|V6RigOff)
+  (CallFunction|V6BtnGone))

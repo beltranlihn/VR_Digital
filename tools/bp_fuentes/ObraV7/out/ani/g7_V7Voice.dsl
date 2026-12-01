@@ -1,0 +1,1 @@
+(fn V7Voice () (bind c (Class|BPAlmaSC|GetVOComp (Variables|0-Driver|GetDriver))) (Utilities|IsValid c (:"Is Valid" (CallFunction|V7VoiceOn :C c)) (:"Is Not Valid" (Variables|Z-Estado|SetVozSuena false) (Variables|Z-Estado|SetVoFadeRate 4.0))))

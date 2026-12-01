@@ -1,0 +1,12 @@
+(fn RVBoot ()
+  ;; nace oculto y sin colision (aparece en Show, fase 13); los textos de la demo (TextRender) siempre ocultos
+  (Class|BPCAppearLuzSC|Prepare (Variables|Default|GetAppearLuz))
+  (CallFunction|RVLabelsOff)
+  (Collision|SetActorEnableCollision self false)
+  (Variables|Z-Estado|SetBuilt false)
+  (Variables|Z-Estado|SetHoverId -1)
+  (Utilities|Array|Clear (Variables|Z-Estado|GetLit))
+  (Utilities|Array|Clear (Variables|Z-Estado|GetLitTgt))
+  (for _i (range 4)
+    (Utilities|Array|Add (Variables|Z-Estado|GetLit) 0.0)
+    (Utilities|Array|Add (Variables|Z-Estado|GetLitTgt) 0.0)))

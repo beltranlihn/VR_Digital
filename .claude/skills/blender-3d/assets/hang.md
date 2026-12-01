@@ -30,3 +30,4 @@ Por eso no es madera: lleva el **hormigón de la paleta** (`M_DrawPalette_SC`) y
 
 ## Log
 - **2026-10-28** — v1: forma de la foto en la familia paleta/timbre, densidad bajada a ~36 k tris en total, boca del bolsillo redondeada, pads más al ras. Importado + materiales + BP.
+- **2026-11-23** — Beltrán pide rediseñarlo: "los botones son muy literales"; cada botón como un pedazo de esfera de piel de Alma que reacciona a su nota, y que no parezca una nave espacial. Propuesta en el laboratorio web `web/hang-lab/`: piedra "en capas" tipo canto rodado, con la junta baja en el cuenco, y 9 casquetes en nidos. Falta su veredicto; después, Blender.

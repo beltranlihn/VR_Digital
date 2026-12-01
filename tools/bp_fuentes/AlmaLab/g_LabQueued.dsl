@@ -1,0 +1,1 @@
+(fn LabQueued () (if (== (Variables|Z-Estado|GetTmpK) 1) (CallFunction|GoAppear)) (if (== (Variables|Z-Estado|GetTmpK) 2) (CallFunction|GoDisappear)) (if (== (Variables|Z-Estado|GetTmpK) 3) (CallFunction|GoMove)))

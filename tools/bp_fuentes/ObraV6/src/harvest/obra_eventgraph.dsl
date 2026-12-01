@@ -1,0 +1,2 @@
+(event EventBeginPlay
+  (CallFunction|Begin))

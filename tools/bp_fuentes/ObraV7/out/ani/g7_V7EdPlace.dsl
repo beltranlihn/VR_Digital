@@ -1,0 +1,1 @@
+(fn V7EdPlace () (Utilities|IsValid (Variables|0-Driver|GetDriver) (:"Is Valid" (bind w (Transformation|GetWorldLocation (Class|BPAlmaSC|GetBody (Variables|0-Driver|GetDriver)))) (Transformation|SetWorldLocation (Variables|Default|GetBody) w) (Transformation|SetWorldLocation (Variables|Default|GetMotes) w)) (:"Is Not Valid")))

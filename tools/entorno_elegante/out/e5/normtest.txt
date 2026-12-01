@@ -1,0 +1,6 @@
+control pose A pura (analitica vs malla): p99 6.65 max 13.9
+t    10  promediada p99 10.70 max 20.5 | por pendientes p99 5.81 max 9.9
+t    40  promediada p99 9.56 max 21.8 | por pendientes p99 5.97 max 9.7
+t    75  promediada p99 7.52 max 17.7 | por pendientes p99 5.47 max 10.0
+t   130  promediada p99 7.97 max 25.4 | por pendientes p99 5.42 max 8.4
+t   200  promediada p99 8.99 max 20.8 | por pendientes p99 5.78 max 9.8

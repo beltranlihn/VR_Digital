@@ -1,0 +1,75 @@
+# TK-64c · MEC · Hall4 + Portal3 + base nueva en la galería
+
+> Preparado sin editor. Se aplica en el turno, cuando ART (TK-64a) y QA (TK-64b) terminen.
+
+## Plan
+- **Objetivo:** en `Test_V7Objetos`:
+  - Hall4 en lugar de Hall3;
+  - Portal3 en lugar de Portal2;
+  - la base nueva `SK_Hall4_Base_SC`: aparece, después el bucle de 24 s, después desaparece;
+  - lo viejo se oculta, no se borra;
+  - los objetos se acomodan al usuario nuevo (ojos a 157).
+- **Riesgo:** B (BP nuevo y colocar), más mover instancias colocadas.
+- **BP que se CREA:** `/Game/SoulCharger/ObraV7/Blueprints/BP_GaleriaHall4_SC`. Es nuevo y no un duplicado de `BP_GaleriaHall3_SC`: la base cambia de StaticMesh a SkeletalMesh, y un duplicado arrastra variables y componentes viejos.
+  - **Componentes**, en coordenadas del Hall4:
+    - `Sala`, `Exterior`, `Entrada`, `SueloLuz`, `Haz` (`SM_Hall4_*`);
+    - `Hoja` en (0, 995, 180);
+    - `Base` (`SK_Hall4_Base_SC`) en el origen;
+    - `Portal` (`SK_Portal3_SC`) en (0, −210, 180).
+    - Llevan los materiales que asigne MAT a cada malla (`M_Hall3_SC`, la hoja, el haz y `M_Portal2_SC`, según el pedido).
+  - **Funciones**, con un escritor por estado:
+    - `GalBase`: `A_Hall4_Base_Aparece_SC` → `A_Hall4_Base_Bucle_SC` en loop (`BaseQuieta`, 24 s, una vuelta entera) → `A_Hall4_Base_Desaparece_SC` → pausa. Con `BaseCiclo` en false se queda en el bucle sin corte.
+    - `GalPuerta`: +X 325 cm con smoothstep en 1,9 s, `PuertaCiclo` en false (cerrada).
+    - `GalPortal`: armado 2,2 s → quieto 4 s → desarmado 1,76 s → 1 s. `Brillo` = 0,12 × el avance del cuenco del Portal3.
+    - `GalInit` y `GalTick`.
+  - **Fuente:** `src/mec/tk64_gen.py` → `out/tk64_dsl.json`, generado y con los paréntesis balanceados.
+- **Colocación:** el usuario del Hall4 (0, 539, 0) mira a −Y y tiene que caer en el PlayerStart (0, 0, 2), que mira a +X.
+  - Actor en **(539, 0, 0), yaw 90**, o sea W = (539 − y, x, z).
+  - El portal queda en W(749, 0, 180), la base en W(539, 0, 0) y Alma (cuando entre) en W(539, 0, 180).
+  - Hoy `BP_GaleriaHall3_SC` está en (260, 0, 0) con yaw 90: es la misma traducción con el usuario en 260.
+- **Assets que se MODIFICAN (instancias del nivel):**
+  - `BP_GaleriaHall3_SC_C_0`: `bHidden` true, sin borrar. Su `GalInit` sigue apagando la colisión de los mandos viejos: es el único escritor de eso y no se duplica. Su tick sigue corriendo oculto; si se quiere ahorrar, se apaga después.
+  - `BP_ScanPlatVisor_SC_C_0`: a **(32, 0, 113)**, rotación (0, 90, 18,5). Es la plataforma del LEEME (0, 507, 113) traducida; antes estaba en (40, 0, 80).
+  - **+37 en Z**: los ojos pasan de 120 a 157 y lo de las manos sube lo mismo.
+    - TargetPoints `lab_*`.
+    - `Base0..2` y `BaseLoc0..2` en la instancia de `BP_ObjetosLab_SC`: las poses de flote. Se reescriben y se releen.
+    - `BP_Hang2Galeria_SC_C_0` (30, 70, 65) → (30, 70, 102).
+    - `BP_BellArt_SC`, `BP_BioSensorArt_SC`, `BP_DrawPalette_SC`, `BP_SaveMelodyArt_SC`.
+  - `BP_ScanHUDLab_SC_C_0`: `PoseSim` con Z 120 → 157 (la pose sin pawn; con pawn el HUD va colgado de la cámara como antes).
+- **Lo que se mantiene sin tocar:**
+  - las manos de la Obra (`BP_ManosV7_SC`);
+  - la voz del Hang2 sin tick;
+  - el `EnsureAttach` del HUD (`LabHudPose`/`LabFindCam`);
+  - los 4 mandos viejos ocultos y sin colisión.
+- **Nivel abierto:** `Test_V7Objetos` (regla de Beltrán). `is_dirty` antes de cambiar de nivel y antes de empezar.
+- **Conteo:** 27 → 28 (+ `BP_GaleriaHall4_SC_C_0`).
+- **Duración estimada:** 35 min.
+- **Cómo se verifica:**
+  - en Simulate: el portal se arma desde el centro, la base aparece y queda en el bucle, la puerta queda cerrada;
+  - capturas desde el ojo (0, 0, 157) mirando al portal, comparadas con `Hall4/preview/v_sentado.png`, y desde afuera;
+  - PIE con pawn: manos, `BP_QuestCtrl_SC` ocultos, HUD colgado y lab con grips.
+- **A confirmar en el turno, sin inventar:**
+  - las rutas reales de ART (supuestas `ObraV7/Modelos/Hall4/` y `/Portal3/`);
+  - los nombres de las tomas;
+  - si `M_Portal2_SC` y `M_Hall3_SC` van en las mallas nuevas como override o ya vienen asignados por MAT.
+- **Punto seguro de corte:** BP creado y escrito sin colocar. O colocado, con el Hall3 todavía visible.
+- **Para decidir el director:**
+  - ¿el usuario se sienta igual (ojos a 157 = parado o banco alto)? Si Beltrán prueba sentado como hoy, el +37 en Z sube todo de más. El +37 sale de la tabla de posiciones; la perilla es el valor de Z de cada objeto.
+  - ¿apagar el tick del Hall3 oculto? Hoy corre oculto (Portal2 y la base vieja animándose).
+
+## Decisión de Beltrán (altura): "sentado, pero que la cabeza quede a 1,57"
+- **Cómo fija la Obra la altura sentada** (`BP_VRPawn_SC`, tracker):
+  - `SetTrackingOrigin(Stage)`: el piso del espacio de tracking es el **origen del pawn** (VROrigin), y la cámara queda a la altura real de la cabeza sobre ese piso;
+  - `RecenterSeated`, a los 0,5 s del BeginPlay, recentra la posición y la orientación;
+  - el pawn **se spawnea en el PlayerStart** y no tiene gravedad;
+  - o sea: la altura de la cabeza = la Z del PlayerStart + la altura real de la persona.
+- **Mecanismo elegido:** subir el **PlayerStart** de este nivel 37 cm, de Z 2 a **Z 39**.
+  - Es la perilla del nivel. El pawn compartido de `Core/` no se toca.
+  - Sube junto todo lo que cuelga del pawn: la cámara, las manos, los grips y el HUD pegado a la cámara.
+  - Sentado, con la cabeza real a ~120, la cámara queda a ~157, como en el Hall4.
+- **Coherencia del alcance:** las manos virtuales suben lo mismo que la cabeza (+37), así que lo que va a la altura del Hall4 queda donde el cuerpo sentado lo alcanza.
+  - La plataforma en (32, 0, 113) queda a ~44 cm bajo los ojos, igual que hoy a 80 contra 120.
+  - Por eso se mantiene el +37 en los objetos, la plataforma, el Hang, las exhibiciones y el `PoseSim` del HUD.
+- **Efecto visible:** el piso del Hall queda 37 cm por debajo del piso real. Es como estar sentado en un taburete alto; los pies no se ven, porque no hay cuerpo.
+- **Verificación en PIE:** la Z del actor `BP_VRPawn_SC_C_0` tiene que quedar en 39.
+- **Tick de la galería Hall3 oculta (aprobado):** `BP_GaleriaHall4_SC` lo apaga con la receta de la gotcha 635: prerrequisito en `GalInit` y `SetActorTickEnabled(false)` en cada `GalTick`. Lo apunta la perilla `GaleriaVieja`, que en la instancia vale `BP_GaleriaHall3_SC_C_0`. Su `BeginPlay`, que apaga la colisión de los mandos viejos, corre igual.

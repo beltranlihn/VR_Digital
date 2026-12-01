@@ -1,0 +1,1 @@
+(fn ConstructionScript () (Variables|Z-Estado|SetPalFrom (Variables|1-Paleta|GetPalette)) (Variables|Z-Estado|SetPalTo (Variables|1-Paleta|GetPalette)) (Variables|Z-Estado|SetFadeT 1.0) (CallFunction|BuildVals :A (Variables|Z-Estado|GetPalFrom) :B (Variables|Z-Estado|GetPalTo) :Alpha (Variables|Z-Estado|GetFadeT)) (CallFunction|PushAll))

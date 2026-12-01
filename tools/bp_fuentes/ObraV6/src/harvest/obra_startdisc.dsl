@@ -1,0 +1,16 @@
+(fn StartDisc ()
+  (if (|GetbSimulated)
+    (bind _outactors (Actor|GetAllActorsOfClass "/Game/SoulCharger/Core/Signals/BP_BioHub.BP_BioHub_C"))
+    (for _array_element _outactors
+      (|SetbFakeSignal true _array_element))
+    (Development|PrintString "OBRA: datos biometricos SIMULADOS (BioHub bFakeSignal)" false))
+  (if (>= (Variables|Debug|GetDebugStart) 1)
+    (CallFunction|ObraDbgBoot)
+    (elif (|GetbDisclaimer)
+      (Variables|Interno|SetPhase 16)
+      (Variables|Interno|SetPT 0.0)
+      (bind _returnvalue (Actor|GetActorOfClass "/Game/SoulCharger/Obra/Blueprints/BP_Disclaimer_SC.BP_Disclaimer_SC_C"))
+      (Class|BPDisclaimerSC|DiscShow _returnvalue)
+      (Development|PrintString "OBRA: aviso de prototipo simulado" false)
+      (else
+        (CallFunction|HallStart)))))

@@ -1,0 +1,5 @@
+(fn Hide ()
+  (Class|BPCAppearLuzSC|Vanish (Variables|Default|GetAppearLuz))
+  (Collision|SetActorEnableCollision self false)
+  (Variables|Default|SetShown false)
+  (Development|PrintString "RESULTADOS V6: se va el panel" :bPrintToScreen false))

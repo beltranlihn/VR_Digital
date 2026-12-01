@@ -1,0 +1,16 @@
+;; la tabla Loving_Tut: a [0] V6_31 (VoInstr); a [1] la segunda linea ("If you drift away, just come back"); al terminar
+;; V6_31, V6_32; al terminar V6_32, bInstrReady (el director pasa a StageBegin).
+(fn SLoTut ()
+  (if (and (== (Variables|Z-Estado|GetStep) 0) (>= (Variables|Z-Estado|GetPT) (Utilities|Array|Get(acopy) (Variables|C-Partitura|GetLovingTut) 0)))
+    (Variables|Z-Estado|SetStep 1)
+    (CallFunction|SLoSay :Clip (Variables|A-Autor|GetVoInstr)))
+  (if (and (== (Variables|Z-Estado|GetStep) 1) (and (not (Variables|Z-Estado|GetLine2)) (>= (Variables|Z-Estado|GetPT) (Utilities|Array|Get(acopy) (Variables|C-Partitura|GetLovingTut) 1))))
+    (Variables|Z-Estado|SetLine2 true)
+    (CallFunction|SLoLine2))
+  (if (and (== (Variables|Z-Estado|GetStep) 1) (>= (Variables|Z-Estado|GetT) (Variables|Z-Estado|GetVoEndT)))
+    (Variables|Z-Estado|SetStep 2)
+    (CallFunction|SLoSay :Clip (Variables|A-Autor|GetVo32)))
+  (if (and (== (Variables|Z-Estado|GetStep) 2) (>= (Variables|Z-Estado|GetT) (Variables|Z-Estado|GetVoEndT)))
+    (Variables|Z-Estado|SetStep 3)
+    (Variables|0-Contrato|SetInstrReady true)
+    (Development|PrintString "V6 StageLoving: bInstrReady (termino V6_32)" :bPrintToScreen false)))

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rose Field Lab</title>
+<style>
+  :root { --bg: #111; --panel: #1b1b1b; --ink: #e0e0e0; --ink2: #b8b8b8; --live: #4fc3e8; --warn: #e5b567; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.4 system-ui, sans-serif; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #hud { position: absolute; left: 12px; top: 12px; background: rgba(17,17,17,.82); padding: 10px 12px; border-radius: 6px; min-width: 240px; }
+  #hud b { color: var(--live); font-weight: 600; }
+  #hud label { display: flex; justify-content: space-between; gap: 10px; margin: 4px 0; color: var(--ink2); }
+  #hud input[type=number] { width: 64px; background: #262626; color: var(--ink); border: 1px solid #333; border-radius: 3px; }
+  #hud select { background: #262626; color: var(--ink); border: 1px solid #333; border-radius: 3px; }
+  #stats { white-space: pre; font-family: ui-monospace, Consolas, monospace; font-size: 12px; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div id="stats">starting…</div>
+  <label>View <select id="view"><option value="close">Close-up</option><option value="grow">Growth</option><option value="field">Field</option></select></label>
+  <label>Petals <input id="np" type="number" min="6" max="40" step="1" value="22"></label>
+  <label>Flowers (field) <input id="nf" type="number" min="1" max="64" step="1" value="50"></label>
+  <label>Life (−1 = animate) <input id="g" type="number" min="-1" max="2" step="0.05" value="-1"></label>
+  <label>Abstract 0..1 <input id="abs" type="number" min="0" max="1" step="0.1" value="1"></label>
+  <label>Haze <input id="fog" type="number" min="0" max="0.5" step="0.01" value="0.07"></label>
+</div>
+<script>
+// Rose Field Lab (TK-71b, 2026-11-24): a PARAMETRIC flower - a phyllotactic spiral of curved, cupped petals computed in the
+// vertex shader (no simulation, no textures). life 0..1 = born at 0, petals form and unfold from the centre outwards;
+// life 1..2 = it closes (outer petals first) and goes back to nothing. Shading as in Mind: wrap light without terminator,
+// rim, fake SSS (back light through thin petals + warm glow in the folds), haze by distance into the sky colour.
+// URL: ?view=close|grow|field  &g=<life, fixed>  &np=<petals>  &nf=<flowers>  &fog=  &capture (no HUD)  &seed=
+const Q = new URLSearchParams(location.search);
+const $ = (id) => document.getElementById(id);
+if (Q.has('capture')) $('hud').style.display = 'none';
+for (const k of ['view', 'np', 'nf', 'g', 'fog', 'abs']) if (Q.has(k)) $(k).value = Q.get(k);
+
+const cv = $('c');
+const gl = cv.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true });
+
+const NU = 16, NV = 12;          // petal grid (close LOD): 17 x 13 vertices
+const MAXF = 64;
+
+const VS = `#version 300 es
+precision highp float;
+in vec2 a_uv;            // u 0..1 base->tip, v -1..1 across
+in vec2 a_inst;          // flower index, petal index
+uniform vec4 u_fl[${MAXF}];   // xyz centre (m), R (m)
+uniform vec4 u_fp[${MAXF}];   // rotation, hue 0..1, seed, life 0..2
+uniform vec4 u_ft[${MAXF}];   // tilt x, tilt y (rad)
+uniform mat4 u_vp;
+uniform float u_N, u_time, u_abs;   // u_abs 0 = literal rose .. 1 = abstract rolled cloud
+out vec3 v_wp; out vec3 v_n; out vec4 v_d;
+const float GA = 2.39996323;
+float sat(float x) { return clamp(x, 0.0, 1.0); }
+float ease(float x) { x = sat(x); return x * x * (3.0 - 2.0 * x); }
+vec3 petal(float u, float v, float k, float N, float life, float sd) {
+  float t = k / (N - 1.0);                       // 0 innermost .. 1 outermost
+  float g = sat(life), c = sat(life - 1.0);
+  float st = 0.72;
+  float gp = ease((g - st * t) / (1.0 - st));    // this petal's growth: centre first
+  float cp = ease((c - 0.55 * (1.0 - t)) / 0.45);// closing: outer first
+  float open = gp * (1.0 - cp) * (1.0 + 0.04 * sin(u_time * 0.45 + sd * 7.0 + t * 2.0));
+  float L = mix(0.24, 0.78, t) * (0.12 + 0.88 * gp) * (1.0 - 0.6 * cp);
+  float rb = mix(0.012, 0.22, t * t) * (0.25 + 0.75 * gp) * (1.0 - 0.4 * cp);
+  float a = mix(mix(0.22, 0.85, u_abs), 1.42, pow(t, 1.1)) * open + 0.12 * (1.0 - open);    // angle from vertical at the base
+  L *= mix(1.0, 0.55 + 0.45 * smoothstep(0.0, 0.5, t) + 0.35 * t, u_abs);                  // no rose heart: long low sheets
+  float b = mix(-0.55, 0.75, t) * open - 0.5 * (1.0 - open);              // curl along the petal (+ = rolls outwards)
+  float hw = mix(1.35, 0.95, t) * (0.3 + 0.7 * gp) * mix(1.0, 1.85, u_abs); // half span (rad): abstract = layers that wrap round
+  float sw = u < 0.5 ? mix(0.3, 1.0, sin(3.14159 * u)) : sqrt(max(1.0 - pow(2.0 * u - 1.0, 2.0), 0.0));  // round tip
+  float ab = a + b * u;
+  float bb = abs(b) < 1e-3 ? 1e-3 : b;
+  float r = rb + L * (cos(a) - cos(ab)) / bb;
+  float z = L * (sin(ab) - sin(a)) / bb;
+  float e = pow(abs(v), 3.0) * u * sw;                                    // edges roll back (not at the tip: no corners)
+  r += L * (0.10 + 0.10 * t + 0.14 * u_abs) * e * open;
+  z -= L * 0.05 * e * open;
+  r += L * mix(0.025, 0.07, u_abs) * sin(v * mix(5.0, 2.6, u_abs) + k * 1.7 + sd * 9.0) * u * t;   // soft wave
+  z += L * 0.10 * u_abs * sin(v * 2.2 + k * 0.9 + sd * 5.0) * u;                                  // undulating layers
+  r = max(r, 0.004);
+  float ph = k * mix(GA, 0.55, u_abs) + sd * 6.2832 + v * hw * (0.2 + 0.8 * sw) + u_abs * 1.1 * u * (0.4 + t);   // abstract: one rolling spiral
+  return vec3(r * cos(ph), r * sin(ph), z);
+}
+void main() {
+  int f = int(a_inst.x + 0.5);
+  vec4 F = u_fl[f], P = u_fp[f];
+  float k = a_inst.y;
+  float u = a_uv.x, v = a_uv.y;
+  vec3 p = petal(u, v, k, u_N, P.w, P.z);
+  float uq = clamp(u, 0.01, 0.99);
+  vec3 p0 = petal(uq, v, k, u_N, P.w, P.z);
+  vec3 du = petal(uq + 0.01, v, k, u_N, P.w, P.z) - p0;
+  vec3 dv = petal(uq, clamp(v + 0.02, -1.0, 1.0), k, u_N, P.w, P.z) - petal(uq, clamp(v - 0.02, -1.0, 1.0), k, u_N, P.w, P.z);
+  vec3 n = normalize(cross(du, dv) + vec3(0.0, 0.0, 1e-6));
+  float cr = cos(P.x), sr = sin(P.x);
+  mat2 R = mat2(cr, sr, -sr, cr);
+  p.xy = R * p.xy; n.xy = R * n.xy;
+  float stx = 1.0 + mix(0.45, 0.8, u_abs) * fract(P.z * 13.7);            // each flower a little stretched: swirls, not discs
+  p.x *= stx; n.x /= stx; n = normalize(n);
+  vec4 T = u_ft[f];                                        // tilt (rad) about x and y: flowers piled into mounds
+  float cx = cos(T.x), sx = sin(T.x), cy = cos(T.y), sy = sin(T.y);
+  p = vec3(p.x, cx * p.y - sx * p.z, sx * p.y + cx * p.z); n = vec3(n.x, cx * n.y - sx * n.z, sx * n.y + cx * n.z);
+  p = vec3(cy * p.x + sy * p.z, p.y, -sy * p.x + cy * p.z); n = vec3(cy * n.x + sy * n.z, n.y, -sy * n.x + cy * n.z);
+  float sc = F.w * (1.0 - 0.0 * P.w);
+  vec3 wp = F.xyz + p * sc;
+  v_wp = wp; v_n = n;
+  v_d = vec4(k / (u_N - 1.0), u, v, P.y);
+  gl_Position = u_vp * vec4(wp, 1.0);
+}`;
+
+const COMMON = `
+uniform vec3 u_eye, u_sun;
+uniform float u_fog;
+float sat(float x) { return clamp(x, 0.0, 1.0); }
+vec3 sky(vec3 d) {
+  vec2 h = normalize(d.xy + 1e-6), s2 = normalize(u_sun.xy);
+  float s = sat(dot(h, s2));
+  vec3 hor = mix(vec3(0.93, 0.76, 0.74), vec3(1.0, 0.86, 0.73), s * s);
+  vec3 top = vec3(0.71, 0.63, 0.72);
+  vec3 c = mix(hor, top, smoothstep(0.0, 0.5, d.z));
+  c += vec3(1.0, 0.85, 0.65) * pow(sat(dot(normalize(d), normalize(u_sun))), 24.0) * 0.25;
+  return c;
+}
+vec3 haze(vec3 col, vec3 wp) {
+  vec3 d = wp - u_eye; float dist = length(d);
+  vec3 hd = normalize(vec3(d.xy, 0.0)) + vec3(0.0, 0.0, 0.02);
+  float f = 1.0 - exp(-dist * u_fog);
+  return mix(col, sky(normalize(hd)), f);
+}`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec3 v_wp; in vec3 v_n; in vec4 v_d;
+out vec4 o;
+${COMMON}
+void main() {
+  vec3 n = normalize(v_n);
+  vec3 V = normalize(u_eye - v_wp);
+  if (dot(n, V) < 0.0) n = -n;
+  float t = v_d.x, u = v_d.y, v = v_d.z, hue = v_d.w;
+  vec3 peach = vec3(0.99, 0.69, 0.53), rose = vec3(0.95, 0.63, 0.66), lilac = vec3(0.80, 0.67, 0.80), cream = vec3(1.0, 0.89, 0.78);
+  vec3 base = mix(peach, rose, hue);
+  base = mix(base, vec3(1.0, 0.60, 0.40), 0.35 * (1.0 - t));            // the heart is warmer
+  base = mix(base, lilac, 0.45 * t * (1.0 - smoothstep(0.0, 0.6, u)));   // outer bases fall into lilac
+  base = mix(base, cream, 0.25 * smoothstep(0.6, 1.0, u));              // tips lighter
+  vec3 L = normalize(u_sun);
+  float wrap = dot(n, L) * 0.5 + 0.5;
+  vec3 col = base * (0.40 + 0.72 * wrap);
+  // between the layers: a warm rose shadow (never grey) towards the base of each petal and the heart of the flower
+  float ao = smoothstep(0.0, 0.75, u) * mix(0.75, 1.0, t);
+  col = mix(base * vec3(0.80, 0.52, 0.55), col, 0.35 + 0.65 * ao);
+  float edge = max(abs(v), smoothstep(0.8, 1.0, u));
+  float thin = 0.4 * edge + 0.6 * u;
+  float back = pow(sat(dot(-V, L)), 2.0);
+  col += vec3(1.0, 0.62, 0.38) * (back * (0.12 + 0.55 * thin) * (1.25 - wrap));     // light through the petal
+  col += vec3(1.0, 0.58, 0.34) * 0.22 * (1.0 - u) * (1.0 - 0.6 * t) * wrap;          // glow inside the folds
+  col += cream * pow(edge, 8.0) * (0.18 + 0.35 * back);                               // warm lit edge
+  float rim = pow(1.0 - abs(dot(n, V)), 3.0);
+  col += cream * rim * 0.22;
+  o = vec4(haze(col, v_wp), 1.0);
+}`;
+
+const SVS = `#version 300 es
+in vec2 a_p; out vec2 v_p;
+void main() { v_p = a_p; gl_Position = vec4(a_p, 0.9999, 1.0); }`;
+const SFS = `#version 300 es
+precision highp float;
+in vec2 v_p; out vec4 o;
+uniform mat4 u_ivp;
+${COMMON}
+void main() {
+  vec4 a = u_ivp * vec4(v_p, -1.0, 1.0), b = u_ivp * vec4(v_p, 1.0, 1.0);
+  vec3 d = normalize(b.xyz / b.w - a.xyz / a.w);
+  vec3 c = sky(d);
+  if (d.z < 0.0) {                                    // ground: lilac-peach, fused by the same haze
+    float dist = u_eye.z / -d.z;
+    vec3 gp = u_eye + d * dist;
+    vec3 g = vec3(0.66, 0.46, 0.50);
+    c = haze(g, gp);
+  }
+  o = vec4(c, 1.0);
+}`;
+
+function prog(vs, fs) {
+  const p = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    gl.attachShader(p, sh);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+const PF = prog(VS, FS), PS = prog(SVS, SFS);
+const U = (p, n) => gl.getUniformLocation(p, n);
+
+// petal grid
+const uv = [], idx = [];
+for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) uv.push(i / NU, -1 + 2 * j / NV);
+for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) {
+  const a = j * (NU + 1) + i, b = a + 1, c = a + NU + 1, d = c + 1;
+  idx.push(a, b, d, a, d, c);
+}
+const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+const bu = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bu); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.STATIC_DRAW);
+let loc = gl.getAttribLocation(PF, 'a_uv'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const bi = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bi);
+const instLoc = gl.getAttribLocation(PF, 'a_inst'); gl.enableVertexAttribArray(instLoc); gl.vertexAttribPointer(instLoc, 2, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(instLoc, 1);
+const be = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, be); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+const vaoS = gl.createVertexArray(); gl.bindVertexArray(vaoS);
+const bs = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bs); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+loc = gl.getAttribLocation(PS, 'a_p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+gl.bindVertexArray(null);
+
+// ---- math
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+function persp(fov, asp, n, f) { const t = 1 / Math.tan(fov / 2); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; }
+function lookAt(e, c, up) {
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], nrm = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
+  const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dt = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const z = nrm(sub(e, c)), x = nrm(cr(up, z)), y = cr(z, x);
+  return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dt(x, e), -dt(y, e), -dt(z, e), 1];
+}
+function mul(a, b) { const o = new Array(16).fill(0); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[j * 4 + i] += a[k * 4 + i] * b[j * 4 + k]; return o; }
+function inv(m) {
+  const a = m, o = new Array(16);
+  const b00 = a[0] * a[5] - a[1] * a[4], b01 = a[0] * a[6] - a[2] * a[4], b02 = a[0] * a[7] - a[3] * a[4], b03 = a[1] * a[6] - a[2] * a[5];
+  const b04 = a[1] * a[7] - a[3] * a[5], b05 = a[2] * a[7] - a[3] * a[6], b06 = a[8] * a[13] - a[9] * a[12], b07 = a[8] * a[14] - a[10] * a[12];
+  const b08 = a[8] * a[15] - a[11] * a[12], b09 = a[9] * a[14] - a[10] * a[13], b10 = a[9] * a[15] - a[11] * a[13], b11 = a[10] * a[15] - a[11] * a[14];
+  const d = 1 / (b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06);
+  o[0] = (a[5] * b11 - a[6] * b10 + a[7] * b09) * d; o[1] = (a[2] * b10 - a[1] * b11 - a[3] * b09) * d; o[2] = (a[13] * b05 - a[14] * b04 + a[15] * b03) * d; o[3] = (a[10] * b04 - a[9] * b05 - a[11] * b03) * d;
+  o[4] = (a[6] * b08 - a[4] * b11 - a[7] * b07) * d; o[5] = (a[0] * b11 - a[2] * b08 + a[3] * b07) * d; o[6] = (a[14] * b02 - a[12] * b05 - a[15] * b01) * d; o[7] = (a[8] * b05 - a[10] * b02 + a[11] * b01) * d;
+  o[8] = (a[4] * b10 - a[5] * b08 + a[7] * b06) * d; o[9] = (a[1] * b08 - a[0] * b10 - a[3] * b06) * d; o[10] = (a[12] * b04 - a[13] * b02 + a[15] * b00) * d; o[11] = (a[9] * b02 - a[8] * b04 - a[11] * b00) * d;
+  o[12] = (a[5] * b07 - a[4] * b09 - a[6] * b06) * d; o[13] = (a[0] * b09 - a[1] * b07 + a[2] * b06) * d; o[14] = (a[13] * b01 - a[12] * b03 - a[14] * b00) * d; o[15] = (a[8] * b03 - a[9] * b01 + a[10] * b00) * d;
+  return o;
+}
+
+// ---- scenes
+let flowers = [], cam = null;
+function build() {
+  const view = $('view').value, nf = Math.min(MAXF, +$('nf').value), R = rng(+(Q.get('seed') || 7));
+  flowers = [];
+  if (view !== 'field') flowers.push({ p: [1.35, 0, -0.04], R: 0.85, rot: 0.4, hue: 0.25, seed: 0.37, d: 0, main: true });
+  {
+    const d0 = view === 'field' ? 2.1 : view === 'grow' ? 4.5 : 2.7, nfl = view === 'field' ? nf : Math.min(nf, 40);
+    for (let i = 0; i < nfl; i++) {
+      const d = d0 + Math.pow(R(), 1.35) * 18, ang = (R() - 0.5) * 1.5;
+      const rad = (0.38 + 0.35 * R()) * (1 + d * 0.08);
+      const x = Math.cos(ang) * d, y = Math.sin(ang) * d;
+      const z = rad * (-0.25 + 0.55 * R()) + 0.25 * Math.sin(x * 0.7) * Math.cos(y * 0.9);   // rolling mounds
+      flowers.push({ p: [x, y, z], R: rad, rot: R() * 6.28, hue: R(), seed: R(), d, tilt: [(R() - 0.5) * 0.3, -0.08 - 0.14 * R()] });
+    }
+  }
+  cam = view === 'field' ? { e: [0, 0, 1.55], c: [10, 0, 0.1], fov: 68 }
+    : view === 'grow' ? { e: [-0.1, 0, 1.75], c: [1.35, 0, 0.05], fov: 48 } : { e: [0.05, 0.15, 1.05], c: [1.6, 0, 0.3], fov: 60 };
+}
+for (const id of ['view', 'nf']) $(id).addEventListener('change', build);
+build();
+
+const fl = new Float32Array(MAXF * 4), fp = new Float32Array(MAXF * 4), ft = new Float32Array(MAXF * 4);
+let t0 = performance.now(), last = t0, fpsA = 60;
+function frame(now) {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const time = (now - t0) / 1000, dt = (now - last) / 1000; last = now; fpsA += (1 / Math.max(dt, 1e-3) - fpsA) * 0.05;
+  const N = +$('np').value, gFix = +$('g').value, view = $('view').value;
+  for (let i = 0; i < flowers.length; i++) {
+    const F = flowers[i];
+    let life;
+    if (gFix >= 0) life = (view === 'grow' && !F.main) ? 1 : gFix;
+    else if (view === 'grow') { const c = (time % 18) / 18; life = c < 0.5 ? c / 0.5 : c < 0.62 ? 1 : 1 + (c - 0.62) / 0.33; life = Math.min(life, 2); if (!F.main) life = 1; }
+    else if (view === 'field') { const c = ((time - F.d / 2.2) % 30 + 30) % 30; life = c < 9 ? c / 9 : c < 19 ? 1 : c < 27 ? 1 + (c - 19) / 8 : 2; }
+    else life = 1;
+    fl.set([F.p[0], F.p[1], F.p[2], F.R], i * 4);
+    fp.set([F.rot, F.hue, F.seed, life], i * 4);
+    ft.set([(F.tilt || [0, 0])[0], (F.tilt || [0, 0])[1], 0, 0], i * 4);
+  }
+  const inst = new Float32Array(flowers.length * N * 2);
+  let q = 0; for (let i = 0; i < flowers.length; i++) for (let k = 0; k < N; k++) { inst[q++] = i; inst[q++] = k; }
+  gl.bindBuffer(gl.ARRAY_BUFFER, bi); gl.bufferData(gl.ARRAY_BUFFER, inst, gl.DYNAMIC_DRAW);
+
+  const sun = [0.55, -0.75, 0.16];
+  const P = persp(cam.fov * Math.PI / 180, W / H, 0.05, 400), Vm = lookAt(cam.e, cam.c, [0, 0, 1]), VP = mul(P, Vm);
+  const fog = +$('fog').value;
+  gl.viewport(0, 0, W, H);
+  gl.clearColor(0.9, 0.78, 0.76, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+
+  gl.useProgram(PS); gl.bindVertexArray(vaoS);
+  gl.uniformMatrix4fv(U(PS, 'u_ivp'), false, inv(VP)); gl.uniform3fv(U(PS, 'u_eye'), cam.e); gl.uniform3fv(U(PS, 'u_sun'), sun); gl.uniform1f(U(PS, 'u_fog'), fog);
+  gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true);
+
+  gl.useProgram(PF); gl.bindVertexArray(vao);
+  gl.uniformMatrix4fv(U(PF, 'u_vp'), false, VP); gl.uniform3fv(U(PF, 'u_eye'), cam.e); gl.uniform3fv(U(PF, 'u_sun'), sun);
+  gl.uniform1f(U(PF, 'u_fog'), fog); gl.uniform1f(U(PF, 'u_N'), N); gl.uniform1f(U(PF, 'u_time'), time); gl.uniform1f(U(PF, 'u_abs'), +$('abs').value);
+  gl.uniform4fv(U(PF, 'u_fl'), fl); gl.uniform4fv(U(PF, 'u_fp'), fp); gl.uniform4fv(U(PF, 'u_ft'), ft);
+  gl.drawElementsInstanced(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0, flowers.length * N);
+
+  const vpf = (NU + 1) * (NV + 1) * N;
+  $('stats').innerHTML = `<b>Rose Field Lab</b>  ${fpsA.toFixed(0)} fps\nflower: ${N} petals · ${vpf} verts · ${NU * NV * 2 * N} tris\nflowers: ${flowers.length} · opaque, two-sided`;
+  requestAnimationFrame(frame);
+}
+try { requestAnimationFrame(frame); } catch (e) { document.body.insertAdjacentHTML('beforeend', '<pre style="color:#e5b567;position:absolute;top:120px;left:12px">' + e + '</pre>'); }
+</script>
+</body>
+</html>

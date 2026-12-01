@@ -1,0 +1,6 @@
+(fn LatchTick ()
+  (CallFunction|LatchEnsure)
+  (for _index (range 4)
+    (CallFunction|SlotHand _index))
+  (if (not (|GetbInputReady))
+    (Class|BPSeqRigSC|EnsureInput)))

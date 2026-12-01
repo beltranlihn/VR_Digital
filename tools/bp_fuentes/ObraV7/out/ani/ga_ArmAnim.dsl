@@ -1,0 +1,1 @@
+(fn ArmAnim () (Utilities|IsValid (Variables|Default|GetSK) (:"Is Valid" (Components|Animation|SetAnimation (Variables|Default|GetSK) (select (== (Variables|Default|GetFase) 3) (Variables|Default|GetAnimDesarmar) (Variables|Default|GetAnimArmar))) (Components|Animation|Stop (Variables|Default|GetSK))) (:"Is Not Valid")))

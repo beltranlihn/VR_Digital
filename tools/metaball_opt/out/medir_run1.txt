@@ -1,0 +1,6 @@
+adb: error: cannot stat '/tmp/tmp.aEqW5CHqIO': No such file or directory
+adb: error: cannot stat '/tmp/tmp.aEqW5CHqIO': No such file or directory
+linea de comandos: ../../../VR_Test/VR_Test.uproject -MBPerf
+midiendo 293s ...
+midiendo 293s ...
+11-23 00:23:41.094 D/UE      (28130): [2026.11.22-23.23.41:094][  0]LogBlueprintUserMessages: [BP_MBPerf_SC_C_0] MBPERF config dur=25.0

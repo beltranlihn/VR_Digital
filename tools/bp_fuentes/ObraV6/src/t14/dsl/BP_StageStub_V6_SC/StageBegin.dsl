@@ -1,0 +1,5 @@
+(fn StageBegin ()
+  (Variables|Z-Estado|SetInstrReady true)
+  (Variables|Z-Estado|SetStep 2)
+  (Variables|Z-Estado|SetClock 0.0)
+  (Development|PrintString "V6 STUB: begin" :bPrintToScreen false))

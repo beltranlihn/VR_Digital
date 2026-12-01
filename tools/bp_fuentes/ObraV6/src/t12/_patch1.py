@@ -1,0 +1,42 @@
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+p = 'soul_src.dsl'; s = open(p, encoding='utf-8').read()
+old1 = '''  (for c (Utilities|Array|MakeArray (C Essence) (C Trail))
+    (Niagara|SetNiagaraVariable(Float) c "Push" (G EssPush))
+    (Niagara|SetNiagaraVariable(Float) c "Pull" 0.0)
+    (Niagara|SetNiagaraVariable(Float) c "Radius" (G EssRadius))
+    (Niagara|SetNiagaraVariable(Float) c "Noise" (G EssNoise))
+    (Niagara|SetNiagaraVariable(Float) c "Life" (Math|Float|Max(Float) (G EssLife) 0.2))
+    (Niagara|SetNiagaraVariable(Float) c "Fade" 1.0)
+    (Niagara|SetNiagaraVariable(Float) c "SizeMin" (G EssSize))
+    (Niagara|SetNiagaraVariable(Float) c "SizeMax" (* 2.0 (G EssSize)))
+    (Niagara|SetNiagaraVariable(Float) c "SpawnRate" 0.0))'''
+new1 = '''  @EACH Essence Trail
+  (Niagara|SetNiagaraVariable(Float) $c "Push" (G EssPush))
+  (Niagara|SetNiagaraVariable(Float) $c "Pull" 0.0)
+  (Niagara|SetNiagaraVariable(Float) $c "Radius" (G EssRadius))
+  (Niagara|SetNiagaraVariable(Float) $c "Noise" (G EssNoise))
+  (Niagara|SetNiagaraVariable(Float) $c "Life" (Math|Float|Max(Float) (G EssLife) 0.2))
+  (Niagara|SetNiagaraVariable(Float) $c "Fade" 1.0)
+  (Niagara|SetNiagaraVariable(Float) $c "SizeMin" (G EssSize))
+  (Niagara|SetNiagaraVariable(Float) $c "SizeMax" (* 2.0 (G EssSize)))
+  (Niagara|SetNiagaraVariable(Float) $c "SpawnRate" 0.0)
+  @END'''
+assert old1 in s; s = s.replace(old1, new1)
+old2 = '''      (for c (Utilities|Array|MakeArray (C BodyN) (C BodyH))
+        (Rendering|Material|SetVectorParameterValueonMaterials c "CoreColor" (Math|Conversions|ToVector(LinearColor) (G CoreC)))
+        (Rendering|Material|SetVectorParameterValueonMaterials c "EdgeColor" (Math|Conversions|ToVector(LinearColor) (G EdgeC)))
+        (Rendering|Material|SetVectorParameterValueonMaterials c "GradColorA" (Math|Conversions|ToVector(LinearColor) (G GradA)))
+        (Rendering|Material|SetVectorParameterValueonMaterials c "GradColorB" (Math|Conversions|ToVector(LinearColor) (G GradB))))'''
+new2 = '''      @EACH BodyN BodyH
+      (Rendering|Material|SetVectorParameterValueonMaterials $c "CoreColor" (Math|Conversions|ToVector(LinearColor) (G CoreC)))
+      (Rendering|Material|SetVectorParameterValueonMaterials $c "EdgeColor" (Math|Conversions|ToVector(LinearColor) (G EdgeC)))
+      (Rendering|Material|SetVectorParameterValueonMaterials $c "GradColorA" (Math|Conversions|ToVector(LinearColor) (G GradA)))
+      (Rendering|Material|SetVectorParameterValueonMaterials $c "GradColorB" (Math|Conversions|ToVector(LinearColor) (G GradB)))
+      @END'''
+assert old2 in s; s = s.replace(old2, new2)
+open(p, 'w', encoding='utf-8').write(s)
+p = 'soul_spec.py'; s = open(p, encoding='utf-8').read()
+s = s.replace("('ChargeStep', []),", "('ChargeStep', []), ('BackStep', [('T', F, True), ('T3', F, True), ('T4', F, True), ('T5', F, True), ('T6', F, True), ('Bp', XF, True), ('Hp', XF, True)]),\n         ('FinalStep', [('T', F, True), ('T3', F, True), ('F4', F, True), ('F5', F, True), ('F6', F, True), ('F7', F, True), ('Bp', XF, True)]),")
+open(p, 'w', encoding='utf-8').write(s)
+print('ok')

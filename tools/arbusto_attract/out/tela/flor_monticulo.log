@@ -1,0 +1,19 @@
+PARAMS {'seed': 11, 'n': 9, 'NR': 16, 'NT': 56, 'r_core': 0.1, 'r_out': 0.3, 'cap0': 55.0, 'cap1': 85.0, 'grow': 2.0, 'frames': 140, 'grow_frames': 105, 'quality': 10, 'bend': 360.0, 'tension': 30.0, 'mass': 0.15, 'self_dist': 0.006, 'coll_q': 3, 'pin_rho': 0.25, 'air': 1.0, 'single': 0, 'wexp': 2.5, 'layers': 4, 'lay_gap': 0.005, 'elong': 0.3, 'flat': 0.55, 'zmin': -0.15}
+frame 10 170.2 s
+frame 20 363.7 s
+frame 30 576.9 s
+frame 40 837.7 s
+frame 50 1076.0 s
+frame 60 1323.5 s
+frame 70 1595.5 s
+frame 80 1892.2 s
+frame 90 2190.5 s
+frame 100 2519.7 s
+frame 110 2844.3 s
+frame 120 3094.4 s
+frame 130 3316.6 s
+frame 140 3486.8 s
+DONE out/tela/flor_monticulo.npz 32256 verts 3489.7 s
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

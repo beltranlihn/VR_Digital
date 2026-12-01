@@ -1,0 +1,1 @@
+(fn ArmTick (Dt) (CallFunction|ArmPuente) (CallFunction|ArmDemo :Dt Dt) (if (and (!= (Variables|Default|GetFase) 0) (not (Variables|Default|GetPrep))) (Variables|Default|SetU (Math|Float|Min(Float) (+ (Variables|Default|GetU) Dt) 1000.0))) (CallFunction|ArmFin) (CallFunction|ArmApply) (Variables|Default|SetPrep false))

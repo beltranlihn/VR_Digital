@@ -1,0 +1,17 @@
+fase              pas    n  App med  App p95    GPU%    FPS FPSmin GPU nivel/MHz
+malla               1   19     6.25     6.75    0.52   72.3     69 [(2, 456), (2, 545), (3, 456), (3, 545), (4, 456)]
+malla               2   19     6.51     7.15    0.53   72.5     72 [(2, 456), (2, 545)]
+raymarch            1   19     9.33     9.73    0.75   72.6     72 [(2, 456)]
+raymarch            2   19     9.09     9.69    0.74   72.5     72 [(2, 456)]
+ninguno             1   19     2.24     2.44    0.23   72.6     72 [(2, 456)]
+ninguno             2   19     2.18     2.25    0.23   72.5     72 [(2, 456)]
+malla_exhalar       1   19     6.20     6.55    0.52   72.4     72 [(2, 456)]
+malla_exhalar       2   19     6.42     6.77    0.53   72.6     72 [(2, 456)]
+raymarch_exhalar    1   19     9.98    10.24    0.79   72.6     72 [(3, 492), (4, 492), (4, 545)]
+raymarch_exhalar    2   19     9.72    10.58    0.77   72.5     72 [(2, 456), (2, 545), (3, 456), (3, 545), (4, 456), (4, 545)]
+
+base (ninguno) por pasada: ['2.24', '2.18']  -> resolucion del instrumento ~ 0.06 ms
+costo malla             = 4.01, 4.33 ms (por pasada, mediana de App menos ninguno)
+costo raymarch          = 7.09, 6.91 ms (por pasada, mediana de App menos ninguno)
+costo malla_exhalar     = 3.96, 4.24 ms (por pasada, mediana de App menos ninguno)
+costo raymarch_exhalar  = 7.74, 7.54 ms (por pasada, mediana de App menos ninguno)

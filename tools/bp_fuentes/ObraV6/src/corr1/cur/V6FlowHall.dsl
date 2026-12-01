@@ -1,0 +1,10 @@
+(fn V6FlowHall ()
+  (CallFunction|V6IntroTitle)
+  (Utilities|IsValid (Variables|Z-Estado|GetHall)
+    (:"Is Valid"
+      (if (and (|GetbHudBorn (Variables|Z-Estado|GetHall)) (not (|GetbHudDone)))
+        (|SetbHudDone true)
+        (CallFunction|V6HudBirth))
+      (|SetbRight (|GetbRightHanded (Variables|Z-Estado|GetHall)))
+      (Variables|Z-Estado|SetChosen (Class|BPHallDirectorSC|GetChosenSoul (Variables|Z-Estado|GetHall)))
+      (|SetbDone (and (|GetbFA) (|GetbHallDone (Variables|Z-Estado|GetHall)))))))

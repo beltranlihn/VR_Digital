@@ -1,0 +1,414 @@
+{
+ "t_hand": {
+  "grupo": "title",
+  "texto": "CHOOSE YOUR HAND",
+  "px": 104,
+  "cm": 6.0,
+  "plano_alto_cm": 8.7,
+  "plano_ancho_cm": 65.22,
+  "px_rect": [
+   0,
+   0,
+   1132,
+   151
+  ]
+ },
+ "t_soul": {
+  "grupo": "title",
+  "texto": "CHOOSE YOUR SOUL",
+  "px": 104,
+  "cm": 6.0,
+  "plano_alto_cm": 8.7,
+  "plano_ancho_cm": 63.15,
+  "px_rect": [
+   0,
+   159,
+   1096,
+   151
+  ]
+ },
+ "t_surrounding": {
+  "grupo": "title",
+  "texto": "SURROUNDING",
+  "px": 104,
+  "cm": 6.0,
+  "plano_alto_cm": 8.7,
+  "plano_ancho_cm": 46.44,
+  "px_rect": [
+   1140,
+   0,
+   806,
+   151
+  ]
+ },
+ "t_recognizing": {
+  "grupo": "title",
+  "texto": "RECOGNIZING",
+  "px": 104,
+  "cm": 6.0,
+  "plano_alto_cm": 8.7,
+  "plano_ancho_cm": 44.25,
+  "px_rect": [
+   1104,
+   159,
+   768,
+   151
+  ]
+ },
+ "t_attracting": {
+  "grupo": "title",
+  "texto": "ATTRACTING",
+  "px": 104,
+  "cm": 6.0,
+  "plano_alto_cm": 8.7,
+  "plano_ancho_cm": 39.99,
+  "px_rect": [
+   0,
+   318,
+   694,
+   151
+  ]
+ },
+ "t_entering": {
+  "grupo": "title",
+  "texto": "ENTERING",
+  "px": 104,
+  "cm": 6.0,
+  "plano_alto_cm": 8.7,
+  "plano_ancho_cm": 32.5,
+  "px_rect": [
+   702,
+   318,
+   564,
+   151
+  ]
+ },
+ "t_loving": {
+  "grupo": "title",
+  "texto": "LOVING",
+  "px": 104,
+  "cm": 6.0,
+  "plano_alto_cm": 8.7,
+  "plano_ancho_cm": 25.35,
+  "px_rect": [
+   1274,
+   318,
+   440,
+   151
+  ]
+ },
+ "f_headset": {
+  "grupo": "final",
+  "texto": "You can take off your headset now.",
+  "px": 88,
+  "cm": 4.4,
+  "plano_alto_cm": 6.38,
+  "plano_ancho_cm": 71.03,
+  "px_rect": [
+   0,
+   477,
+   1425,
+   128
+  ]
+ },
+ "e_trigger": {
+  "grupo": "label",
+  "texto": "Pull the trigger",
+  "px": 88,
+  "cm": 4.0,
+  "plano_alto_cm": 5.8,
+  "plano_ancho_cm": 28.55,
+  "px_rect": [
+   0,
+   613,
+   630,
+   128
+  ]
+ },
+ "e_brush": {
+  "grupo": "label",
+  "texto": "Brush",
+  "px": 88,
+  "cm": 4.0,
+  "plano_alto_cm": 5.8,
+  "plano_ancho_cm": 12.1,
+  "px_rect": [
+   1722,
+   318,
+   267,
+   128
+  ]
+ },
+ "e_color": {
+  "grupo": "label",
+  "texto": "Color",
+  "px": 88,
+  "cm": 4.0,
+  "plano_alto_cm": 5.8,
+  "plano_ancho_cm": 11.96,
+  "px_rect": [
+   1433,
+   477,
+   264,
+   128
+  ]
+ },
+ "e_undo": {
+  "grupo": "label",
+  "texto": "Undo",
+  "px": 88,
+  "cm": 4.0,
+  "plano_alto_cm": 5.8,
+  "plano_ancho_cm": 11.92,
+  "px_rect": [
+   1705,
+   477,
+   263,
+   128
+  ]
+ },
+ "e_redo": {
+  "grupo": "label",
+  "texto": "Redo",
+  "px": 88,
+  "cm": 4.0,
+  "plano_alto_cm": 5.8,
+  "plano_ancho_cm": 11.55,
+  "px_rect": [
+   638,
+   613,
+   255,
+   128
+  ]
+ },
+ "e_point": {
+  "grupo": "label",
+  "texto": "Point",
+  "px": 88,
+  "cm": 4.0,
+  "plano_alto_cm": 5.8,
+  "plano_ancho_cm": 11.33,
+  "px_rect": [
+   901,
+   613,
+   250,
+   128
+  ]
+ },
+ "e_size": {
+  "grupo": "label",
+  "texto": "Size",
+  "px": 88,
+  "cm": 4.0,
+  "plano_alto_cm": 5.8,
+  "plano_ancho_cm": 9.24,
+  "px_rect": [
+   1159,
+   613,
+   204,
+   128
+  ]
+ },
+ "l_hand": {
+  "grupo": "line",
+  "texto": "Touch the light with the hand you want to use",
+  "px": 76,
+  "cm": 4.4,
+  "plano_alto_cm": 6.38,
+  "plano_ancho_cm": 92.45,
+  "px_rect": [
+   0,
+   749,
+   1594,
+   110
+  ]
+ },
+ "l_strike": {
+  "grupo": "line",
+  "texto": "Strike a note with the tip of your controller",
+  "px": 76,
+  "cm": 4.4,
+  "plano_alto_cm": 6.38,
+  "plano_ancho_cm": 85.55,
+  "px_rect": [
+   0,
+   867,
+   1475,
+   110
+  ]
+ },
+ "l_breathe": {
+  "grupo": "line",
+  "texto": "Breathe slowly. The circle follows you",
+  "px": 76,
+  "cm": 4.4,
+  "plano_alto_cm": 6.38,
+  "plano_ancho_cm": 75.81,
+  "px_rect": [
+   0,
+   985,
+   1307,
+   110
+  ]
+ },
+ "l_palette": {
+  "grupo": "line",
+  "texto": "This is your palette and your brush",
+  "px": 76,
+  "cm": 4.4,
+  "plano_alto_cm": 6.38,
+  "plano_ancho_cm": 70.12,
+  "px_rect": [
+   0,
+   1103,
+   1209,
+   110
+  ]
+ },
+ "l_soul": {
+  "grupo": "line",
+  "texto": "Point at a soul and pull the trigger",
+  "px": 76,
+  "cm": 4.4,
+  "plano_alto_cm": 6.38,
+  "plano_ancho_cm": 69.37,
+  "px_rect": [
+   0,
+   1221,
+   1196,
+   110
+  ]
+ },
+ "l_drift": {
+  "grupo": "line",
+  "texto": "If you drift away, just come back",
+  "px": 76,
+  "cm": 4.4,
+  "plano_alto_cm": 6.38,
+  "plano_ancho_cm": 65.77,
+  "px_rect": [
+   0,
+   1339,
+   1134,
+   110
+  ]
+ },
+ "l_look": {
+  "grupo": "line",
+  "texto": "Look at the light and stay with it",
+  "px": 76,
+  "cm": 4.4,
+  "plano_alto_cm": 6.38,
+  "plano_ancho_cm": 65.25,
+  "px_rect": [
+   0,
+   1457,
+   1125,
+   110
+  ]
+ },
+ "l_heart": {
+  "grupo": "line",
+  "texto": "Place your sensor on your heart",
+  "px": 76,
+  "cm": 4.4,
+  "plano_alto_cm": 6.38,
+  "plano_ancho_cm": 64.32,
+  "px_rect": [
+   0,
+   1575,
+   1109,
+   110
+  ]
+ },
+ "l_belly": {
+  "grupo": "line",
+  "texto": "Rest your sensor on your belly",
+  "px": 76,
+  "cm": 4.4,
+  "plano_alto_cm": 6.38,
+  "plano_ancho_cm": 61.54,
+  "px_rect": [
+   0,
+   1693,
+   1061,
+   110
+  ]
+ },
+ "l_choose": {
+  "grupo": "line",
+  "texto": "Touch the palette to choose",
+  "px": 76,
+  "cm": 4.4,
+  "plano_alto_cm": 6.38,
+  "plano_ancho_cm": 58.06,
+  "px_rect": [
+   0,
+   1811,
+   1001,
+   110
+  ]
+ },
+ "l_draw": {
+  "grupo": "line",
+  "texto": "Hold the trigger and draw",
+  "px": 76,
+  "cm": 4.4,
+  "plano_alto_cm": 6.38,
+  "plano_ancho_cm": 53.59,
+  "px_rect": [
+   1117,
+   1575,
+   924,
+   110
+  ]
+ },
+ "h_bell": {
+  "grupo": "hint",
+  "texto": "Touch the bell and hold",
+  "px": 76,
+  "cm": 3.6,
+  "plano_alto_cm": 5.22,
+  "plano_ancho_cm": 40.48,
+  "px_rect": [
+   1142,
+   1339,
+   853,
+   110
+  ]
+ },
+ "h_closer": {
+  "grupo": "hint",
+  "texto": "Point to look closer",
+  "px": 76,
+  "cm": 3.6,
+  "plano_alto_cm": 5.22,
+  "plano_ancho_cm": 33.17,
+  "px_rect": [
+   1315,
+   985,
+   699,
+   110
+  ]
+ },
+ "dot": {
+  "grupo": "util",
+  "texto": "(circulo)",
+  "px_rect": [
+   1371,
+   613,
+   128,
+   128
+  ]
+ },
+ "white": {
+  "grupo": "util",
+  "texto": "(bloque)",
+  "px_rect": [
+   1531,
+   629,
+   32,
+   32
+  ]
+ }
+}

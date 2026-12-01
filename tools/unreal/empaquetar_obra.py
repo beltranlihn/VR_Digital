@@ -2,6 +2,10 @@
 
   python tools/unreal/empaquetar_obra.py                 # paquete com.almadigital.soulcharger  "Soul Charger"
   python tools/unreal/empaquetar_obra.py --variante v2   # paquete com.almadigital.soulchargerv2 "Soul Charger V2" (convive con el otro)
+  python tools/unreal/empaquetar_obra.py --variante almalab # paquete com.almadigital.almalab "Alma Lab" (solo Test_AlmaLab)
+  python tools/unreal/empaquetar_obra.py --variante entornolomas # paquete com.almadigital.entornolomas "Entorno Lomas" (solo Test_EntornoLomas)
+  python tools/unreal/empaquetar_obra.py --variante metaballmesh # paquete com.almadigital.metaballmesh "Metaball Mesh" (solo Test_MetaballMesh)
+  python tools/unreal/empaquetar_obra.py --variante entornoelegante # paquete com.almadigital.entornoelegante "Entorno Elegante" (solo Test_EntornoElegante)
   python tools/unreal/empaquetar_obra.py --variante demo # paquete com.almadigital.soulchargerdemo "Soul Charger Demo" (app aparte: menu + Breath + Draw)
   python tools/unreal/empaquetar_obra.py --variante demo --en-seco   # muestra variante, mapas, comando UAT y cambios al ini; no escribe ni cocina
   python tools/unreal/empaquetar_obra.py --variante demo --nombre Demo_BDW   # la demo con otro nombre en el visor y en la copia
@@ -56,7 +60,60 @@ VARIANTES = {"obra": dict(pkg="com.almadigital.soulcharger", nombre="Soul Charge
              # Quest como la Obra (el de PICO lo apaga y el Quest la abre como ventana 2D: cuadrado negro con audio) y con el hilo RHI.
              "innercanvasquest": dict(pkg="com.almadigital.innercanvasquest", nombre="Inner Canvas", carpeta="Android_InnerCanvasQuest",
                                       maps=["/Game/InnerCanvas/Maps/L_InnerCanvas"], mapa_inicio="/Game/InnerCanvas/Maps/L_InnerCanvas.L_InnerCanvas",
-                                      quest=True, copia=os.path.join("Recursos", "Inner Canvas", "APK Quest"))}
+                                      quest=True, copia=os.path.join("Recursos", "Inner Canvas", "APK Quest")),
+             # 2026-11-17: prueba de Attracting (Contraluz V4 sobre el valle de Breath) sola en el Quest, app aparte para medir el frame rate en el visor
+             "testattracting": dict(pkg="com.almadigital.testattracting", nombre="Test Attracting", carpeta="Android_TestAttracting",
+                                    maps=["/Game/SoulCharger/Mechanics/Harp/Maps/Test_Attract_ContraluzV4", "/Game/SoulCharger/Mechanics/Harp/Maps/Test_Attract_ContraluzV4x", "/Game/SoulCharger/Mechanics/Harp/Maps/Test_Attract_ContraluzV4d", "/Game/SoulCharger/Mechanics/Breath/Maps/Test_Breath"],
+                                    mapa_inicio="/Game/SoulCharger/Mechanics/Harp/Maps/Test_Attract_ContraluzV4.Test_Attract_ContraluzV4",
+                                    quest=True, copia=os.path.join("Recursos", "Soul Charger - Escritorio 2026-10", "APK"))}
+
+# 2026-11-21: Soul Charger V6 (docs/obra-v6/PLAN-DESARROLLO-V6.md §1.8), app aparte: el persistente + sus 6 celdas.
+# Camino de las variantes de Quest (quest=True: empaquetado de Meta Quest e hilo RHI), sin los cambios de PICO.
+V6 = "/Game/SoulCharger/ObraV6/"
+VARIANTES["v6"] = dict(pkg="com.almadigital.soulchargerv6", nombre="Soul Charger V6", carpeta="Android_ObraV6",
+                       maps=[V6 + "L_SoulCharger_V6", V6 + "Maps/V6_Hall", V6 + "Maps/V6_Entering", V6 + "Maps/V6_Recognizing",
+                             V6 + "Maps/V6_Loving", V6 + "Maps/V6_Attracting", V6 + "Maps/V6_Surrounding"],
+                       mapa_inicio=V6 + "L_SoulCharger_V6.L_SoulCharger_V6", quest=True)
+
+# 2026-11-23: Soul Charger V7 (docs/obra-v7/PLAN-V7.md §6), app aparte calcada de v6: el persistente + sus 6 celdas (clon de la Obra).
+# quest=True: empaquetado de Meta Quest e hilo RHI. Solo se cocina con la orden del director (duda D9); antes, siempre --en-seco.
+V7 = "/Game/SoulCharger/ObraV7/"
+VARIANTES["v7"] = dict(pkg="com.almadigital.soulchargerv7", nombre="Soul Charger V7", carpeta="Android_ObraV7",
+                       maps=[V7 + "L_SoulCharger_V7", V7 + "Maps/V7_Hall", V7 + "Maps/V7_Entering", V7 + "Maps/V7_Recognizing",
+                             V7 + "Maps/V7_Loving", V7 + "Maps/V7_Attracting", V7 + "Maps/V7_Surrounding"],
+                       mapa_inicio=V7 + "L_SoulCharger_V7.L_SoulCharger_V7", quest=True)
+
+# 2026-11-21: Alma Lab (docs/alma-lab/PASO-A-UNREAL.md), app aparte para ver en el visor la Alma del laboratorio web (propuesta
+# A · Membrane, preset de Beltran): solo Test_AlmaLab. Mismo camino que v6 (quest=True: empaquetado de Meta Quest e hilo RHI).
+VARIANTES["almalab"] = dict(pkg="com.almadigital.almalab", nombre="Alma Lab", carpeta="Android_AlmaLab",
+                            maps=["/Game/SoulCharger/AlmaLab/Maps/Test_AlmaLab"],
+                            mapa_inicio="/Game/SoulCharger/AlmaLab/Maps/Test_AlmaLab.Test_AlmaLab", quest=True)
+
+# 2026-11-21: Entorno Lomas (docs/entorno-lomas/PLAN-ENTORNO-LOMAS.md 4.7), prueba de entorno (lomas tipo SixNFive) para medir en el
+# visor: solo Test_EntornoLomas. Igual que almalab (quest=True). App aparte: no pisa ninguna instalada.
+VARIANTES["entornolomas"] = dict(pkg="com.almadigital.entornolomas", nombre="Entorno Lomas", carpeta="Android_EntornoLomas",
+                                 maps=["/Game/SoulCharger/EntornoLomas/Maps/Test_EntornoLomas"],
+                                 mapa_inicio="/Game/SoulCharger/EntornoLomas/Maps/Test_EntornoLomas.Test_EntornoLomas", quest=True)
+
+# 2026-11-23: Metaball Mesh (docs/metaball-optimizado/ANALISIS.md), app aparte para medir en el visor la malla deformada contra el
+# raymarch de Breath (A/B con -MBPerf en UECommandLine.txt): solo Test_MetaballMesh. Igual que almalab (quest=True).
+VARIANTES["metaballmesh"] = dict(pkg="com.almadigital.metaballmesh", nombre="Metaball Mesh", carpeta="Android_MetaballMesh",
+                                 maps=["/Game/SoulCharger/MetaballMesh/Maps/Test_MetaballMesh"],
+                                 mapa_inicio="/Game/SoulCharger/MetaballMesh/Maps/Test_MetaballMesh.Test_MetaballMesh", quest=True)
+
+# 2026-11-23: Entorno Elegante (docs/entorno-breath-elegante) con el metaball de malla optimizado, app aparte para verlo y medirlo
+# en el visor (-MBPerf en UECommandLine.txt: fases por capa con BP_EntPerf_SC): solo Test_EntornoElegante. Igual que almalab.
+VARIANTES["entornoelegante"] = dict(pkg="com.almadigital.entornoelegante", nombre="Entorno Elegante", carpeta="Android_EntornoElegante",
+                                    maps=["/Game/SoulCharger/EntornoElegante/Maps/Test_EntornoElegante"],
+                                    mapa_inicio="/Game/SoulCharger/EntornoElegante/Maps/Test_EntornoElegante.Test_EntornoElegante", quest=True)
+
+# 2026-11-24 (orden de Beltran): dos apps de prueba V7, cada una con un solo nivel. Igual que almalab (quest=True).
+#   v7galeria: la galeria de objetos nuevos dentro del Hall3 (Test_V7Objetos).
+#   v7mind:    el entorno MindClaro + la ameba (Test_V7Mind).
+VARIANTES["v7galeria"] = dict(pkg="com.almadigital.v7galeria", nombre="V7 Galeria", carpeta="Android_V7Galeria",
+                              maps=[V7 + "Maps/Test_V7Objetos"], mapa_inicio=V7 + "Maps/Test_V7Objetos.Test_V7Objetos", quest=True)
+VARIANTES["v7mind"] = dict(pkg="com.almadigital.v7mind", nombre="V7 Mind", carpeta="Android_V7Mind",
+                           maps=[V7 + "Maps/Test_V7Mind"], mapa_inicio=V7 + "Maps/Test_V7Mind.Test_V7Mind", quest=True)
 
 PICO_SEC = "[/Script/PICOOpenXRRuntimeSettings.PICOOpenXRRuntimeSettings]"
 

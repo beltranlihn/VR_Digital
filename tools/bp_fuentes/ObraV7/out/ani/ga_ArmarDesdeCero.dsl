@@ -1,0 +1,1 @@
+(fn ArmarDesdeCero () (Variables|Default|SetFase 0) (Variables|Default|SetU 0.0) (Variables|Default|SetArmado false) (CallFunction|Armar) (CallFunction|ArmApply))

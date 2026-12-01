@@ -1,0 +1,6 @@
+malla: anillos 169 sectores 640 vertices 108161  (0.1 s)
+  Sun 11.3 s
+  Occ 22.2 s
+  Tuck 24.9 s
+horneados listos (24.9 s)
+guardado out/eleg_E_640.npz

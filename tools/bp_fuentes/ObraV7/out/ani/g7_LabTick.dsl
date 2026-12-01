@@ -1,0 +1,1 @@
+(fn LabTick (Dt) (CallFunction|V7Follow) (CallFunction|LabAudio :Dt Dt) (CallFunction|V7Anim) (CallFunction|LabMotion :Dt Dt) (CallFunction|LabPlace) (CallFunction|LabPushStatic) (CallFunction|LabRipples :Dt Dt) (CallFunction|LabRipA))

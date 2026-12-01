@@ -1,0 +1,5 @@
+(fn HarpTick (DT)
+  (CallFunction|FindHands)
+  (CallFunction|DecayStrings DT)
+  (CallFunction|TickR DT)
+  (CallFunction|TickL DT))

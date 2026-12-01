@@ -1,0 +1,6 @@
+(fn SparkTone (C I Right)
+  (bind _returnvalue (CallFunction|NoteColor I))
+  (bind _returnvalue_1 (CallFunction|NoteVibHz I))
+  (Rendering|Material|SetVectorParameterValueOnMaterials C "Color" (Math|Conversions|ToVector(LinearColor) (Math|Color|Lerp(LinearColor) (select Right (Variables|2-Luz|GetRightColor) (Variables|2-Luz|GetLeftColor)) _returnvalue (Variables|2-Luz|GetNoteColorMix))))
+  (Rendering|Material|SetScalarParameterValueOnMaterials C "VibHz" _returnvalue_1)
+  (Rendering|Material|SetScalarParameterValueOnMaterials C "VibAmp" (Variables|2-Luz|GetSparkVibAmp)))

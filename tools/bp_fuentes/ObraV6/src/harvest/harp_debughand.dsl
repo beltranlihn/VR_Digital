@@ -1,0 +1,6 @@
+(fn DebugHand (DT)
+  (bind _returnvalue (Utilities|Time|GetGameTimeInSeconds))
+  (if (and (== (Variables|0-Arpa|GetInstrumentType) 1) (> (Utilities|Array|Length (Variables|Z-Estado|GetPadC)) 0))
+    (Class|BPFluidMediumSC|HandStep (Math|Vector|vector+vector (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPadC) (- (Math|Float|Floor (/ _returnvalue 0.9)) (* (Utilities|Array|Length (Variables|Z-Estado|GetPadC)) (/ (Math|Float|Floor (/ _returnvalue 0.9)) (Utilities|Array|Length (Variables|Z-Estado|GetPadC)))))) (Math|Vector|vector*vector (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetPadN) (- (Math|Float|Floor (/ _returnvalue 0.9)) (* (Utilities|Array|Length (Variables|Z-Estado|GetPadC)) (/ (Math|Float|Floor (/ _returnvalue 0.9)) (Utilities|Array|Length (Variables|Z-Estado|GetPadC)))))) (Math|Vector|vector+vector (Variables|4-Hang|GetPadTopH) (* 3.0 (Math|Trig|Cos(Radians) (* (- (/ _returnvalue 0.9) (Math|Conversions|ToFloat(Integer) (Math|Float|Floor (/ _returnvalue 0.9)))) 6.2831853)))))) true DT)
+    (else
+      (Class|BPFluidMediumSC|HandStep (Math|Vector|MakeVector 0.0 (* (Math|Trig|Sin(Radians) (* _returnvalue 1.3)) (+ (* (* (Math|Conversions|ToFloat(Integer) (- (Variables|0-Arpa|GetNumStrings) 1)) 0.5) (Variables|0-Arpa|GetSpacing)) 4.0)) (* (Variables|0-Arpa|GetStringLen) 0.4)) true DT))))

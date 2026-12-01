@@ -1,0 +1,7 @@
+(fn Armar ()
+  (Rendering|SetActorHiddenInGame :bNewHidden false)
+  (Class|BPCArmadoV7SC|SetDuraciones :self (Variables|Default|GetArmado) :DurA (Class|BPPartituraV7SC|GetArmadoDur (Variables|Portal|GetPartituraV7)) :DurD (Class|BPPartituraV7SC|GetDesarmadoDur (Variables|Portal|GetPartituraV7)))
+  (Class|BPCArmadoV7SC|Armar :self (Variables|Default|GetArmado))
+  (Variables|Portal|SetArmado true)
+  (Audio|PlaySoundAtLocation :Sound "/SC_Base/Audio/VR_shep_scale_up_01.VR_shep_scale_up_01" :Location (Transformation|GetActorLocation))
+  (Development|PrintString "PORTAL V7: armado (P1)" :bPrintToScreen false))
