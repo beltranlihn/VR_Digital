@@ -19,3 +19,5 @@ nearly lost approved work.
 **How to apply:** before creating `web/<name>/`, run `ls web/` and choose a name that does not exist (e.g. `hang-visual`,
 not `hang-lab`). Never use Write on a path in `web/` without first confirming that it does not exist or that I created it
 in this session. Related: [[hang-lab-botones-alma]].
+
+**Update 2026-12-01:** since commit `a91bb30` the labs in `web/` ARE in git. A mistaken overwrite can be undone with `git checkout -- <file>` as long as it was committed. The rule of looking before writing (`ls web/`, a new name) still applies.
