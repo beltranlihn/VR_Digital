@@ -1,0 +1,20 @@
+---
+name: maqueta-guion-2026-08-19
+description: Estado al 2026-08-19 — la maqueta de la obra de principio a fin (BP_Director_Story + 33 VO) corrió entera en PIE por log y el APK Development se empaquetó; qué falta (visor) y la receta UAT que anda
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: 030482c3-f2f0-4ae0-b548-f1424a5a9740
+  modified: 2026-08-19T16:03:40.265Z
+---
+
+**2026-08-19:** Beltrán pidió "armar el puzzle" de la obra con los 33 VO de Alma (numerados 1-33, **el 6 no existe**). Quedó construido y **verificado en PIE por log, de punta a punta, en modo `bAutoTest`** (sin manos): `BP_Director_Story` (Core/Flow) secuencia Hall → 5 salas → final con `WaitFor`; los VO viven en `BP_Alma_SC.VOClips[i]` con **índice = número de Beltrán** (0 y 6 vacíos). Piezas nuevas: `BP_Sensor_Soul` (esfera 10 cm, se toma con la mano, gemela en la otra, un solo actor). Todo canónico en el repo: `blueprints/BP_Director_Story.md` (tabla paso a paso), `BP_Sensor_Soul.md`, `_INDEX.md`, gotchas §174-180.
+
+**APK Development empaquetado OK** (`VR_Test/Saved/Packaged/Android_Development/`, cook 934 paquetes, 0 errores) con la receta UAT anotada en `docs/WORKFLOW-EQUIPO.md` (claves: `-unrealexe=UnrealEditor-Cmd.exe -skipbuildeditor` porque el proyecto no tiene código; regla `GameFeatureData` en `DefaultGame.ini` porque GameFeatures está ON por el toolset del MCP; `-AdditionalCookerOptions="-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocolEngine.ModelContextProtocolSettings]:bAutoStartServer=False"` para que el cook no pelee por el puerto 8000 con el editor). `GameDefaultMap`/`EditorStartupMap` pasaron a `MapsV2/L_SoulCharger`.
+
+**Why:** es el hito que permite probar la experiencia entera en el visor; sin esta nota la próxima sesión rehace el secuenciador o vuelve a tropezar con el cook.
+**2026-08-20 (mañana):** Beltrán corrió la obra entera en editor: *"funciona perfecto de principio a fin"*. Se agregaron: `VODelayIn`/`VODelayOut` en Alma (aire antes/después de cada VO, instancia en 1/1; el evento dura `in+clip+out`); `MaxLag` en ProtoSoul (la ameba de la cara ya no se rezaga en las caminatas); el sonido del botón de instrucciones suena al hacerse visible, no al entrar a la sala; y el FINAL nuevo: modo compartir (hover+gatillo sostenido = agarrada a la mano, soltar = vuelve, acercarla bajo el visor = `OnShared` → viaja a `soul_pick_6`) + tras VO 33 → Alma desaparece → step time 10 s → `StartCameraFade` con audio → `OpenLevel(L_SoulCharger)` recarga desde 0. ⚠ Falta confirmar en visor que el camera fade se vea en el HMD (plan B: esfera de fade).
+
+**2026-08-20 (tarde):** jornada de pulido con Beltran probando en vivo: envelope follower REAL para la audioreactividad de Alma (gotcha 182: bind ANTES del Play, CreateSound2D -> bind -> Play; perillas VOReact/Wobble/Bright/Size), achique al agarrar (CarryShrink 0,5), viaje ease + anclaje duro del alma personal (TravelTime 4 s, smootherstep; adios VInterpTo), colores de los paneles POR FIN aplicandose (ReApply diferido; alfa 0,55 = opacidad del fondo), todos los BP limpios/ordenados (0 huerfanos), y NUEVO **BP_LightShaft_SC + M_LightShaft** (Core/Light/): el haz de luz falso estilo Turrell — cono/cilindro generados (128 seg, SM_ShaftCone/Cylinder), unlit aditivo, noise de textura propia (T_ShaftNoise fBm tileable, 2 muestras panneadas, mip 0 forzado), wobble WPO, dither R2 contra el banding de 8 bits. ⚠ Beltran aun lo ve "raro" en VR — pendiente iterar (siguiente palanca: distorsion de UVs entre muestras, o revisar el look en conjunto). **Packaging final del dia: carpeta `Desktop/SoulChargerV1/` con el APK renombrado `SoulChargerV1-arm64.apk`** (el .obb conserva su nombre obligatorio; el Install .bat queda ajustado). Sigue TODO sin commitear.
+
+**How to apply:** lo que falta es **visor** (hover real, toma del sensor, holds). Los puntos `alma_<sala>_appear` están sobre la cabeza del pawn (centro de sala) — Beltrán debe moverlos. `bAutoTest` queda en false en la instancia; la tecla 9 fuerza la espera actual. Nada commiteado todavía (todo guardado en disco).

@@ -139,11 +139,12 @@ Reglas completas en [`docs/WORKFLOW-EQUIPO.md`](docs/WORKFLOW-EQUIPO.md). Resume
 ## 9. Conocimiento y memoria — repo = canónico compartido
 - El conocimiento compartido vive en el **repo** (esta doc, `docs/`, la skill). Cuando descubras algo reusable, va acá.
 - La memoria de Claude Code es **local por usuario**: notas de sesión y preferencias, no conocimiento de equipo.
+  Beltrán trabaja en **dos PC**: su memoria viaja en `.claude/memoria/` (`/commit` la sube; `python tools/pc_nuevo/sincronizar_memoria.py` la baja).
 - Al terminar de trabajar un BP: actualiza su tracker en `blueprints/`.
 
 ## 10. Arranque de sesión — checklist
 1. Unreal abierto (proyecto `VR_Test`).
 2. `SceneTools.get_current_level` para confirmar el MCP.
-3. `git branch` / `git status` para saber dónde estás.
+3. `git branch` / `git status` para saber dónde estás. **PC nuevo u otro PC:** `git pull` + `python tools/pc_nuevo/sincronizar_memoria.py`; guía completa en [`docs/PC-NUEVO.md`](docs/PC-NUEVO.md).
 4. Tarea nueva → `/clear`. Corte dentro de la misma tarea → `/compact`.
 5. Antes de tocar un BP → su tracker. Después de tocarlo → prueba de humo.

@@ -6,7 +6,8 @@ description: Commitear y pushear el proyecto Soul Charger a GitHub. Usar cuando 
 # Commit Soul Charger → GitHub (mínimo de tokens)
 
 Repo privado `beltranlihn/VR_DigitalSanctuary` (`origin`), rama de trabajo **`core/esqueleto`** (la actual; no `main`).
-Root: `C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal`.
+Root: la raíz del repo (`git rev-parse --show-toplevel`; en el PC de Beltrán, `Escritorio/Alma Digital Studio/Projects/VR Unreal`).
+Trabaja en dos PC: **al empezar en uno, con Unreal cerrado, `git pull` y después `python tools/pc_nuevo/sincronizar_memoria.py`.**
 
 **Ejecutá directo, sin explorar estado. No corras `git status`/`log`/`diff` salvo que algo falle.**
 
@@ -17,11 +18,14 @@ Root: `C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal`.
    - Si no está conectado → recordá en UNA línea: "hacé Save All en el editor (Ctrl+Shift+S)".
 2. **Respaldar las fuentes de los BPs escritos por script** (viven en `VR_Test/Saved/ClaudeScripts`, que git ignora):
    `python tools/unreal/respaldar_fuentes_bp.py` → las espeja en `tools/bp_fuentes/`.
+   **Y la memoria de Claude** (vive en `~/.claude/projects/<clave>/memory`, fuera del repo):
+   `python tools/pc_nuevo/sincronizar_memoria.py` → la copia a `.claude/memoria/` (gana el archivo más nuevo; nunca borra).
+   Así viaja a los otros PC con el push.
 3. **Mensaje de commit:** usá el que dé el usuario; si no dio, inferí un hito corto de la sesión (no "cambios varios"). Si no hay contexto, preguntá en una línea.
 4. **Un solo comando Bash** (add + commit + push a la rama actual):
    ```bash
-   ROOT="C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal"
-   python "$ROOT/tools/unreal/respaldar_fuentes_bp.py" && git -C "$ROOT" add -A && git -C "$ROOT" commit -q -m "MENSAJE" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git -C "$ROOT" push -q 2>&1 | tail -5
+   ROOT="$(git rev-parse --show-toplevel)"
+   python "$ROOT/tools/unreal/respaldar_fuentes_bp.py" && python "$ROOT/tools/pc_nuevo/sincronizar_memoria.py" && git -C "$ROOT" add -A && git -C "$ROOT" commit -q -m "MENSAJE" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git -C "$ROOT" push -q 2>&1 | tail -5
    ```
    🔴 Lo pesado no va al repo: builds (`Packaging/`, `Recursos/Inner Canvas/APK…`) ya están en `.gitignore`. Si `git add` va a meter
    algo de más de 50 MB que no sea un asset de Content, parar y avisar.
